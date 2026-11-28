@@ -973,6 +973,23 @@
     "notes": "Claude opens each screenshot to see what's on screen, then renames it to match the folder's existing naming style. Renames go through a safe placeholder first, since macOS screenshot names hide a special space character that breaks naive scripts."
   },
   {
+    "id": "screenshot-backup",
+    "title": "Screenshot backup to Drive",
+    "kind": "Automation",
+    "year": 2026,
+    "summary": "Every Monday, my renamed work screenshots and recordings move from my Mac to Google Drive, so the folder stays empty and my disk stays free.",
+    "builtWith": [
+      "Claude",
+      "rclone",
+      "launchd",
+      "Google Drive"
+    ],
+    "schedule": "Weekly",
+    "color": "#4C956C",
+    "glyph": "B",
+    "notes": "It runs two hours after the screenshot renamer, so files reach Drive with descriptive names. Anything still carrying a default name like \"Screenshot ...\" stays on my Mac until a later week. rclone checks each upload before deleting the local copy, and files already in Drive aren't uploaded twice. It's a plain macOS schedule, so it runs whether or not Claude is open. The first run cleared about 790 MB."
+  },
+  {
     "id": "bookmark-review",
     "title": "Bookmark review",
     "kind": "Automation",
