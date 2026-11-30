@@ -117,6 +117,10 @@
     .team { gap: 8px; }
     .clock { min-width: auto; padding: 4px 8px; }
   }
+  /* Narrow phones: stack the status tag one word per line so the clock column stays narrow and clear of the scores. */
+  @media (max-width: 380px) {
+    .clock small { width: min-content; margin: 0 auto; font-size: 9px; letter-spacing: .06em; line-height: 1.15; height: 2.3em; }
+  }
   @media (prefers-reduced-motion: reduce) { .overlay.show { animation: none; } .score { transition: none; } }
 </style>
 </head>
