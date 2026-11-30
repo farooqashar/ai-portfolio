@@ -322,6 +322,23 @@
     "notes": "I wanted a free way to play with open image models. Claude built it as a single HTML file on a free Static Space: the page calls Hugging Face's model Spaces (FLUX.1 Krea, Qwen-Image, FLUX.1 schnell, and FLUX.1 Kontext for photo edits) straight from the browser with Gradio's JavaScript client. Each visitor pastes their own Hugging Face token, kept only in their browser, so images come out of their own free GPU allowance (about 3 a day), not mine."
   },
   {
+    "id": "linkedin-wrapped",
+    "title": "LinkedIn Wrapped",
+    "kind": "Website",
+    "year": 2026,
+    "summary": "Drop in your LinkedIn data export and get the year-in-review LinkedIn doesn't show you: a network galaxy, your job-hunt timeline, inbox habits and what LinkedIn infers about you.",
+    "builtWith": [
+      "Claude",
+      "Vite",
+      "d3",
+      "Azure Static Web Apps"
+    ],
+    "url": "https://icy-grass-0b34b7810.6.azurestaticapps.net",
+    "color": "#0A66C2",
+    "glyph": "in",
+    "notes": "Built with Claude as a static Vite + d3 site, and my first project on Azure (Static Web Apps, free plan). Everything runs in the browser: the export zip is unpacked and analyzed client-side, and nothing is uploaded or stored, so anyone can use it with their own data. Chapters include a force-directed network galaxy clustered by role and company, a connection heatmap, application waves by résumé version, a reply-rate and recruiter breakdown of the inbox, and a shareable card made only from totals. A Hide names toggle blurs people for screenshots, and demo mode runs on a made-up dataset."
+  },
+  {
     "id": "mini-football",
     "title": "Mini Football",
     "kind": "Website",
@@ -502,6 +519,53 @@
     "notes": "Generated with AI as a small Bun app with a SQLite database. The costume is drawn from layered parts you swap with one tap, or hit Surprise me for a random look. Pick 2 to 4 saved looks and share one link: each friend gets one vote they can change, the tally stays hidden until they've voted so early results don't sway anyone, and you close the vote to crown a winner. There's no sign-up; each browser gets its own random id."
   },
   {
+    "id": "meme-studio",
+    "title": "Meme Studio",
+    "kind": "Website",
+    "year": 2026,
+    "summary": "Generate meme captions, developer jokes and friendly roasts, put them on a template or your own photo, and export a 1080×1080 PNG ready for Discord.",
+    "builtWith": [
+      "AI-generated",
+      "HTML Canvas",
+      "JavaScript"
+    ],
+    "url": "https://sliding-desktop-twisty-fantasy.artifacts.sant.ai",
+    "color": "#B9F66A",
+    "glyph": "😂",
+    "notes": "Generated with AI as one HTML page. Pick a format (meme caption, dev joke, friendly roast or office inside joke), a topic and a tone, and it fills in a top and bottom caption from its joke templates. Use on image draws them in classic Impact-style text onto a themed background or a photo you upload. The photo never leaves the browser. There's also a button that copies a ready-made prompt, for when you want an AI assistant to come up with fresh ideas. No API key needed."
+  },
+  {
+    "id": "model-key-tester",
+    "title": "Model API Key Tester",
+    "kind": "Tool",
+    "year": 2026,
+    "summary": "Check that an AI API key works and see what it can reach: list every model on the key, then chat with any of them and see timing, tokens and the raw provider error.",
+    "builtWith": [
+      "AI-generated",
+      "Bun",
+      "Claude API",
+      "Llama API"
+    ],
+    "color": "#3A2FE0",
+    "glyph": "🔑",
+    "notes": "Generated with AI as a small Bun server. Pick Claude, Meta Muse or Meta Llama, hit Check key to list the models it can reach, then chat with an optional system prompt and output limit. Each reply shows response time, input and output tokens and the HTTP status, and provider errors appear word for word, which is the fastest way to see why a key fails. Keys stay on the server and never reach the browser, with caps on chat length so a visitor can't run up a bill. Next step: let visitors bring their own keys so it can be shared publicly."
+  },
+  {
+    "id": "overnight-tracker",
+    "title": "Overnight Tracker",
+    "kind": "Tool",
+    "year": 2026,
+    "summary": "A small full-stack log of the nights I stay in the city: the date, the reason (a late outing, an early flight, a conference the next day) and notes, with filters to look back.",
+    "builtWith": [
+      "AI-generated",
+      "Bun",
+      "SQLite"
+    ],
+    "color": "#264653",
+    "glyph": "🌙",
+    "notes": "Generated with AI as a Bun server with a SQLite database that survives restarts. Each entry has a date, category, severity, place and description, and the list can be filtered by date or category. It started by importing the nights I'd already logged in Notion, once, so deleting an entry later never brings it back."
+  },
+  {
     "id": "microlearn",
     "title": "MicroLearn",
     "kind": "Website",
@@ -569,6 +633,40 @@
     "color": "#F38020",
     "glyph": "💬",
     "notes": "A free Cloudflare Worker serves the widget and forwards each message to a Discord webhook, so the webhook URL never reaches the browser. Adding it to a site takes one script tag, with optional attributes for the project name, color and position. Spam is filtered with a hidden honeypot field, a minimum time to submit, a per-IP rate limit and an origin allowlist. It runs on this gallery, my portfolio, LIRR Live, my tools site, Reading Shelf, my chatbot and the Decision Whiteboard."
+  },
+  {
+    "id": "travel-suggestor",
+    "title": "Travel Suggestor",
+    "kind": "Website",
+    "year": 2026,
+    "summary": "Set a daily budget, trip length, regions and interests, and get up to three multi-country trip ideas ranked by how well they match, skipping places you've already been.",
+    "builtWith": [
+      "AI-generated",
+      "Bun",
+      "SQLite"
+    ],
+    "url": "https://travel-suggestor.artifacts.sant.ai",
+    "color": "#2A9D8F",
+    "glyph": "🧭",
+    "notes": "Generated with AI as a small Bun app. The server ranks a catalog of 20 countries by how well their tags (food, nature, beaches, offbeat and so on) overlap your interests and whether they fit your budget. A fresh-regions option favors parts of the world you've seen least. Trips you like can be saved to a SQLite list, and the page links back to my travel atlas."
+  },
+  {
+    "id": "travel-agent-chat",
+    "title": "AI Travel Agent chat",
+    "kind": "Website",
+    "year": 2026,
+    "summary": "A travel-agent chat on Cloudflare Workers: ask about destinations, flights, hotels, itineraries, visas and budgets, with answers streamed in as they're written.",
+    "builtWith": [
+      "Claude",
+      "Cloudflare Workers",
+      "TypeScript",
+      "Anthropic API"
+    ],
+    "url": "https://llm-chat-app-template.asharfarooq.workers.dev",
+    "repo": "https://github.com/farooqashar/llm-chat-app-template",
+    "color": "#F38020",
+    "glyph": "✈️",
+    "notes": "Started from Cloudflare's LLM chat template and switched it to Claude (Haiku by default) through the Anthropic API. A server-side system prompt turns the model into a travel agent, the Worker streams replies to the browser with Server-Sent Events, and the chat history lives on the client, so there's no database."
   },
   {
     "id": "agent-travel",
@@ -842,6 +940,22 @@
     "color": "#E76F51",
     "glyph": "$",
     "notes": "A Python workflow that searches several deal sources, keeps the ones that are actually free or close to it, and sends one digest at 8 AM."
+  },
+  {
+    "id": "tech-reel-kit",
+    "title": "Tech Reel Kit",
+    "kind": "Automation",
+    "year": 2026,
+    "summary": "Every other morning, an email with a ready-to-film tech reel: a fresh topic, the script, Instagram and TikTok captions, and a vertical cover image.",
+    "builtWith": [
+      "AI-generated",
+      "Image generation",
+      "Email"
+    ],
+    "schedule": "Every other day",
+    "color": "#C13584",
+    "glyph": "🎬",
+    "notes": "A workflow that picks a tech topic it hasn't covered yet, writes a short reel script to film, drafts captions for each platform and makes a 9:16 cover. It never posts anything: it hands me the kit and I film and post it myself."
   },
   {
     "id": "spam-check",
