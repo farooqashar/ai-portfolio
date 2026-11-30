@@ -106,9 +106,21 @@
     border: 1px solid #33466d; border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px;
   }
   .hint { text-align: center; color: var(--muted); font-size: 13px; }
-  .touch-note { display: none; color: var(--gold); font-size: 13px; margin-top: 12px; }
+  .touch-note { display: none; color: var(--gold); font-size: 13px; margin: -6px 0 4px; }
   @media (hover: none) and (pointer: coarse) { .touch-note { display: block; } }
   @media (max-width: 520px) { .controls { grid-template-columns: 1fr; } }
+  /* Phones: the 5:3 pitch is too short for the cards, so overlays cover the viewport instead. */
+  @media (max-width: 600px) { .overlay { position: fixed; z-index: 10; } }
+  @media (max-width: 420px) {
+    .scoreboard { padding: 10px 12px; }
+    .scoreboard > * { min-width: 0; }
+    .team { gap: 8px; }
+    .clock { min-width: auto; padding: 4px 8px; }
+  }
+  /* Narrow phones: stack the status tag one word per line so the clock column stays narrow and clear of the scores. */
+  @media (max-width: 380px) {
+    .clock small { width: min-content; margin: 0 auto; font-size: 9px; letter-spacing: .06em; line-height: 1.15; height: 2.3em; }
+  }
   @media (prefers-reduced-motion: reduce) { .overlay.show { animation: none; } .score { transition: none; } }
 </style>
 </head>
@@ -127,6 +139,7 @@
       <div class="card">
         <h1 id="title">MINI <span>FOOTBALL</span></h1>
         <p class="sub">Arcade 1v1 with goalkeepers. First to outscore wins — tied at the whistle means golden goal.</p>
+        <p class="touch-note">This game needs a keyboard — open it on a laptop or desktop.</p>
 
         <div class="label">Mode</div>
         <div class="seg" id="modeSeg">
@@ -147,7 +160,6 @@
         </div>
 
         <button class="btn" id="startBtn">KICK OFF</button>
-        <p class="touch-note">This game needs a keyboard — open it on a laptop or desktop.</p>
       </div>
     </div>
 
