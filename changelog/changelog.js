@@ -81,10 +81,14 @@
     ? DOMPurify.sanitize(marked.parse(md))
     : `<p style="white-space:pre-wrap">${esc(md)}</p>`;
 
-  // Filters, with counts, same as the gallery
+  // Filters, with counts, same as the gallery.
+  // A repo that loaded with no stable releases gets no chip, since it would only lead to an empty view.
+  // A failed repo keeps its chip: its count is unknown, not zero
   let active = "All";
+  const hasChip = (r) => failed.includes(r) || releases.some((x) => x.repo === r.repo);
   function renderFilters() {
-    const options = [{ repo: "All", label: "Everything" }, ...repos];
+    const options = [{ repo: "All", label: "Everything" }, ...repos.filter(hasChip)];
+    if (!options.some((r) => r.repo === active)) active = "All";
     group.innerHTML = options.map((r) => {
       const n = r.repo === "All" ? releases.length : releases.filter((x) => x.repo === r.repo).length;
       return `<button class="chip" type="button" data-repo="${esc(r.repo)}" aria-pressed="${r.repo === active}">${esc(r.label)}<span class="count">${n}</span></button>`;
@@ -116,7 +120,7 @@
     if (!shown.length) {
       const ok = repos.filter((r) => !failed.includes(r) && (active === "All" || r.repo === active));
       loading.hidden = !ok.length;
-      if (ok.length) loading.innerHTML = `No recent stable releases. See every release on GitHub:${repoLinks(ok)}`;
+      if (ok.length) loading.textContent = "No releases yet.";
     } else {
       loading.hidden = true;
     }
