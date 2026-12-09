@@ -68,6 +68,14 @@ if (src) {
         `<script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · ${esc(title)}" defer></script>\n`
     );
   }
+  // Use the gallery's tab icon, unless the page already sets its own
+  const hasIcon = /<link\b[^>]*\brel=["']?(?:shortcut\s+)?icon\b/i.test(html.replace(/<!--[\s\S]*?-->/g, ""));
+  if (!hasIcon) {
+    const icon = '<link rel="icon" href="/favicon.svg">\n';
+    if (/<\/head>/i.test(html)) html = html.replace(/<\/head>/i, () => icon + "</head>");
+    else if (/<head\b[^>]*>/i.test(html)) html = html.replace(/<head\b[^>]*>/i, (m) => m + "\n" + icon);
+    else html = icon + html;
+  }
   fs.writeFileSync(indexPath, html);
 } else {
   const tpl = fs.readFileSync(path.join(root, "templates", "site", "index.html"), "utf8");
