@@ -1,14 +1,20 @@
 name: Pull Request Labeler
 
-# pull_request_target runs with the base branch's workflow and config, so the
-# token can label PRs from forks. This job never checks out or runs PR code,
-# and reads the PR body only through context.payload, never in a shell.
+# Runs on pull_request, not pull_request_target: GitHub now blocks
+# pull_request_target on public repositories by default (runs end in
+# startup_failure). For PRs from branches in this repo the token gets the
+# permissions below; PRs from forks get a read-only token, so they are not
+# labeled automatically and need labels added by hand. This job never checks
+# out or runs PR code, and reads the PR body only through context.payload,
+# never in a shell.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, edited]
 
 jobs:
   labeler:
+    # A fork's read-only token can't add labels; skip instead of failing.
+    if: github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
       issues: read
