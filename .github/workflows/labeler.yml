@@ -13,6 +13,8 @@ on:
 
 jobs:
   labeler:
+    # A fork's read-only token can't add labels; skip instead of failing.
+    if: github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
       issues: read
