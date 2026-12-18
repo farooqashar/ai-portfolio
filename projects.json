@@ -1197,6 +1197,22 @@
     "schedule": "Every day"
   },
   {
+    "id": "browsing-wrapped",
+    "title": "Browsing Wrapped",
+    "kind": "Tool",
+    "year": 2026,
+    "summary": "A Spotify Wrapped for your Chrome history: drop in a Google Takeout export and see your year by month, category, AI tools and top sites. It opens on my own year, with the personal details left out.",
+    "builtWith": [
+      "Claude",
+      "D3.js",
+      "Google Takeout"
+    ],
+    "url": "/p/browsing-wrapped/",
+    "color": "#E4572E",
+    "glyph": "B",
+    "notes": "I exported a year of my Chrome history from Google Takeout and had Claude analyze it. That first version, with every search and place, stays private. This public page is a sanitized version: it ships only safe aggregates of my year, and parses a visitor's own MyActivity.json or History.json entirely in their browser, so their file is never uploaded anywhere."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",

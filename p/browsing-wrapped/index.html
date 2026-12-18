@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browsing Wrapped: a year of Chrome history</title>
+<meta name="claude:search" content="A year-in-review for Chrome browsing history, like Spotify Wrapped for the web. Visitors drop in a Google Takeout MyActivity.json or History.json and see charts of visits by month and category, AI tool usage, top sites, new sites and a weekday-hour heatmap. The file is processed only in the browser. Opens on a sanitized demo year.">
+<meta name="description" content="Turn your Google Takeout Chrome history into a year-in-review. Runs entirely in your browser; nothing is uploaded.">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#faf9f6;--panel:#fff;--fg:#1d1b18;--muted:#6b665e;--line:#e7e3dc;--accent:#d9653b;--c1:#d9653b;--c2:#3b7dd9;--c3:#2f9e6e;--c4:#9b59b6;--c5:#e0a526;--c6:#14a3b8;--c7:#c0392b;--c8:#7f8c8d;--c9:#6d4c41;--c10:#5c6bc0;--c11:#8bc34a;--c12:#b0a89c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#161513;--panel:#1f1d1a;--fg:#f1eee8;--muted:#a39d93;--line:#34312c;--c12:#5d5850}}
+:root[data-theme=dark]{--bg:#161513;--panel:#1f1d1a;--fg:#f1eee8;--muted:#a39d93;--line:#34312c;--c12:#5d5850}
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 20px 64px;display:flex;flex-direction:column;gap:24px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0}
+h2{font-size:17px;font-weight:600;margin:0 0 4px}
+.lede{color:var(--muted);max-width:68ch;margin:10px 0 0}
+.lede b{color:var(--fg);font-weight:600}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.mode{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+button,.btn{font:inherit;font-size:14px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:24px;text-align:center;transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.drop p{margin:6px 0;color:var(--muted);font-size:14px}
+.err{color:#c0392b;font-size:14px}
+details.how{font-size:14px;color:var(--muted)} details.how summary{cursor:pointer;color:var(--fg)}
+details.how ol{padding-left:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpi .lab{font-size:13px;color:var(--muted)} .kpi .val{font-family:Georgia,serif;font-size:32px;font-variant-numeric:tabular-nums;margin-top:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+.chart{position:relative;min-height:200px}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font-size:12px;fill:var(--muted)}
+.chart .grid line{stroke:var(--line)} .chart .grid .domain{display:none}
+.chart .axis line,.chart .axis .domain{stroke:var(--line)}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:12px;white-space:nowrap;z-index:5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px} .legend i{width:10px;height:10px;border-radius:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)} .n{text-align:right}
+td:not(:first-child),th{white-space:nowrap} td:first-child{word-break:break-word;overflow-wrap:anywhere}
+@media (max-width:480px){table{font-size:13px} th,td{padding:6px 4px}}
+.note{font-size:13px;color:var(--muted);text-align:center}
+footer{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+footer a{color:inherit}
+[hidden]{display:none!important}
+</style>
+<link rel="icon" href="/favicon.svg">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Browsing Wrapped</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <div class="mode">
+    <span class="pill"><i></i><span id="modeLabel">Viewing: Ashar's 2026 (sanitized demo)</span></span>
+    <button id="backDemo" hidden>Back to the demo</button>
+  </div>
+
+  <section class="card">
+    <h2>See your own year</h2>
+    <p class="sub">Your file is read right here in your browser. Nothing is uploaded, stored or sent anywhere, and closing the tab clears it.</p>
+    <div class="drop" id="drop">
+      <p><b>Drop your <code>MyActivity.json</code> or <code>History.json</code> here</b></p>
+      <p>or</p>
+      <button class="primary" id="pick">Choose file</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <p class="err" id="err" hidden></p>
+    </div>
+    <details class="how">
+      <summary>How to get your Chrome history from Google Takeout</summary>
+      <ol>
+        <li>Go to <a href="https://takeout.google.com" target="_blank" rel="noopener">takeout.google.com</a> and click <b>Deselect all</b>.</li>
+        <li>Check <b>My Activity</b>, click <b>All activity data included</b>, and keep only <b>Chrome</b>. Under <b>Multiple formats</b>, set Activity records to <b>JSON</b>.<br>Or check <b>Chrome</b> instead, which gives a <code>History.json</code> file. It may cover less time.</li>
+        <li>Create the export, download the zip, unzip it, and drop the JSON file above.</li>
+      </ol>
+      <p>For a full year, Web &amp; App Activity needs to be on with "Include Chrome history" checked, at myactivity.google.com.</p>
+    </details>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card">
+    <h2>Visits by month, by category</h2>
+    <p class="sub" id="monthNote">Categories come from each site's domain. Partial months at either end have fewer days.</p>
+    <div class="chart" id="monthly" style="min-height:280px"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>AI tools in the browser</h2>
+      <p class="sub">Monthly web visits to ChatGPT, Claude and Gemini. Desktop and phone apps don't show up in browser history.</p>
+      <div class="chart" id="ai"></div>
+    </section>
+    <section class="card">
+      <h2>Where the year went</h2>
+      <p class="sub">Total visits per category.</p>
+      <div class="chart" id="cats"></div>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Most-visited sites</h2>
+      <p class="sub">Google Search and Maps both count under google.com.</p>
+      <div class="chart" id="top"></div>
+    </section>
+    <section class="card">
+      <h2 id="newTitle">New tools picked up this year</h2>
+      <p class="sub" id="newSub">Sites first visited after the first six weeks, with 20+ visits.</p>
+      <div style="overflow-x:auto"><table><thead><tr><th>Site</th><th>First visit</th><th class="n">Visits</th></tr></thead><tbody id="newRows"></tbody></table></div>
+    </section>
+  </div>
+
+  <section class="card" id="heatCard" hidden>
+    <h2>When you browse</h2>
+    <p class="sub">Visits by weekday and hour, in your local time. Darker means more.</p>
+    <div class="chart" id="heat"></div>
+  </section>
+  <p class="note" id="demoNote">In the demo, search terms, places, the hourly heatmap and anything personal are left out. Load your own file to see your full breakdown.</p>
+
+  <footer>Built with Claude by <a href="https://ashar.vercel.app" target="_blank" rel="noopener">Ashar Farooq</a>. Your data never leaves this page.</footer>
+</main>
+
+<script id="demo-data" type="application/json">{"range":["2025-12-16","2026-12-16"],"kpi":{"visits":63384,"domains":3396,"active_days":338,"searches":5085,"avg_per_active_day":188},"monthly":[{"month":"2025-12","Email & calendar":1244,"Other":478,"Maps & travel":354,"Docs & productivity":855,"Search":373,"Dev & cloud":246,"Video & social":392,"AI tools":45,"Money & admin":311,"Shopping & deals":81,"Learning & career":303,"Events & going out":66},{"month":"2026-01","Email & calendar":1276,"Other":648,"Maps & travel":1072,"Docs & productivity":773,"Search":567,"Dev & cloud":600,"Video & social":732,"AI tools":87,"Money & admin":194,"Shopping & deals":175,"Learning & career":65,"Events & going out":26},{"month":"2026-02","Email & calendar":669,"Other":353,"Maps & travel":438,"Docs & productivity":447,"Search":419,"Dev & cloud":104,"Video & social":446,"AI tools":38,"Money & admin":87,"Shopping & deals":91,"Learning & career":80,"Events & going out":9},{"month":"2026-03","Email & calendar":1039,"Other":579,"Maps & travel":533,"Docs & productivity":524,"Search":452,"Dev & cloud":280,"Video & social":353,"AI tools":100,"Money & admin":104,"Shopping & deals":94,"Learning & career":79,"Events & going out":48},{"month":"2026-04","Email & calendar":1515,"Other":584,"Maps & travel":717,"Docs & productivity":503,"Search":450,"Dev & cloud":678,"Video & social":318,"AI tools":66,"Money & admin":59,"Shopping & deals":94,"Learning & career":93,"Events & going out":114},{"month":"2026-05","Email & calendar":1835,"Other":1116,"Maps & travel":409,"Docs & productivity":687,"Search":593,"Dev & cloud":926,"Video & social":391,"AI tools":124,"Money & admin":276,"Shopping & deals":375,"Learning & career":109,"Events & going out":196},{"month":"2026-06","Email & calendar":1442,"Other":613,"Maps & travel":444,"Docs & productivity":242,"Search":459,"Dev & cloud":183,"Video & social":265,"AI tools":207,"Money & admin":237,"Shopping & deals":132,"Learning & career":126,"Events & going out":153},{"month":"2026-07","Email & calendar":1085,"Other":299,"Maps & travel":239,"Docs & productivity":340,"Search":321,"Dev & cloud":104,"Video & social":211,"AI tools":87,"Money & admin":88,"Shopping & deals":60,"Learning & career":81,"Events & going out":28},{"month":"2026-08","Email & calendar":1473,"Other":623,"Maps & travel":420,"Docs & productivity":305,"Search":370,"Dev & cloud":184,"Video & social":303,"AI tools":80,"Money & admin":102,"Shopping & deals":110,"Learning & career":99,"Events & going out":99},{"month":"2026-09","Email & calendar":2391,"Other":458,"Maps & travel":696,"Docs & productivity":512,"Search":336,"Dev & cloud":165,"Video & social":251,"AI tools":82,"Money & admin":19,"Shopping & deals":79,"Learning & career":60,"Events & going out":37},{"month":"2026-10","Email & calendar":1561,"Other":392,"Maps & travel":402,"Docs & productivity":317,"Search":225,"Dev & cloud":294,"Video & social":212,"AI tools":105,"Money & admin":60,"Shopping & deals":51,"Learning & career":33,"Events & going out":74},{"month":"2026-11","Email & calendar":3363,"Other":1042,"Maps & travel":734,"Docs & productivity":513,"Search":493,"Dev & cloud":1300,"Video & social":555,"AI tools":722,"Money & admin":168,"Shopping & deals":138,"Learning & career":64,"Events & going out":79},{"month":"2026-12","Email & calendar":1265,"Other":278,"Maps & travel":232,"Docs & productivity":233,"Search":174,"Dev & cloud":159,"Video & social":239,"AI tools":259,"Money & admin":97,"Shopping & deals":61,"Learning & career":192,"Events & going out":41}],"cats":["Email & calendar","Other","Maps & travel","Docs & productivity","Search","Dev & cloud","Video & social","AI tools","Money & admin","Shopping & deals","Learning & career","Events & going out"],"cat_totals":[{"category":"Email & calendar","visits":20158},{"category":"Other","visits":7463},{"category":"Maps & travel","visits":6690},{"category":"Docs & productivity","visits":6251},{"category":"Search","visits":5232},{"category":"Dev & cloud","visits":5223},{"category":"Video & social","visits":4668},{"category":"AI tools","visits":2002},{"category":"Money & admin","visits":1802},{"category":"Shopping & deals","visits":1541},{"category":"Learning & career","visits":1384},{"category":"Events & going out","visits":970}],"top":[{"domain":"mail.google.com","visits":13218},{"domain":"google.com","visits":11179},{"domain":"outlook.cloud.microsoft","visits":3058},{"domain":"github.com","visits":2911},{"domain":"youtube.com","visits":2732},{"domain":"calendar.google.com","visits":2342},{"domain":"docs.google.com","visits":1500},{"domain":"drive.google.com","visits":1451},{"domain":"photos.google.com","visits":1306},{"domain":"outlook.office.com","visits":1167},{"domain":"linkedin.com","visits":613},{"domain":"notion.so","visits":532}],"ai":[{"month":"2025-12","ChatGPT":24,"Claude":2,"Gemini":1},{"month":"2026-01","ChatGPT":43,"Claude":3,"Gemini":0},{"month":"2026-02","ChatGPT":35,"Claude":0,"Gemini":0},{"month":"2026-03","ChatGPT":50,"Claude":6,"Gemini":5},{"month":"2026-04","ChatGPT":19,"Claude":10,"Gemini":10},{"month":"2026-05","ChatGPT":2,"Claude":4,"Gemini":77},{"month":"2026-06","ChatGPT":117,"Claude":9,"Gemini":68},{"month":"2026-07","ChatGPT":19,"Claude":2,"Gemini":33},{"month":"2026-08","ChatGPT":20,"Claude":25,"Gemini":3},{"month":"2026-09","ChatGPT":20,"Claude":10,"Gemini":0},{"month":"2026-10","ChatGPT":39,"Claude":22,"Gemini":0},{"month":"2026-11","ChatGPT":97,"Claude":343,"Gemini":28},{"month":"2026-12","ChatGPT":25,"Claude":77,"Gemini":25}],"new":[{"domain":"gemini.google.com","first_seen":"2026-03-15","visits":230},{"domain":"academy.claude.com","first_seen":"2026-11-14","visits":199},{"domain":"app.notion.com","first_seen":"2026-05-31","visits":196},{"domain":"tessl.io","first_seen":"2026-10-29","visits":137},{"domain":"dash.cloudflare.com","first_seen":"2026-05-10","visits":128},{"domain":"platform.claude.com","first_seen":"2026-03-11","visits":122},{"domain":"m365copilotapp.svc.cloud.microsoft","first_seen":"2026-08-31","visits":94},{"domain":"feather.openai.com","first_seen":"2026-03-29","visits":79},{"domain":"producthunt.com","first_seen":"2026-04-15","visits":66},{"domain":"vault.bitwarden.com","first_seen":"2026-11-04","visits":48},{"domain":"calendly.com","first_seen":"2026-03-28","visits":48},{"domain":"supabase.com","first_seen":"2026-05-10","visits":47}]}</script>
+<script>
+(function(){
+const DEMO = JSON.parse(document.getElementById('demo-data').textContent);
+const COLORS = Array.from({length:12},(_,i)=>`var(--c${i+1})`);
+const fmt = d3.format(',');
+const pm = d3.utcParse('%Y-%m'), fm = d3.utcFormat("%b '%y");
+const pd = d3.utcParse('%Y-%m-%d'), fd = d3.utcFormat('%b %-d, %Y');
+const $ = id => document.getElementById(id);
+
+const RULES = [
+ ['Email & calendar',['mail.google','outlook','calendar.google','calendly','login.microsoftonline','mail.yahoo','proton.me']],
+ ['AI tools',['chatgpt','claude','gemini.google','openai','anthropic','perplexity','huggingface','tessl','copilot','fathom','granola','lovable','cursor','v0.','notebooklm','aistudio','midjourney','poe.com','grok','deepseek','mistral','replicate']],
+ ['Dev & cloud',['github','gitlab','vercel','cloudflare','console.cloud','cloud.google','firebase','localhost','render.com','netlify','aws','oracle','azure','stackoverflow','npmjs','pypi','docker','supabase','digitalocean','mongodb','replit','developer.','developers.']],
+ ['Docs & productivity',['docs.google','drive.google','notion','dropbox','canva','slack','photos.google','meet.google','zoom','figma','obsidian','bitwarden','1password','myaccount.google','accounts.google','okta','office.com','sharepoint','trello','asana','linear.app','airtable']],
+ ['Video & social',['youtube','reddit','x.com','twitter','facebook','instagram','linkedin','tiktok','spotify','netflix','hulu','twitch','discord','threads','pinterest','primevideo','disneyplus','max.com']],
+ ['Shopping & deals',['amazon','ebay','etsy','target','walmart','costco','bestbuy','sephora','slickdeals','rakuten','shein','temu','wayfair','ikea']],
+ ['Events & going out',['luma','partiful','eventbrite','ticketmaster','seatgeek','vividseats','resy','opentable','meetup','fandango','stubhub']],
+ ['Maps & travel',['airbnb','expedia','booking.com','tripadvisor','kayak','skyscanner','united.com','delta.com','jetblue','aa.com','southwest','hotels.com','uber.com','lyft']],
+ ['Money & admin',['.gov','bank','chase','paypal','venmo','schwab','fidelity','vanguard','robinhood','sofi','capitalone','americanexpress','discover.com','irs','turbotax','creditkarma']],
+ ['Learning & career',['wikipedia','coursera','udemy','edx','khanacademy','medium','substack','ycombinator','producthunt','nytimes','handshake','academy','.edu','arxiv','goodreads']],
+];
+function category(host, title){
+  if (host === 'google.com' || host.endsWith('.google.com') && host.startsWith('maps')) {
+    if (/google maps$/i.test(title) || host.startsWith('maps')) return 'Maps & travel';
+    return 'Search';
+  }
+  for (const [c, keys] of RULES) if (keys.some(k => host.includes(k))) return c;
+  return 'Other';
+}
+const AI = {ChatGPT:['chatgpt','openai.com'], Claude:['claude'], Gemini:['gemini.google','aistudio','notebooklm']};
+
+// ---------- parsing a visitor's file (all local) ----------
+function hostOf(u){ try { return new URL(u).host.toLowerCase().replace(/^www\./,''); } catch(e){ return ''; } }
+function unwrap(u){ if (u && u.startsWith('https://www.google.com/url?')) { try { return new URL(u).searchParams.get('q') || u; } catch(e){} } return u; }
+function normalize(json){
+  let out = [];
+  if (Array.isArray(json)) {
+    for (const x of json) {
+      if (!x || typeof x.title !== 'string' || !x.time || !x.title.startsWith('Visited ')) continue;
+      const url = unwrap(x.titleUrl || '');
+      const host = url ? hostOf(url) : String(x.header || '').toLowerCase().replace(/^www\./,'');
+      const t = new Date(x.time); if (!host || isNaN(t)) continue;
+      out.push({t, host, title: x.title.slice(8)});
+    }
+  } else if (json && Array.isArray(json['Browser History'])) {
+    for (const x of json['Browser History']) {
+      const t = new Date(Number(x.time_usec) / 1000); const host = hostOf(x.url || '');
+      if (!host || isNaN(t)) continue;
+      out.push({t, host, title: String(x.title || '')});
+    }
+  } else throw new Error('This doesn\'t look like a Takeout Chrome history file. Use My Activity → Chrome (MyActivity.json) or Chrome → History.json.');
+  if (!out.length) throw new Error('No page visits were found in that file.');
+  return out;
+}
+const ym = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+const ymd = d => `${ym(d)}-${String(d.getDate()).padStart(2,'0')}`;
+function analyze(rows){
+  rows.sort((a,b)=>a.t-b.t);
+  rows.forEach(r => r.cat = category(r.host, r.title));
+  const months = Array.from(new Set(rows.map(r => ym(r.t))));
+  const catTot = d3.rollups(rows, v=>v.length, r=>r.cat).sort((a,b)=>b[1]-a[1]);
+  const cats = catTot.map(d=>d[0]);
+  const monthly = months.map(m => { const o = {month:m}; cats.forEach(c=>o[c]=0); return o; });
+  const mi = new Map(months.map((m,i)=>[m,i]));
+  rows.forEach(r => monthly[mi.get(ym(r.t))][r.cat]++);
+  const hosts = d3.rollups(rows, v=>v.length, r=>r.host).sort((a,b)=>b[1]-a[1]);
+  const first = new Map(); rows.forEach(r => { if (!first.has(r.host)) first.set(r.host, r.t); });
+  const start = rows[0].t, end = rows[rows.length-1].t, cutoff = new Date(+start + 45*864e5);
+  const counts = new Map(hosts);
+  const skip = /^(accounts\.|login\.|auth\.|sso\.|id\.)/;
+  const neu = [...first].filter(([h,t]) => t > cutoff && counts.get(h) >= 20 && !skip.test(h))
+    .map(([h,t]) => ({domain:h, first_seen: ymd(t), visits: counts.get(h)})).sort((a,b)=>b.visits-a.visits).slice(0,12);
+  const ai = months.map(m => { const o={month:m}; for (const k in AI) o[k]=0; return o; });
+  rows.forEach(r => { for (const k in AI) if (AI[k].some(s=>r.host.includes(s))) ai[mi.get(ym(r.t))][k]++; });
+  const heat = Array.from({length:7},()=>Array(24).fill(0));
+  rows.forEach(r => heat[(r.t.getDay()+6)%7][r.t.getHours()]++);
+  const days = new Set(rows.map(r=>ymd(r.t)));
+  const searches = rows.filter(r => / - Google Search$/.test(r.title)).length;
+  return {
+    range:[ymd(start), ymd(end)],
+    kpi:{visits:rows.length, domains:hosts.length, active_days:days.size, searches, avg_per_active_day: Math.round(rows.length/days.size)},
+    monthly, cats, cat_totals: catTot.map(([category,visits])=>({category,visits})),
+    top: hosts.slice(0,12).map(([domain,visits])=>({domain,visits})), ai, new: neu, heat
+  };
+}
+
+// ---------- drawing ----------
+function tipFor(el){ const t = document.createElement('div'); t.className='tip'; t.hidden=true; el.append(t); return t; }
+function showTip(el,t,ev,text){ const b = el.getBoundingClientRect(); t.textContent=text; t.hidden=false; let x=ev.clientX-b.left+12; const w=t.offsetWidth; if (x+w>b.width) x=Math.max(0,b.width-w-4); t.style.left=x+'px'; t.style.top=(ev.clientY-b.top+12)+'px'; }
+
+function drawKpis(k){
+  const items = [['Page visits',k.visits],['Different sites',k.domains],['Active days',k.active_days],['Google searches',k.searches],['Visits per active day',k.avg_per_active_day]];
+  const box = $('kpis'); box.replaceChildren();
+  items.forEach(([l,v]) => { const c=document.createElement('div'); c.className='card kpi'; const a=document.createElement('div'); a.className='lab'; a.textContent=l; const b=document.createElement('div'); b.className='val'; b.textContent=fmt(v); c.append(a,b); box.append(c); });
+}
+function drawMonthly(D){
+  const el=$('monthly'); el.replaceChildren(); const t=tipFor(el);
+  const W=el.clientWidth||600,H=260,m={t:8,r:8,b:24,l:44};
+  const months=D.monthly.map(d=>d.month);
+  const stack=d3.stack().keys(D.cats)(D.monthly);
+  const x=d3.scaleBand().domain(months).range([m.l,W-m.r]).padding(0.2);
+  const y=d3.scaleLinear().domain([0,d3.max(D.monthly,d=>D.cats.reduce((s,c)=>s+d[c],0))||1]).nice().range([H-m.b,m.t]);
+  const svg=d3.select(el).insert('svg','.tip').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).attr('role','img').attr('aria-label','Stacked bars of monthly visits by category');
+  svg.append('g').attr('class','grid').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W-m.l-m.r)).tickFormat(d3.format('~s')));
+  const every=Math.ceil(months.length/(W<520?6:13));
+  svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickFormat((d,i)=>i%every?'':fm(pm(d))).tickSizeOuter(0));
+  svg.append('g').selectAll('g').data(stack).join('g').style('fill',(d,i)=>COLORS[i%12])
+   .selectAll('rect').data(s=>s.map(p=>Object.assign(p,{key:s.key}))).join('rect')
+   .attr('x',p=>x(p.data.month)).attr('width',x.bandwidth()).attr('y',p=>y(p[1])).attr('height',p=>Math.max(0,y(p[0])-y(p[1])))
+   .on('pointermove',(ev,p)=>showTip(el,t,ev,`${fm(pm(p.data.month))} · ${p.key}: ${fmt(p[1]-p[0])}`)).on('pointerleave',()=>t.hidden=true);
+  const lg=document.createElement('div'); lg.className='legend';
+  D.cats.forEach((c,i)=>{ const s=document.createElement('span'); const sw=document.createElement('i'); sw.style.background=COLORS[i%12]; s.append(sw,document.createTextNode(c)); lg.append(s); });
+  el.append(lg);
+}
+function hbar(id, rows, colorIdx){
+  const el=$(id); el.replaceChildren(); const t=tipFor(el);
+  const W=el.clientWidth||320,rowH=22,H=rows.length*rowH+4;
+  const svg=d3.select(el).insert('svg','.tip').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).attr('role','img').attr('aria-label','Bar chart');
+  const probe=svg.append('text').text(rows.reduce((a,d)=>d.l.length>a.length?d.l:a,''));
+  const lw=Math.min(W*0.5,(probe.node().getComputedTextLength()||120)+8); probe.remove();
+  const x=d3.scaleLinear().domain([0,d3.max(rows,d=>d.v)||1]).range([0,Math.max(10,W-lw-56)]);
+  const g=svg.selectAll('g').data(rows).join('g').attr('transform',(d,i)=>`translate(0,${i*rowH})`);
+  g.append('text').attr('x',lw-6).attr('y',rowH/2).attr('dy','0.35em').attr('text-anchor','end').text(d=>d.l.length>34?d.l.slice(0,33)+'…':d.l);
+  g.append('rect').attr('x',lw).attr('y',4).attr('height',rowH-8).attr('rx',3).attr('width',d=>Math.max(1,x(d.v))).style('fill',COLORS[colorIdx])
+   .on('pointermove',(ev,d)=>showTip(el,t,ev,`${d.l}: ${fmt(d.v)}`)).on('pointerleave',()=>t.hidden=true);
+  g.append('text').attr('x',d=>lw+x(d.v)+6).attr('y',rowH/2).attr('dy','0.35em').text(d=>fmt(d.v));
+}
+function drawAI(D){
+  const el=$('ai'); el.replaceChildren(); const t=tipFor(el);
+  const tools=Object.keys(AI), months=D.ai.map(d=>d.month);
+  const W=el.clientWidth||360,H=230,m={t:10,r:66,b:24,l:36};
+  const x=d3.scalePoint().domain(months).range([m.l,W-m.r]);
+  const y=d3.scaleLinear().domain([0,d3.max(D.ai,d=>Math.max(...tools.map(k=>d[k])))||1]).nice().range([H-m.b,m.t]);
+  const svg=d3.select(el).insert('svg','.tip').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).attr('role','img').attr('aria-label','Monthly web visits to ChatGPT, Claude and Gemini');
+  svg.append('g').attr('class','grid').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W-m.l-m.r)));
+  const every=Math.ceil(months.length/(W<480?4:6));
+  svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickFormat((d,i)=>i%every?'':fm(pm(d))).tickSizeOuter(0));
+  const cols=[COLORS[5],COLORS[0],COLORS[1]];
+  const ends=[];
+  tools.forEach((k,i)=>{
+    const pts=D.ai.map(d=>({mo:d.month,v:d[k]}));
+    svg.append('path').datum(pts).attr('fill','none').style('stroke',cols[i]).attr('stroke-width',2.2).attr('d',d3.line().x(p=>x(p.mo)).y(p=>y(p.v)));
+    svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx',p=>x(p.mo)).attr('cy',p=>y(p.v)).attr('r',3.2).style('fill',cols[i])
+      .on('pointermove',(ev,p)=>showTip(el,t,ev,`${k}, ${fm(pm(p.mo))}: ${fmt(p.v)}`)).on('pointerleave',()=>t.hidden=true);
+    ends.push({k,i,y:y(pts[pts.length-1].v)});
+  });
+  ends.sort((a,b)=>a.y-b.y); for (let j=1;j<ends.length;j++) if (ends[j].y-ends[j-1].y<13) ends[j].y=ends[j-1].y+13;
+  ends.forEach(e=>svg.append('text').attr('x',W-m.r+8).attr('y',e.y).attr('dy','0.35em').style('fill',cols[e.i]).style('font-weight',600).text(e.k));
+}
+function drawHeat(heat){
+  const el=$('heat'); el.replaceChildren(); const t=tipFor(el);
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const W=el.clientWidth||600,m={t:4,r:4,b:20,l:36},cw=(W-m.l-m.r)/24,ch=Math.max(16,Math.min(28,cw)),H=m.t+ch*7+m.b;
+  const mx=d3.max(heat.flat())||1, cells=[]; heat.forEach((row,w)=>row.forEach((v,h)=>cells.push({w,h,v})));
+  const svg=d3.select(el).insert('svg','.tip').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).attr('role','img').attr('aria-label','Heatmap of visits by weekday and hour');
+  svg.selectAll('rect').data(cells).join('rect').attr('x',d=>m.l+d.h*cw+1).attr('y',d=>m.t+d.w*ch+1).attr('width',cw-2).attr('height',ch-2).attr('rx',3)
+    .style('fill',COLORS[0]).style('fill-opacity',d=>0.06+0.94*Math.sqrt(d.v/mx))
+    .on('pointermove',(ev,d)=>showTip(el,t,ev,`${days[d.w]} ${(d.h%12||12)}${d.h<12?'am':'pm'}: ${fmt(d.v)} visits`)).on('pointerleave',()=>t.hidden=true);
+  svg.selectAll('text.d').data(days).join('text').attr('x',m.l-6).attr('y',(d,i)=>m.t+i*ch+ch/2).attr('dy','0.35em').attr('text-anchor','end').text(d=>d);
+  svg.selectAll('text.h').data([0,6,12,18,23]).join('text').attr('x',h=>m.l+h*cw+cw/2).attr('y',H-5).attr('text-anchor','middle').text(h=>h===0?'12a':h===12?'12p':(h%12)+(h<12?'a':'p'));
+}
+let current = null, isDemo = true;
+function render(){
+  const D=current;
+  const lede=$('lede'); lede.replaceChildren();
+  const b=s=>{const e=document.createElement('b'); e.textContent=s; return e;};
+  const range=`${fd(pd(D.range[0]))} to ${fd(pd(D.range[1]))}`;
+  if (isDemo) lede.append('A year-in-review for your Chrome history, made from a Google Takeout export. Below is my own year, ', b(range), ': ', b(fmt(D.kpi.visits)), ' page visits across ', b(fmt(D.kpi.domains)), ' sites, with the personal details left out. Drop in your own file to see yours.');
+  else lede.append('Your Chrome history, ', b(range), ': ', b(fmt(D.kpi.visits)), ' page visits across ', b(fmt(D.kpi.domains)), ' sites on ', b(fmt(D.kpi.active_days)), ' days. This stays in your browser.');
+  $('modeLabel').textContent = isDemo ? "Viewing: Ashar's 2026 (sanitized demo)" : 'Viewing: your file (only on this device)';
+  $('backDemo').hidden = isDemo; $('heatCard').hidden = isDemo || !D.heat; $('demoNote').hidden = !isDemo;
+  $('newTitle').textContent = isDemo ? 'New tools picked up this year' : 'New this year';
+  $('newSub').textContent = isDemo ? 'A curated set of the AI and dev tools I started using in 2026.' : 'Sites first visited after the first six weeks, with 20+ visits.';
+  drawKpis(D.kpi); drawMonthly(D); drawAI(D);
+  hbar('cats', D.cat_totals.map(d=>({l:d.category,v:d.visits})), 1);
+  hbar('top', D.top.map(d=>({l:d.domain,v:d.visits})), 2);
+  const tb=$('newRows'); tb.replaceChildren();
+  if (!D.new.length) { const tr=tb.insertRow(); const td=tr.insertCell(); td.colSpan=3; td.textContent='Nothing new with 20+ visits.'; }
+  D.new.forEach(d=>{ const tr=tb.insertRow(); [d.domain, fd(pd(d.first_seen)), fmt(d.visits)].forEach((v,i)=>{ const td=tr.insertCell(); td.textContent=v; if(i===2) td.className='n'; }); });
+  if (!isDemo && D.heat) drawHeat(D.heat);
+}
+function showDemo(){ current=DEMO; isDemo=true; render(); }
+async function loadFile(f){
+  const err=$('err'); err.hidden=true;
+  try {
+    const text = await f.text();
+    current = analyze(normalize(JSON.parse(text))); isDemo=false; render();
+    window.scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  } catch(e) { err.textContent = e instanceof SyntaxError ? 'That file isn\'t valid JSON.' : e.message; err.hidden=false; }
+}
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=e=>{ const f=e.target.files[0]; if (f) loadFile(f); e.target.value=''; };
+const drop=$('drop');
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault(); drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault(); drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if (f) loadFile(f); });
+$('backDemo').onclick=showDemo;
+let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(render,150); });
+showDemo();
+})();
+</script>
+
+<a class="home-link" href="/" style="position:fixed;right:16px;bottom:16px;z-index:9999;padding:8px 14px;border-radius:999px;background:#15192B;color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">More things I made with AI</a>
+<!-- Feedback widget (github.com/farooqashar/feedback-relay) -->
+<script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · Browsing Wrapped" defer></script>
+</body>
+</html>
