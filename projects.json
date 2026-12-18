@@ -669,6 +669,22 @@
     "notes": "Started from Cloudflare's LLM chat template and switched it to Claude (Haiku by default) through the Anthropic API. A server-side system prompt turns the model into a travel agent, the Worker streams replies to the browser with Server-Sent Events, and the chat history lives on the client, so there's no database."
   },
   {
+    "id": "cool-random-travel",
+    "title": "Cool Random Travel",
+    "kind": "Website",
+    "year": 2026,
+    "summary": "An anti-itinerary travel planner: give it a city, an area or the end of a transit line, and an AI agent finds offbeat spots the guidebooks skip, pins them on a map and gives each one an obscurity score.",
+    "builtWith": [
+      "MongoDB Build Lab",
+      "MongoDB Atlas",
+      "OpenStreetMap"
+    ],
+    "url": "https://apps.mongodb-build-lab.com/ae/apps/5cb2b593-d7af-4797-9576-7849394ce995/cool-random-travel/",
+    "color": "#0B6E4F",
+    "glyph": "?",
+    "notes": "Built with MongoDB Build Lab on its Atlas agent engine. The agent researches an area against a fixed set of sources (Wikipedia, OpenStreetMap, the official tourism site and the weather forecast), drops anything within a buffer of the big tourist sights, and scores what's left for obscurity. Filters like walk-only, night exploration and cheap eats steer it, a Surprise me button picks for you, and paths can be saved or exported as CSV or KML. Each result comes with its sources and any gaps, like unknown opening hours."
+  },
+  {
     "id": "agent-travel",
     "title": "Travel Agent",
     "kind": "Agent",
