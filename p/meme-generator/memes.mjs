@@ -32,6 +32,11 @@ export function pickAnother(items, currentId, random = Math.random) {
   return candidates.length ? candidates[Math.floor(random() * candidates.length)] : items[0];
 }
 
+export function textDirection(text) {
+  const firstLetter = text.match(/\p{L}/u)?.[0] ?? "";
+  return /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff]/u.test(firstLetter) ? "rtl" : "ltr";
+}
+
 // Split even unbroken words without dropping characters or breaking surrogate pairs.
 export function wrapText(text, measure, maxWidth) {
   const words = text.trim().split(/\s+/u).filter(Boolean);

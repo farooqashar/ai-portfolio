@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import fs from "node:fs";
-import { scenes, colors, memes, pickAnother, wrapText, fitCaption } from "../p/meme-generator/memes.mjs";
+import { scenes, colors, memes, pickAnother, wrapText, fitCaption, textDirection } from "../p/meme-generator/memes.mjs";
 
 test("every preset has a local scene and captions within the editor limit", () => {
   assert.equal(new Set(memes.map((meme) => meme.id)).size, memes.length);
@@ -63,4 +63,9 @@ test("all presets and maximum-length edits fit the PNG caption boxes without tru
 
 test("an intentionally blank caption stays blank", () => {
   assert.deepEqual(fitCaption(context, "", 840, 146).lines, []);
+});
+
+test("caption direction follows the first letter, not punctuation, digits, or emoji", () => {
+  for (const caption of ["مرحبا!", "שלום!", "🚀 123 مرحبا!", "... שלום world!"]) assert.equal(textDirection(caption), "rtl");
+  for (const caption of ["Hello!", "123 hello שלום", "🚀", "", "こんにちは!"]) assert.equal(textDirection(caption), "ltr");
 });

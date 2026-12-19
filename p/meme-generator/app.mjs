@@ -1,4 +1,4 @@
-import { scenes, colors, memes, pickAnother, fitCaption } from "./memes.mjs";
+import { scenes, colors, memes, pickAnother, fitCaption, textDirection } from "./memes.mjs";
 
 const $ = (id) => document.getElementById(id);
 const canvas = $("meme");
@@ -32,6 +32,7 @@ function drawMeme(target, meme, frame = colors[0].value, uppercase = false) {
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   for (const [text, middle] of [[meme.top, 93], [meme.bottom, 867]]) {
+    ctx.direction = textDirection(text);
     const { lines, size, lineHeight } = fitCaption(ctx, uppercase ? text.toUpperCase() : text, 840, 146);
     ctx.font = `700 ${size}px Arial, sans-serif`;
     lines.forEach((line, index) => ctx.fillText(line, 480, middle + (index - (lines.length - 1) / 2) * lineHeight));
