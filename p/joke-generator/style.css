@@ -61,7 +61,8 @@ h1 em { font-weight: 400; color: var(--accent); }
 .about-index { color: var(--muted); padding-top: 5px; font-size: 9px; }
 .about h2 { font-family: Georgia, "Times New Roman", serif; font-size: 23px; font-weight: 400; margin: 0 0 12px; letter-spacing: -.4px; }
 .about p { margin: 0; font-size: 13px; line-height: 1.8; color: var(--muted); max-width: 580px; }
-footer { display: flex; justify-content: space-between; gap: 24px; padding: 23px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; letter-spacing: .6px; }
+/* Leave a clear strip below the footer for the fixed feedback widget. */
+footer { display: flex; justify-content: space-between; gap: 24px; padding: 23px 0 80px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; letter-spacing: .6px; }
 footer span:last-child { letter-spacing: 1.5px; white-space: nowrap; }
 .noscript { padding: 18px; border: 1px solid var(--line); line-height: 1.6; }
 dialog { color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; max-width: min(480px, calc(100% - 32px)); padding: 28px; }
