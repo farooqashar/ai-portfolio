@@ -72,7 +72,7 @@ function renderLibrary() {
     const card = button("", "meme-card", () => {
       choose(meme);
       $("top-caption").focus({ preventScroll: true });
-      canvas.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" });
+      $("top-caption").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" });
     });
     card.dataset.id = meme.id;
     card.setAttribute("aria-label", `Remix ${meme.title}: ${meme.top}. ${meme.bottom}`);
