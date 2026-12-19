@@ -1213,6 +1213,23 @@
     "notes": "I exported a year of my Chrome history from Google Takeout and had Claude analyze it. That first version, with every search and place, stays private. This public page is a sanitized version: it ships only safe aggregates of my year, and parses a visitor's own MyActivity.json or History.json entirely in their browser, so their file is never uploaded anywhere."
   },
   {
+    "id": "joke-generator",
+    "title": "Joke Generator",
+    "kind": "Tool",
+    "year": 2026,
+    "summary": "A browser-only collection of 40 classic jokes. Pick a category, reveal the punchline, and copy a favorite for the group chat. No live AI or account needed.",
+    "builtWith": [
+      "Devin",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "url": "/p/joke-generator/",
+    "color": "#384B35",
+    "glyph": "J",
+    "notes": "Built with AI as a small, fully static HTML, CSS and JavaScript experiment. Forty classic, prewritten jokes are bundled locally across dad jokes, tech, wordplay and everyday life. A shuffled deck avoids repeats within each round; punchlines stay hidden until revealed, and copying includes a manual fallback. No model calls, API keys, backend or build step."
+  },
+  {
     "id": "meme-generator",
     "title": "Meme Studio",
     "kind": "Tool",
