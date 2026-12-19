@@ -1230,6 +1230,23 @@
     "notes": "Built with AI as a small, fully static HTML, CSS and JavaScript experiment. Forty classic, prewritten jokes are bundled locally across dad jokes, tech, wordplay and everyday life. A shuffled deck avoids repeats within each round; punchlines stay hidden until revealed, and copying includes a manual fallback. No model calls, API keys, backend or build step."
   },
   {
+    "id": "meme-generator",
+    "title": "Meme Studio",
+    "kind": "Tool",
+    "year": 2026,
+    "summary": "A little internet humor, made your own. Pick a meme, remix the captions, and save it as a PNG—all in your browser.",
+    "builtWith": [
+      "Devin",
+      "JavaScript",
+      "Canvas",
+      "SVG"
+    ],
+    "url": "/p/meme-generator/",
+    "color": "#6250C8",
+    "glyph": "M",
+    "notes": "Built with AI, but no AI runs when you use it. Twelve handpicked memes pair editable captions with four original SVG illustrations. Canvas renders the live preview and downloads a 960 × 960 PNG locally, with category filters, a surprise button, frame colors and an all-caps option. Plain HTML, CSS and JavaScript; no backend, API key or image service."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
