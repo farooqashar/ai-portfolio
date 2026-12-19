@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joke Generator · A little comic relief</title>
+  <link rel="icon" href="../../favicon.svg">
+  <meta name="description" content="A little comic relief. Pick a category and reveal a joke from a collection that runs entirely in your browser.">
+  <meta name="theme-color" content="#f8f5ed">
+  <link rel="stylesheet" href="style.css">
+  <script src="jokes.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="home-link" href="../../">← More things I made with AI</a>
+    <span class="edition">THE SMALL JOYS DEPARTMENT</span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> JOKE GENERATOR</p>
+        <h1 id="page-title">A little less<br><em>serious.</em></h1>
+        <p class="intro-copy">For your coffee break, your group chat,<br class="desktop-break"> or that meeting that could’ve been an email.</p>
+      </div>
+      <div class="smile-stamp" aria-hidden="true">
+        <svg viewBox="0 0 160 160" fill="none"><circle cx="80" cy="80" r="73" stroke="currentColor" stroke-width="2"/><path d="M50 61v15M110 61v15M47 96c12 27 54 27 66 0" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
+        <span>TAKE A LAUGH.<br>LEAVE THE STRESS.</span>
+      </div>
+    </section>
+    <section class="generator" aria-label="Joke collection">
+      <fieldset class="category-picker" id="categories" disabled>
+        <legend>Pick your kind of funny</legend>
+        <div class="category-options">
+          <button type="button" class="category active" data-category="all" aria-pressed="true">A bit of everything</button>
+          <button type="button" class="category" data-category="dad" aria-pressed="false">Dad jokes</button>
+          <button type="button" class="category" data-category="tech" aria-pressed="false">Tech life</button>
+          <button type="button" class="category" data-category="wordplay" aria-pressed="false">Wordplay</button>
+          <button type="button" class="category" data-category="everyday" aria-pressed="false">Everyday life</button>
+        </div>
+      </fieldset>
+      <article class="joke-card" aria-label="Current joke">
+        <div class="card-topline"><span class="joke-category" id="joke-category">A LITTLE COMIC RELIEF</span><span id="progress" class="progress"></span></div>
+        <div class="joke-content" aria-live="polite" aria-atomic="true">
+          <h2 id="setup">Your next laugh is right here.</h2>
+          <div id="punchline-wrap" hidden><p class="punchline-label">WAIT FOR IT…</p><p class="punchline" id="punchline"></p></div>
+        </div>
+        <div class="card-bottomline">
+          <button type="button" id="reveal" class="reveal-button" aria-controls="punchline-wrap" aria-expanded="false" disabled>Reveal punchline <span aria-hidden="true">↗</span></button>
+          <span id="card-note" class="card-note">A good pause is half the joke.</span>
+        </div>
+        <span class="card-corner" aria-hidden="true">☺</span>
+      </article>
+      <div class="actions">
+        <button type="button" class="next-button" id="next" disabled>Another one <span aria-hidden="true">→</span></button>
+        <button type="button" class="copy-button" id="copy" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg> Copy joke</button>
+        <p class="collection-note" id="collection-note">Loading the collection…</p>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <noscript><p class="noscript">Enable JavaScript to browse the collection. Here’s one in the meantime: Why did the scarecrow win an award? Because he was outstanding in his field.</p></noscript>
+    </section>
+    <section class="about" aria-label="About this little experiment">
+      <span class="about-index">A SMALL EXPERIMENT / 01</span>
+      <div><h2>Made with AI. Delivered without it.</h2><p>An AI-assisted build, not an AI comedian. These are classic, prewritten jokes in a small local collection. No prompts, no account, no live AI — just a button and a punchline.</p></div>
+    </section>
+  </main>
+  <footer><span>A little comic relief goes a long way.</span><span>PASS IT ON ↗</span></footer>
+  <dialog id="copy-dialog" aria-labelledby="copy-title">
+    <h2 id="copy-title">Copy this one for the group chat.</h2>
+    <p>Automatic copying isn’t available here. Select the text below and copy it.</p>
+    <label for="copy-text">The whole joke</label>
+    <textarea id="copy-text" rows="5" readonly></textarea>
+    <form method="dialog"><button class="next-button">Done</button></form>
+  </dialog>
+  <!-- Feedback widget (github.com/farooqashar/feedback-relay) -->
+  <script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · Joke Generator" data-position="left" defer></script>
+</body>
+</html>
