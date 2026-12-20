@@ -129,7 +129,7 @@
   {
     "id": "goto-links",
     "title": "goto links",
-    "kind": "Website",
+    "kind": "Tool",
     "year": 2026,
     "summary": "Short, memorable links to my profiles: goto.asharfarooq.xyz/linkedin, /gh, /ig, /resume and more.",
     "builtWith": [
