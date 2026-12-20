@@ -37,18 +37,20 @@ The demo photos belong to Ashar Farooq and already appear in his public
 They are not stock or AI-generated photographs. Titles are editorial;
 locations are kept at trip-region level where the original metadata does
 not identify a precise location. Years come from the trip dates.
+The demo selection excludes people, including incidental bystanders, keeping
+the gallery focused on landscapes, architecture, wildlife and small details.
 
 | Bundled image | Original filename |
 | --- | --- |
 | `blue-lagoon.jpg` | `trip9_2.jpg` |
-| `cape-town.jpg` | `trip8_1.jpg` |
+| `nashville-lines.jpg` | `trip13_3.jpg` |
+| `bay-from-above.jpg` | `trip12_2.jpg` |
 | `wild-company.jpg` | `trip8_4.JPG` |
-| `waterfront.jpg` | `trip1_5.jpg` |
-| `night-columns.jpg` | `trip1_3.jpg` |
-| `mexico-lettering.jpg` | `trip3_4.jpg` |
-| `mountain-passage.jpg` | `trip4_3.jpg` |
+| `small-world.jpg` | `trip5_3.jpg` |
+| `iceland-textures.jpg` | `trip9_3.jpg` |
+| `quiet-memorial.jpg` | `trip11_1.jpg` |
+| `empty-lecture.jpg` | `trip19_4.jpeg` |
 | `iceland-dusk.jpg` | `trip9_1.jpg` |
-| `golden-night.jpg` | `trip17_4.jpeg` |
 
 Copies were auto-oriented, resized to fit 1800 × 1800, stripped of metadata,
 and encoded as quality-85 JPEGs using ImageMagick. Originals are not included.

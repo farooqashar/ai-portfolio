@@ -1294,7 +1294,7 @@
     "url": "/p/photography-studio/",
     "color": "#5B8E7D",
     "glyph": "E",
-    "notes": "A static photography portfolio and private photo editor, built with AI. Nine photographs from my travel journal are bundled locally. Visitors can bring their own JPG, PNG, WebP or AVIF files, experiment with looks, exposure, contrast, saturation, warmth, rotation, flipping and centered ratio crops, then download a JPEG. Imports are resized to at most 2400 px, stay only in the current browser tab and are cleared on refresh; there is no upload service or photo storage. The preview and export share a dependency-free pixel pipeline."
+    "notes": "A static photography portfolio and private photo editor, built with AI. Nine people-free photographs from my travel journal are bundled locally. Visitors can bring their own JPG, PNG, WebP or AVIF files, experiment with looks, exposure, contrast, saturation, warmth, rotation, flipping and centered ratio crops, then download a JPEG. Imports are resized to at most 2400 px, stay only in the current browser tab and are cleared on refresh; there is no upload service or photo storage. The preview and export share a dependency-free pixel pipeline."
   },
   {
     "id": "khutbah-directory",
