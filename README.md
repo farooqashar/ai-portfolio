@@ -18,6 +18,7 @@ projects.json                    every project shown on the page
 p/<slug>/                        small sites hosted here, served at /p/<slug>/
 scripts/new-site.mjs             adds a hosted site and its gallery entry
 scripts/check-projects.mjs       checks projects.json before it ships
+scripts/test-gallery.mjs         tests the shared gallery
 templates/site/                  starter page for a new hosted site
 vercel.json, .vercelignore       deploy settings
 ```
@@ -71,9 +72,10 @@ Set `addedAt` once when you add the entry (`node -p 'new Date().toISOString()'` 
 
 ```sh
 node scripts/check-projects.mjs
+node --test scripts/test-gallery.mjs p/*/test*.mjs
 ```
 
-It checks `projects.json` against the fields below and the folders in `p/`, and prints one line per problem. A pull request runs the same check, because a single typo in `projects.json` blanks the whole gallery.
+The first command validates `projects.json` against the fields below and the folders in `p/`. The second runs the shared gallery and project tests. Pull requests run both commands.
 
 ## Entry fields
 

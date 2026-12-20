@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-const dir = new URL('../p/nyc-neighborhood-guesser/', import.meta.url);
+const dir = new URL('./', import.meta.url);
 const context = vm.createContext({ window: {} });
 vm.runInContext(fs.readFileSync(new URL('geometry.js', dir), 'utf8'), context);
 vm.runInContext(fs.readFileSync(new URL('data.js', dir), 'utf8'), context);

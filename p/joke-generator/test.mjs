@@ -1,10 +1,10 @@
-// Dependency-free behavior checks; run with node scripts/test-joke-generator.mjs.
+// Dependency-free behavior checks; run with node --test p/joke-generator/test.mjs.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import vm from "node:vm";
 
-const site = new URL("../p/joke-generator/", import.meta.url);
+const site = new URL("./", import.meta.url);
 const html = readFileSync(new URL("index.html", site), "utf8");
 const data = readFileSync(new URL("jokes.js", site), "utf8");
 const app = readFileSync(new URL("app.js", site), "utf8");

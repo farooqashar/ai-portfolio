@@ -35,7 +35,7 @@ are rounded to five decimals for outline size, not reference-point scoring.
 To intentionally regenerate the bundle (network required, Python stdlib only):
 
 ```sh
-python3 scripts/build-long-island-map.py
+python3 p/long-island-guesser/build-map.py
 ```
 
 The game itself only reads local files. The existing portfolio feedback widget
@@ -44,6 +44,6 @@ is the page's only third-party script and is not required for gameplay.
 ## Checks
 
 ```sh
-node --test scripts/test-long-island-guesser.mjs
+node --test p/long-island-guesser/test.mjs
 node scripts/check-projects.mjs
 ```

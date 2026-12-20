@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import fs from "node:fs";
-import { scenes, colors, memes, pickAnother, wrapText, fitCaption, textDirection } from "../p/meme-generator/memes.mjs";
+import { scenes, colors, memes, pickAnother, wrapText, fitCaption, textDirection } from "./memes.mjs";
 
 test("every preset has a local scene and captions within the editor limit", () => {
   assert.equal(new Set(memes.map((meme) => meme.id)).size, memes.length);
@@ -10,7 +10,7 @@ test("every preset has a local scene and captions within the editor limit", () =
     for (const caption of [meme.top, meme.bottom]) assert.ok(caption.length > 0 && caption.length <= 140);
   }
   for (const scene of scenes) {
-    assert.ok(fs.existsSync(new URL(`../p/meme-generator/${scene.id}.svg`, import.meta.url)));
+    assert.ok(fs.existsSync(new URL(`./${scene.id}.svg`, import.meta.url)));
   }
   for (const color of colors) assert.match(color.value, /^#[a-f0-9]{6}$/i);
 });

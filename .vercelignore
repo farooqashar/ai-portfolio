@@ -2,4 +2,7 @@ scripts
 templates
 README.md
 p/README.md
+p/*/test*.mjs
+p/long-island-guesser/build-map.py
+p/nyc-neighborhood-guesser/build-neighborhoods.mjs
 .github
