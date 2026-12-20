@@ -1281,6 +1281,22 @@
     "notes": "A fully static map game with 80 curated places across Nassau and Suffolk. Census outlines and reference points are bundled locally, so no map API, tiles, account or backend is needed. Drop a pin, see the straight-line miles off, and try to beat your ten-round score. Includes county modes, keyboard controls and browser-local personal bests."
   },
   {
+    "id": "photography-studio",
+    "title": "Elsewhere — Photography Studio",
+    "kind": "Website",
+    "year": 2026,
+    "summary": "A small collection of travel photographs by Ashar Farooq, and a private space to edit your own.",
+    "builtWith": [
+      "Devin",
+      "JavaScript",
+      "Canvas"
+    ],
+    "url": "/p/photography-studio/",
+    "color": "#5B8E7D",
+    "glyph": "E",
+    "notes": "A static photography portfolio and private photo editor, built with AI. Nine photographs from my travel journal are bundled locally. Visitors can bring their own JPG, PNG, WebP or AVIF files, experiment with looks, exposure, contrast, saturation, warmth, rotation, flipping and centered ratio crops, then download a JPEG. Imports are resized to at most 2400 px, stay only in the current browser tab and are cleared on refresh; there is no upload service or photo storage. The preview and export share a dependency-free pixel pipeline."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",

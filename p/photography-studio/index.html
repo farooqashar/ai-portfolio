@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elsewhere — photographs by Ashar Farooq</title>
+  <meta name="description" content="A collection of moments from Ashar Farooq’s travels. Wander through the photographs, or bring your own to a private, browser-only photo editor.">
+  <meta name="theme-color" content="#f6f4ed">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#collection">Skip to photographs</a>
+  <header class="site-header">
+    <a class="wordmark" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="5"/><path d="m16 3 7 12M28 10H14m13 14-7-12M16 29 9 17M4 22h14M5 8l7 12"/></svg>elsewhere</a>
+    <nav aria-label="Main navigation"><a href="#collection">The collection</a><a href="#about">A little context</a><button class="nav-upload upload-trigger" type="button">Bring a photo <span aria-hidden="true">↗</span></button></nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow"><span class="tiny-square" aria-hidden="true"></span> A VISUAL JOURNAL BY ASHAR FAROOQ</p><h1 id="page-title">For the love<br>of <em>looking.</em><span class="title-star" aria-hidden="true">✳</span></h1></div>
+      <div class="intro-aside"><p>Somewhere between getting lost<br class="desktop-break"> and finding something worth keeping.</p><p class="muted">A few frames from my travels.<br>And a little room to make your own.</p><button class="text-link" id="try-editor" type="button">Step into the darkroom <span aria-hidden="true">↗</span></button></div>
+    </section>
+    <section id="collection" aria-labelledby="collection-title">
+      <div class="collection-toolbar"><div class="section-label"><h2 id="collection-title">SELECTED FRAMES</h2><span id="photo-count">09</span></div><div class="filters" role="group" aria-label="Filter photographs"><button type="button" data-filter="All" aria-pressed="true">All frames</button><button type="button" data-filter="Nature" aria-pressed="false">Nature</button><button type="button" data-filter="Places" aria-pressed="false">Places</button><button type="button" data-filter="Details" aria-pressed="false">Details</button><button type="button" data-filter="Yours" aria-pressed="false">Yours <span id="upload-count">0</span></button></div></div>
+      <p class="collection-hint">A place, a pause, a point of view. <span>Choose a frame to view & edit ↗</span></p>
+      <div class="photo-grid" id="photo-grid"></div>
+      <div class="empty-state" id="empty-state" hidden><h3>Your next favorite frame?</h3><p>Bring a photo from your camera roll. It stays in this tab.</p><button class="button upload-trigger" type="button">Choose a photo <span aria-hidden="true">↗</span></button></div>
+      <div class="collection-footer"><span id="collection-note">Photographs by Ashar Farooq · 2022–2026</span><button class="text-link" id="clear-uploads" type="button" hidden>Clear your photos ×</button></div>
+    </section>
+    <section class="bring-section" id="drop-zone" aria-labelledby="bring-title">
+      <div class="frame-mark" aria-hidden="true"><span>+</span></div><div><p class="eyebrow">YOUR CAMERA ROLL HAS STORIES, TOO.</p><h2 id="bring-title">Make a frame <em>your own.</em></h2><p>Drop a photo here, or pick one from your device.<br>Find its mood. Play with the light. Keep what you love.</p><p class="privacy"><span aria-hidden="true">◈</span> Only in your browser. Never uploaded. No account.</p></div><div class="upload-action"><button class="button upload-trigger" type="button">Choose a photo <span aria-hidden="true">↗</span></button><span>JPG, PNG, WebP or AVIF · up to 25 MB each<br>Up to 12 photos · cleared when you leave or refresh</span></div>
+    </section>
+    <input id="photo-input" class="visually-hidden" tabindex="-1" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple aria-label="Choose photos to edit">
+    <p id="page-status" class="page-status" role="status" aria-live="polite"></p>
+    <section class="about" id="about" aria-labelledby="about-title"><p class="eyebrow">A LITTLE CONTEXT</p><div><h2 id="about-title">Not a destination.<br><em>A way of seeing.</em></h2><p>I’m Ashar. These are little pieces of places I’ve been — the big views, the passing details, the moments in between. No grand thesis. Just things that made me stop and look.</p><a href="https://ashar-travel.vercel.app" target="_blank" rel="noopener noreferrer" class="text-link">More from my travels <span aria-hidden="true">↗</span></a></div><span class="about-stamp" aria-hidden="true">GO SOMEWHERE<br><span>↗</span><br>NOTICE SOMETHING</span></section>
+  </main>
+  <footer><a class="home-link" href="../../">← More things I made with AI</a><span>A small collection. An open invitation.</span><a href="https://asharfarooq.xyz" target="_blank" rel="noopener noreferrer">Ashar Farooq ↗</a></footer>
+  <noscript><p class="noscript">This gallery and photo editor need JavaScript. You can also see the photographs on <a href="https://ashar-travel.vercel.app">Ashar Travel</a>.</p></noscript>
+  <dialog id="editor" aria-labelledby="editor-title" aria-describedby="editor-privacy">
+    <div class="editor-header"><div><p class="eyebrow">THE DARKROOM <span aria-hidden="true">/</span> A LITTLE EXPERIMENT</p><h2 id="editor-title">Your frame</h2></div><button id="close-editor" type="button" class="close-button" aria-label="Close photo editor">×</button></div>
+    <div class="editor-body"><div class="preview-panel"><div class="preview-top"><span id="preview-label">EDITED PREVIEW</span><button id="compare" type="button" aria-pressed="false" disabled>Show original</button></div><div class="canvas-wrap"><canvas id="preview" width="900" height="600" role="img" aria-label="Photo preview">Your photo preview appears here.</canvas><p id="loading-photo">Loading photograph…</p></div><div class="preview-bottom"><span id="photo-location"></span><span id="export-size"></span></div></div>
+    <form class="controls" id="edit-form"><fieldset id="editor-controls" disabled><legend class="visually-hidden">Photo adjustments</legend><div class="control-heading"><h3>Find the feeling.</h3><button id="reset" type="button" class="text-link">Reset ↺</button></div><p class="control-copy">A starting point, not a rule.</p><div id="presets" class="presets" role="group" aria-label="Photo looks"></div><div class="sliders" id="sliders"></div><div class="crop-row"><label for="crop">Framing</label><select id="crop"><option value="original">Original ratio</option><option value="1">Square · 1:1</option><option value="0.8">Portrait · 4:5</option><option value="1.7777777778">Wide · 16:9</option></select></div><p class="crop-note">Ratio crops are centered.</p><div class="transform-buttons"><button type="button" id="rotate">↻ Rotate 90°</button><button type="button" id="flip" aria-pressed="false">↔ Flip</button></div><button class="button download" type="button" id="download">Download photo <span aria-hidden="true">↓</span></button><p class="export-note">JPEG · up to 2400 px · no watermark<br>Downloads your edited version, even while comparing.</p></fieldset><p class="editor-status" id="editor-status" role="status" aria-live="polite"></p><p id="editor-privacy" class="editor-privacy">Your original stays untouched. Edits and imports stay in this tab; download to keep them.</p></form></div>
+  </dialog>
+  <!-- Portfolio feedback is separate from photo editing; no image is sent to it. -->
+  <script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · Elsewhere Photography Studio" defer></script>
+</body>
+</html>
