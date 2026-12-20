@@ -1215,7 +1215,7 @@
   {
     "id": "joke-generator",
     "title": "Joke Generator",
-    "kind": "Tool",
+    "kind": "Website",
     "year": 2026,
     "summary": "A browser-only collection of 40 classic jokes. Pick a category, reveal the punchline, and copy a favorite for the group chat. No live AI or account needed.",
     "builtWith": [
@@ -1232,7 +1232,7 @@
   {
     "id": "meme-generator",
     "title": "Meme Remix",
-    "kind": "Tool",
+    "kind": "Website",
     "year": 2026,
     "summary": "A little internet humor, made your own. Pick a meme, remix the captions, and save it as a PNG—all in your browser.",
     "builtWith": [
