@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import vm from "node:vm";
 
-const site = new URL("../p/offline-music/", import.meta.url);
+const site = new URL("./", import.meta.url);
 const tracks = JSON.parse(readFileSync(new URL("tracks.json", site), "utf8"));
 const worker = readFileSync(new URL("sw.js", site), "utf8");
 const app = readFileSync(new URL("app.js", site), "utf8");
