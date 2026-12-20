@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Rebuild the game's bundled public-domain Census map. Python stdlib only."""
+import csv
+import io
+import json
+from pathlib import Path
+import struct
+from urllib.request import urlopen
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCES = {
+    'places': 'https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_36_place_500k.zip',
+    'counties': 'https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip',
+    'points': 'https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_36.txt',
+}
+SELECTION = {
+    'Nassau': 'Great Neck|Port Washington|Manhasset|Roslyn|Glen Cove|Oyster Bay|Bayville|Syosset|Jericho|Hicksville|Bethpage|Plainview|Farmingdale|Massapequa|Massapequa Park|Seaford|Wantagh|Merrick|Bellmore|Freeport|Baldwin|Rockville Centre|Oceanside|Long Beach|Valley Stream|Lynbrook|Garden City|Mineola|Westbury|New Hyde Park',
+    'Suffolk': 'Huntington|Huntington Station|Cold Spring Harbor|Northport|East Northport|Commack|Smithtown|Kings Park|Stony Brook|Setauket|Port Jefferson|Mount Sinai|Miller Place|Rocky Point|Shoreham|Wading River|Riverhead|Mattituck|Cutchogue|Southold|Greenport|Orient|Shelter Island|Westhampton Beach|Hampton Bays|Southampton|Sag Harbor|Bridgehampton|East Hampton|Amagansett|Montauk|Babylon|Lindenhurst|Deer Park|Islip|Bay Shore|Brentwood|Ronkonkoma|Sayville|Patchogue|Center Moriches|Mastic|Shirley|Bellport|Holbrook|Holtsville|Medford|Coram|Hauppauge|Bohemia',
+}
+
+
+def shapes(archive):
+    """Read polygon records and their DBF attributes; preserve all rings/holes."""
+    z = ZipFile(io.BytesIO(archive))
+    dbf = z.read(next(n for n in z.namelist() if n.endswith('.dbf')))
+    count, header, size = struct.unpack_from('<IHH', dbf, 4)
+    fields = []
+    for offset in range(32, header - 1, 32):
+        name = dbf[offset:offset + 11].split(b'\0')[0].decode()
+        fields.append((name, dbf[offset + 16]))
+    records = []
+    for i in range(count):
+        row = dbf[header + i * size:header + (i + 1) * size]
+        pos, record = 1, {}
+        for name, length in fields:
+            record[name] = row[pos:pos + length].decode('utf-8').strip()
+            pos += length
+        records.append(record)
+    shp = z.read(next(n for n in z.namelist() if n.endswith('.shp')))
+    offset = 100
+    for record in records:
+        length = struct.unpack_from('>i', shp, offset + 4)[0] * 2
+        body = shp[offset + 8:offset + 8 + length]
+        offset += 8 + length
+        if struct.unpack_from('<i', body)[0] != 5:
+            raise ValueError('Expected a polygon shapefile')
+        parts, points = struct.unpack_from('<ii', body, 36)
+        starts = list(struct.unpack_from('<' + 'i' * parts, body, 44)) + [points]
+        coords = [list(struct.unpack_from('<dd', body, 44 + parts * 4 + i * 16)) for i in range(points)]
+        yield record, [coords[a:b] for a, b in zip(starts, starts[1:])]
+
+
+def contains(rings, point):
+    x, y = point
+    inside = False
+    for ring in rings:
+        for (ax, ay), (bx, by) in zip(ring, ring[1:]):
+            if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax:
+                inside = not inside
+    return inside
+
+
+def rounded(rings):
+    return [[[round(x, 5), round(y, 5)] for x, y in ring] for ring in rings]
+
+
+def main():
+    # No build step at runtime: only run this script to intentionally refresh data.
+    blobs = {name: urlopen(url, timeout=90).read() for name, url in SOURCES.items()}
+    counties = [dict(name=p['NAME'], rings=r) for p, r in shapes(blobs['counties']) if p['GEOID'] in ('36059', '36103')]
+    rows = [{k.strip(): v.strip() for k, v in r.items()} for r in csv.DictReader(io.StringIO(blobs['points'].decode()), delimiter='\t')]
+    gazetteer = {r['GEOID']: r for r in rows}
+    outlines, towns = [], []
+    for props, rings in shapes(blobs['places']):
+        gaz = gazetteer.get(props['GEOID'])
+        if not gaz:
+            continue
+        point = [float(gaz['INTPTLONG'].strip()), float(gaz['INTPTLAT'].strip())]
+        county = next((c['name'] for c in counties if contains(c['rings'], point)), None)
+        if not county:
+            continue
+        outlines.append(dict(id=props['GEOID'], rings=rounded(rings)))
+        if props['NAME'] in SELECTION[county].split('|'):
+            towns.append(dict(id=props['GEOID'], name=props['NAME'], county=county, kind=props['NAMELSAD'], point=point))
+    expected = {(c, n) for c, names in SELECTION.items() for n in names.split('|')}
+    missing = expected - {(t['county'], t['name']) for t in towns}
+    if missing:
+        raise ValueError(f'Selected places missing: {sorted(missing)}')
+    for county in counties:
+        county['rings'] = rounded(county['rings'])
+    data = dict(counties=counties, outlines=outlines, towns=towns)
+    target = ROOT / 'p/long-island-guesser/data.mjs'
+    target.write_text('// Generated by scripts/build-long-island-map.py. U.S. Census Bureau, 2024.\nexport const geography = ' + json.dumps(data, separators=(',', ':')) + ';\n')
+    print(f'Bundled {len(towns)} prompts and {len(outlines)} place outlines ({target.stat().st_size:,} bytes).')
+
+
+if __name__ == '__main__':
+    main()

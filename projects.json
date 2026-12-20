@@ -1247,6 +1247,23 @@
     "notes": "Built with AI, but no AI runs when you use it. Twelve handpicked memes pair editable captions with four original SVG illustrations. Canvas renders the live preview and downloads a 960 × 960 PNG locally, with category filters, a surprise button, frame colors and an all-caps option. Plain HTML, CSS and JavaScript; no backend, API key or image service."
   },
   {
+    "id": "long-island-guesser",
+    "title": "Long Island, Located",
+    "kind": "Website",
+    "year": 2026,
+    "summary": "A hyperlocal map game: find Long Island towns, villages and hamlets, then see how many miles off you were.",
+    "builtWith": [
+      "Devin",
+      "JavaScript",
+      "SVG",
+      "U.S. Census data"
+    ],
+    "url": "/p/long-island-guesser/",
+    "color": "#184A43",
+    "glyph": "L",
+    "notes": "A fully static map game with 80 curated places across Nassau and Suffolk. Census outlines and reference points are bundled locally, so no map API, tiles, account or backend is needed. Drop a pin, see the straight-line miles off, and try to beat your ten-round score. Includes county modes, keyboard controls and browser-local personal bests."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
