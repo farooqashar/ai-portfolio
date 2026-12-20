@@ -8,6 +8,8 @@ The site is plain HTML, CSS and JavaScript with no build step. Every card on the
 
 Each project's detail view can be linked directly as `https://ai.asharfarooq.xyz/#<id>`, using the entry's `id`.
 
+Choose **Recently added** in the gallery's Sort menu to see the latest additions first.
+
 ## What's in the repo
 
 ```
@@ -52,6 +54,7 @@ Sites with a build step, apps with a server, repos and automations stay where th
   "title": "Project name",
   "kind": "Website",
   "year": 2026,
+  "addedAt": "2026-12-20T22:25:44.000Z",
   "summary": "One or two sentences on what it does.",
   "builtWith": ["Claude", "Vercel"],
   "url": "https://live-link",
@@ -62,7 +65,7 @@ Sites with a build step, apps with a server, repos and automations stay where th
 }
 ```
 
-Then commit and push. Vercel redeploys on every push to `main`.
+Set `addedAt` once when you add the entry (`node -p 'new Date().toISOString()'` prints the current timestamp). The hosted-site script sets it automatically. Then commit and push. Vercel redeploys on every push to `main`.
 
 ### Check before you push
 
@@ -80,6 +83,7 @@ It checks `projects.json` against the fields below and the folders in `p/`, and 
 | `title`, `summary` | yes | Card title and one- or two-sentence description. |
 | `kind` | yes | Becomes a filter: Website, Tool, Agent, Knowledge base, Automation. A new value adds a new filter. |
 | `year` | yes | Shown in the detail view. |
+| `addedAt` | yes | When the entry was added to the gallery, as a UTC ISO timestamp with milliseconds. Used for Recently added, not changed on edits. |
 | `builtWith` | yes | Tools and tech, shown as tags in the detail view. |
 | `notes` | yes | The "How it's built" paragraph in the detail view. |
 | `color`, `glyph` | yes | Card cover color and the large character on it. |

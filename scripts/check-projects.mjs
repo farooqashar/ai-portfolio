@@ -26,7 +26,8 @@ if (!Array.isArray(projects)) {
 
 const slugRe = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const hostedRe = /^\/p\/([a-z0-9]+(?:-[a-z0-9]+)*)\/$/;
-const required = ["id", "title", "summary", "kind", "year", "builtWith", "notes", "color", "glyph"];
+const addedAtRe = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
+const required = ["id", "title", "summary", "kind", "year", "addedAt", "builtWith", "notes", "color", "glyph"];
 const seen = new Map();
 const hosted = new Set();
 const isEmpty = (v) => v === undefined || v === null || (typeof v === "string" && !v.trim());
@@ -55,6 +56,12 @@ projects.forEach((p, i) => {
     else seen.set(p.id, i);
   }
   if (!isEmpty(p.year) && !Number.isInteger(p.year)) problem(`"year" must be a whole number, like 2026.`);
+  if (!isEmpty(p.addedAt)) {
+    const timestamp = typeof p.addedAt === "string" && addedAtRe.test(p.addedAt) ? Date.parse(p.addedAt) : NaN;
+    if (!Number.isFinite(timestamp) || new Date(timestamp).toISOString() !== p.addedAt) {
+      problem(`"addedAt" must be a UTC timestamp like "2026-12-20T22:25:44.000Z".`);
+    }
+  }
   if (!isEmpty(p.builtWith)) {
     if (!Array.isArray(p.builtWith) || !p.builtWith.length || p.builtWith.some((t) => typeof t !== "string" || !t.trim())) {
       problem(`"builtWith" must be a non-empty list of strings.`);
