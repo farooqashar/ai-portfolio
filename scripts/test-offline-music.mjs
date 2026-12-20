@@ -6,7 +6,40 @@ import vm from "node:vm";
 const site = new URL("../p/offline-music/", import.meta.url);
 const tracks = JSON.parse(readFileSync(new URL("tracks.json", site), "utf8"));
 const worker = readFileSync(new URL("sw.js", site), "utf8");
+const app = readFileSync(new URL("app.js", site), "utf8");
 const scope = "https://example.com/p/offline-music/";
+
+async function setupPlayer(localStorage, audio = {}) {
+  class Element {
+    children = [];
+    dataset = {};
+    attributes = new Map();
+    style = { setProperty() {} };
+    classList = { add() {}, toggle() {} };
+    value = "";
+    addEventListener(type, fn) { this[type] = fn; }
+    setAttribute(key, value) { this.attributes.set(key, String(value)); }
+    getAttribute(key) { return this.attributes.get(key); }
+    removeAttribute(key) { this.attributes.delete(key); }
+    get firstElementChild() { return this.children[0]; }
+    append(...elements) { this.children.push(...elements); }
+    replaceChildren(...elements) { this.children = elements; }
+    add(option) { this.append(option); }
+  }
+  const elements = new Map([["audio", Object.assign(new Element(), audio)]]);
+  const element = (id) => {
+    if (!elements.has(id)) elements.set(id, new Element());
+    return elements.get(id);
+  };
+  const tabs = [Object.assign(new Element(), { dataset: { library: "all" } }),
+    Object.assign(new Element(), { dataset: { library: "liked" } })];
+  await vm.runInNewContext(`(async () => { ${app} })()`, {
+    document: { getElementById: element, querySelectorAll: () => tabs, createElement: () => new Element() },
+    fetch: async () => Response.json(tracks.slice(0, 2)),
+    navigator: {}, localStorage, Option: Element, HTMLMediaElement: { NETWORK_NO_SOURCE: 3 },
+  });
+  return { element, tabs };
+}
 
 function setup({ audio = [], fail = false } = {}) {
   const handlers = {};
@@ -40,6 +73,31 @@ function setup({ audio = [], fail = false } = {}) {
     },
   };
 }
+
+test("one tab does not overwrite favorites added since it loaded", async () => {
+  let stored = null;
+  const storage = { getItem: () => stored, setItem: (_, value) => { stored = value; } };
+  const first = await setupPlayer(storage);
+  const second = await setupPlayer(storage);
+  first.element("tracks").children[0].children[2].click();
+  second.element("tracks").children[1].children[2].click();
+  assert.deepEqual(JSON.parse(stored), [tracks[0].id, tracks[1].id]);
+  first.element("tracks").children[0].children[2].click();
+  assert.deepEqual(JSON.parse(stored), [tracks[1].id]);
+});
+
+test("favorites still toggle in memory when storage rejects writes", async () => {
+  const { element } = await setupPlayer({
+    getItem: () => null,
+    setItem() { throw new Error("storage blocked"); },
+  });
+  const [first, second] = element("tracks").children.map((row) => row.children[2]);
+  first.click();
+  second.click();
+  first.click();
+  assert.equal(first.getAttribute("aria-pressed"), "false");
+  assert.equal(second.getAttribute("aria-pressed"), "true");
+});
 
 test("the collection has 30 distinct local recordings with catalog credits", () => {
   assert.equal(tracks.length, 30);

@@ -9,12 +9,20 @@ let current = null;
 let visible = [];
 let library = "all";
 let likes = new Set();
+let savedLikes;
 let worker;
 
-try {
-  const saved = JSON.parse(localStorage.getItem(storageKey));
-  if (Array.isArray(saved)) likes = new Set(saved);
-} catch {}
+function refreshLikes() {
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved === savedLikes) return;
+    const ids = JSON.parse(saved);
+    likes = new Set(Array.isArray(ids) ? ids : []);
+    savedLikes = saved;
+  } catch {}
+}
+
+refreshLikes();
 
 function make(tag, className, text) {
   const element = document.createElement(tag);
@@ -52,9 +60,14 @@ function trackRow(track) {
   }
   markLike();
   like.addEventListener("click", () => {
+    refreshLikes();
     if (likes.has(track.id)) likes.delete(track.id);
     else likes.add(track.id);
-    try { localStorage.setItem(storageKey, JSON.stringify([...likes])); } catch {}
+    try {
+      const saved = JSON.stringify([...likes]);
+      localStorage.setItem(storageKey, saved);
+      savedLikes = saved;
+    } catch {}
     if (library === "liked") {
       const index = visible.indexOf(track);
       render();
