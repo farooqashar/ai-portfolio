@@ -177,8 +177,8 @@ footer details p { text-align: left; }
   footer>p { font-size: 8px; }
   footer details { text-align: left; margin-top: 12px; }
   .map-legend { left: 10px; font-size: 8px; gap: 11px; }
-  .map-tools { right: 10px; top: 10px; }
+  .map-tools { right: auto; left: 10px; top: 10px; }
   .map-tools button { width: 38px; height: 38px; }
-  .compass { top: 11px; left: 12px; }
+  .compass { top: 11px; left: auto; right: 12px; }
 }
 @media (prefers-reduced-motion: no-preference) { button { transition: background .15s, color .15s; } }
