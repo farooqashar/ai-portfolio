@@ -43,7 +43,7 @@ the gallery focused on landscapes, architecture, wildlife and small details.
 | Bundled image | Original filename |
 | --- | --- |
 | `blue-lagoon.jpg` | `trip9_2.jpg` |
-| `nashville-lines.jpg` | `trip13_3.jpg` |
+| `open-sky.jpg` | `trip6_3.jpg` |
 | `bay-from-above.jpg` | `trip12_2.jpg` |
 | `wild-company.jpg` | `trip8_4.JPG` |
 | `small-world.jpg` | `trip5_3.jpg` |

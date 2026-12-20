@@ -1,7 +1,7 @@
 // People-free selections from Ashar's public travel journal. See README.md for provenance.
 export const photos = [
   { id: 'blue-lagoon', title: 'A softer kind of blue', location: 'Iceland', year: '2023', category: 'Nature', alt: 'Milky blue geothermal water, dark lava rocks and steam beneath an overcast Icelandic sky.' },
-  { id: 'nashville-lines', title: 'A study in straight lines', location: 'Nashville, Tennessee', year: '2022', category: 'Places', alt: 'Tall stone columns and dark windows above an empty lawn outside Nashville’s courthouse.' },
+  { id: 'open-sky', title: 'A little more sky', location: 'Midwest US travels', year: '2024', category: 'Places', alt: 'A broad city panorama beneath blue sky and scattered clouds, seen from an empty rocky overlook.' },
   { id: 'bay-from-above', title: 'The city meets the blue', location: 'San Francisco, California', year: '2022', category: 'Places', alt: 'San Francisco rooftops below a blue bay, with sailboats and the Golden Gate Bridge in the distance.' },
   { id: 'wild-company', title: 'An unexpected hello', location: 'South Africa travels', year: '2023', category: 'Nature', alt: 'An elephant standing beside a safari vehicle in dry woodland.' },
   { id: 'small-world', title: 'A city, in miniature', location: 'Seattle, Washington', year: '2024', category: 'Details', alt: 'Rows of miniature Space Needle souvenirs on a warmly lit shop shelf, with a softly blurred background.' },
