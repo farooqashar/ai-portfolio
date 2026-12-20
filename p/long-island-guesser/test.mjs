@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Game, distanceMiles, scoreFor, project, unproject } from '../p/long-island-guesser/game.mjs';
-import { geography } from '../p/long-island-guesser/data.mjs';
-import { readBests, recordBest } from '../p/long-island-guesser/records.mjs';
+import { Game, distanceMiles, scoreFor, project, unproject } from './game.mjs';
+import { geography } from './data.mjs';
+import { readBests, recordBest } from './records.mjs';
 
 test('distance uses miles, is symmetric, and matches NYC–Montauk distance', () => {
   const nyc = [-74.006, 40.7128], montauk = [-71.9545, 41.0359];

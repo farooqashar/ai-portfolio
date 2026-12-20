@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import fs from 'node:fs';
-import { adjustPixels, defaults, frameGeometry, presets, downloadName, renderPhoto } from '../p/photography-studio/edit.mjs';
-import { photos } from '../p/photography-studio/photos.mjs';
+import { adjustPixels, defaults, frameGeometry, presets, downloadName, renderPhoto } from './edit.mjs';
+import { photos } from './photos.mjs';
 
 test('neutral adjustments preserve pixel values and alpha exactly', () => {
   const original = new Uint8ClampedArray([0, 20, 255, 120, 255, 130, 0, 255]);
@@ -90,7 +90,7 @@ test('every demo photo is unique, bundled locally and has a caption and alt text
   for (const photo of photos) {
     assert.ok(photo.alt.length > 20 && photo.title && photo.location && photo.year);
     assert.ok(['Nature', 'Places', 'Details'].includes(photo.category));
-    assert.ok(fs.existsSync(new URL(`../p/photography-studio/${photo.src}`, import.meta.url)));
+    assert.ok(fs.existsSync(new URL(`./${photo.src}`, import.meta.url)));
     assert.equal(photo.uploaded, false);
   }
 });

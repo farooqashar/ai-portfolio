@@ -61,7 +61,7 @@ From the repository root:
 
 ```sh
 node scripts/check-projects.mjs
-node --test scripts/test-photography-studio.mjs
+node --test p/photography-studio/test.mjs
 ```
 
 `edit.mjs` implements both preview and export through the same pixel pipeline,

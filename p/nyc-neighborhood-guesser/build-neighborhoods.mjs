@@ -1,5 +1,5 @@
 // Refresh the bundled NYC DCP 2020 NTA outlines. Not used at runtime.
-// node scripts/build-nyc-neighborhoods.mjs
+// node p/nyc-neighborhood-guesser/build-neighborhoods.mjs
 import fs from 'node:fs/promises';
 
 const source = 'https://data.cityofnewyork.us/resource/9nt8-h7nd.json?$limit=1000';
@@ -37,6 +37,6 @@ const areas = rows.map(row => ({
   residential: row.ntatype === '0',
   polygons: row.the_geom.coordinates.map(polygon => polygon.map(simplify))
 }));
-const out = new URL('../p/nyc-neighborhood-guesser/data.js', import.meta.url);
+const out = new URL('./data.js', import.meta.url);
 await fs.writeFile(out, `// NYC DCP 2020 NTAs, via NYC Open Data (9nt8-h7nd).\n// Simplified to ~3m and rounded to five decimal places. See README.md.\nwindow.NYC_AREAS = ${JSON.stringify(areas)};\n`);
 console.log(`Saved ${areas.length} areas; ${areas.filter(a => a.residential).length} playable neighborhoods.`);
