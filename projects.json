@@ -129,7 +129,7 @@
   {
     "id": "goto-links",
     "title": "goto links",
-    "kind": "Tool",
+    "kind": "Website",
     "year": 2026,
     "summary": "Short, memorable links to my profiles: goto.asharfarooq.xyz/linkedin, /gh, /ig, /resume and more.",
     "builtWith": [
@@ -537,7 +537,7 @@
   {
     "id": "model-key-tester",
     "title": "Model API Key Tester",
-    "kind": "Tool",
+    "kind": "Website",
     "year": 2026,
     "summary": "Check that an AI API key works and see what it can reach: list every model on the key, then chat with any of them and see timing, tokens and the raw provider error.",
     "builtWith": [
@@ -553,7 +553,7 @@
   {
     "id": "overnight-tracker",
     "title": "Overnight Tracker",
-    "kind": "Tool",
+    "kind": "Website",
     "year": 2026,
     "summary": "A small full-stack log of the nights I stay in the city: the date, the reason (a late outing, an early flight, a conference the next day) and notes, with filters to look back.",
     "builtWith": [
@@ -1199,7 +1199,7 @@
   {
     "id": "browsing-wrapped",
     "title": "Browsing Wrapped",
-    "kind": "Tool",
+    "kind": "Website",
     "year": 2026,
     "summary": "A Spotify Wrapped for your Chrome history: drop in a Google Takeout export and see your year by month, category, AI tools and top sites. It opens on my own year, with the personal details left out.",
     "builtWith": [

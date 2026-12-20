@@ -89,6 +89,8 @@ It checks `projects.json` against the fields below and the folders in `p/`, and 
 | `featured` | no | Makes the card twice as wide. Use sparingly: aim for 5 to 8 at a time, near the top of the file, so they read as the highlights. |
 | `wide` | no | Makes the card span the full row. Used for the last card. |
 
+Choose `Website` for things people open and use in a browser, including interactive apps, dashboards and redirect sites, whether static or backed by a server. Reserve `Tool` for MCP servers, CLIs, bots and reusable integrations such as the feedback widget, rather than standalone browser apps. `Agent`, `Knowledge base` and `Automation` remain separate categories.
+
 On a wide screen the grid has four columns, and a featured card takes two. If cards and featured cards don't add up to a multiple of four, the last row comes out short, so balance them by featuring or unfeaturing a card.
 
 ## Run locally
