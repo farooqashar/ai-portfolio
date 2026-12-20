@@ -69,6 +69,12 @@
 
   function setView(next) {
     view = { ...next };
+    // A crosshair moved near an edge can leave the viewport after zooming.
+    // Keep the next keyboard pin visible in every view, including reset/pan.
+    if (cursor) {
+      const margin = Math.min(view.w, view.h) * .04;
+      cursor = [Math.max(view.x + margin, Math.min(view.x + view.w - margin, cursor[0])), Math.max(view.y + margin, Math.min(view.y + view.h - margin, cursor[1]))];
+    }
     svg.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`);
     drawPins();
   }
