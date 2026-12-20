@@ -1395,6 +1395,21 @@
     "notes": "I record Friday khutbahs with Granola, which summarizes the audio, and my notes are backed up to Google Drive every month. AI read the summaries, wrote each khutbah's takeaways, outline and the verses it cited into one JSON file, and built the page around it. Adding a new Friday means adding one entry to that file."
   },
   {
+    "id": "offline-music",
+    "title": "Offline Jukebox",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-20T22:59:07.277Z",
+    "summary": "Thirty classic vocal recordings you can save and play offline, with favorites, search, and lyrics or recording notes.",
+    "builtWith": [
+      "Claude"
+    ],
+    "url": "/p/offline-music/",
+    "color": "#00798C",
+    "glyph": "O",
+    "notes": "I made a static jukebox with 30 public-domain vocal recordings from the Library of Congress, plus lyrics or recording notes. A service worker saves the whole collection on the device, and favorites stay in the browser. No account or streaming service is needed."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
