@@ -17,3 +17,4 @@ jobs:
       - run: node scripts/check-projects.mjs
       - run: node scripts/test-joke-generator.mjs
       - run: node --test scripts/test-long-island-guesser.mjs
+      - run: node --test scripts/test-photography-studio.mjs
