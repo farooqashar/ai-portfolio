@@ -94,11 +94,13 @@ const palette = ["#E4572E", "#1B998B", "#3A2FE0", "#F2B134", "#C1292E", "#5B8E7D
 const used = new Set(projects.map((p) => p.color));
 const color = palette.find((c) => !used.has(c)) || palette[projects.length % palette.length];
 
+const now = new Date();
 const entry = {
   id: slug,
   title,
   kind: "Website",
-  year: new Date().getFullYear(),
+  year: now.getFullYear(),
+  addedAt: now.toISOString(),
   summary,
   builtWith: ["Claude"],
   url: `/p/${slug}/`,

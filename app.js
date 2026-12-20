@@ -48,6 +48,7 @@
   // Search and sort
   const haystack = (p) => [p.title, p.summary, p.kind, p.notes, p.schedule, ...(p.builtWith || [])].join(" ").toLowerCase();
   const sorters = {
+    recent: (a, b) => (b.addedAt ?? "").localeCompare(a.addedAt ?? ""),
     az: (a, b) => a.title.localeCompare(b.title),
     za: (a, b) => b.title.localeCompare(a.title),
     kind: (a, b) => a.kind.localeCompare(b.kind) || a.title.localeCompare(b.title),
