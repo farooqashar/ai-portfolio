@@ -1247,6 +1247,23 @@
     "notes": "Built with AI, but no AI runs when you use it. Twelve handpicked memes pair editable captions with four original SVG illustrations. Canvas renders the live preview and downloads a 960 × 960 PNG locally, with category filters, a surprise button, frame colors and an all-caps option. Plain HTML, CSS and JavaScript; no backend, API key or image service."
   },
   {
+    "id": "nyc-neighborhood-guesser",
+    "title": "NYC Neighborhood Guesser",
+    "kind": "Website",
+    "year": 2026,
+    "summary": "One neighborhood name. One pin. How well do you know the five boroughs?",
+    "builtWith": [
+      "Devin",
+      "JavaScript",
+      "SVG",
+      "NYC Open Data"
+    ],
+    "url": "/p/nyc-neighborhood-guesser/",
+    "color": "#224D40",
+    "glyph": "N",
+    "notes": "A static, label-free map game built with AI. NYC Department of City Planning outlines are bundled locally, with 197 residential areas across all five boroughs. Each ten-round game scores map clicks by miles from the target neighborhood, with borough practice and a personal best saved in the browser. No map API, account or backend."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
