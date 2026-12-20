@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Game, distanceMiles, scoreFor, project, unproject } from '../p/long-island-guesser/game.mjs';
 import { geography } from '../p/long-island-guesser/data.mjs';
+import { readBests, recordBest } from '../p/long-island-guesser/records.mjs';
 
 test('distance uses miles, is symmetric, and matches NYC–Montauk distance', () => {
   const nyc = [-74.006, 40.7128], montauk = [-71.9545, 41.0359];
@@ -66,4 +67,22 @@ test('skips score zero and do not distort the average distance of placed pins', 
   while (game.phase !== 'complete') { game.answer(); game.next(); }
   assert.equal(game.results.length, 10);
   assert.equal(game.guessed.length, 1);
+});
+
+test('stale tabs preserve newer records in other areas and never lower a best', () => {
+  let value = null;
+  const storage = { getItem: () => value, setItem: (_, next) => value = next };
+  const firstTab = readBests(storage), secondTab = readBests(storage);
+  recordBest(storage, firstTab, 'Nassau', 8500);
+  recordBest(storage, secondTab, 'Suffolk', 9000);
+  recordBest(storage, firstTab, 'Suffolk', 1000);
+  assert.deepEqual(readBests(storage), { Nassau: 8500, Suffolk: 9000 });
+});
+
+test('blocked or corrupt storage never prevents recording an in-memory best', () => {
+  assert.deepEqual(readBests(undefined), {});
+  assert.deepEqual(recordBest(undefined, { all: 500 }, 'all', 100), { all: 500 });
+  for (const value of ['broken JSON', 'null', '[]', '{"Nassau":-10,"Suffolk":99999,"all":"1000"}']) {
+    assert.deepEqual(readBests({ getItem: () => value }), {});
+  }
 });

@@ -1,5 +1,6 @@
 import { geography } from './data.mjs';
 import { Game, project, unproject, ROUNDS } from './game.mjs';
+import { readBests, recordBest } from './records.mjs';
 
 const $ = id => document.getElementById(id);
 const svg = $('map');
@@ -9,9 +10,9 @@ const fmt = new Intl.NumberFormat('en-US');
 let game, pin, view = { x: 0, y: 0, k: 1 };
 let crosshair = [550, 280];
 let drag = null;
-let best = {};
-try { best = JSON.parse(localStorage.getItem('li-located-best-v1')) || {}; } catch { /* Private browsing may disable storage. */ }
-if (typeof best !== 'object' || Array.isArray(best)) best = {};
+let storage;
+try { storage = window.localStorage; } catch { /* Private browsing may disable storage. */ }
+let best = readBests(storage);
 
 function element(name, attrs = {}, text) {
   const node = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -137,11 +138,7 @@ function reveal(skipped = false) {
   stats();
 }
 function finish() {
-  const prior = Number(best[game.mode]);
-  if (!Number.isFinite(prior) || game.total > prior) {
-    best[game.mode] = game.total;
-    try { localStorage.setItem('li-located-best-v1', JSON.stringify(best)); } catch { /* Play still works without storage. */ }
-  }
+  best = recordBest(storage, best, game.mode, game.total);
   $('progress').querySelectorAll('i').forEach(i => i.className = 'done');
   $('round-label').textContent = '10 / 10 · COMPLETE';
   $('submit').hidden = true;
