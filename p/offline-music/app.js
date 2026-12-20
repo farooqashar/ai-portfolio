@@ -143,7 +143,7 @@ function toggle() {
 }
 
 function move(direction, ended = false) {
-  const list = visible.length ? visible : tracks;
+  const list = visible;
   if (!list.length) return;
   const index = list.indexOf(current);
   if (direction < 0 && audio.currentTime > 3) {

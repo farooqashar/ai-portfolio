@@ -118,6 +118,29 @@ test("retrying playback reloads a failed or unavailable source, but does not rel
   assert.equal(audio.src, tracks[0].file);
 });
 
+test("previous, next and autoplay stay inside the active track list", async () => {
+  const { element, tabs } = await setupPlayer({ getItem: () => null }, { currentTime: 0, async play() {} });
+  const audio = element("audio");
+  tabs[1].click();
+  element("prev").click();
+  element("next").click();
+  assert.equal(audio.src, undefined);
+
+  tabs[0].click();
+  element("next").click();
+  assert.equal(audio.src, tracks[0].file);
+  element("next").click();
+  assert.equal(audio.src, tracks[1].file);
+
+  const search = element("search");
+  search.value = "no matching song";
+  search.events.get("input")();
+  element("prev").click();
+  element("next").click();
+  audio.events.get("ended")();
+  assert.equal(audio.src, tracks[1].file);
+});
+
 test("the collection has 30 distinct local recordings with catalog credits", () => {
   assert.equal(tracks.length, 30);
   for (const key of ["id", "file", "source"]) assert.equal(new Set(tracks.map((track) => track[key])).size, 30);

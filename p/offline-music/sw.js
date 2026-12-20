@@ -1,4 +1,4 @@
-const shellCache = "offline-jukebox-shell-v1";
+const shellCache = "offline-jukebox-shell-v2";
 const audioCache = "offline-jukebox-audio-v1";
 const shell = ["./", "./styles.css", "./app.js", "./tracks.json", "./icon.svg", "./manifest.json"];
 const appUrl = (path) => new URL(path, self.registration.scope).href;
