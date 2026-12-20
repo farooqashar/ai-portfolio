@@ -147,7 +147,7 @@ download.addEventListener("click", () => {
   try {
     // Capture synchronously so editing while toBlob runs cannot change this export.
     render();
-    const filename = `meme-studio-${selected.id}.png`;
+    const filename = `meme-remix-${selected.id}.png`;
     canvas.toBlob((blob) => {
       if (!blob) return finish("Couldn't create the PNG. Please try again.");
       const url = URL.createObjectURL(blob);
