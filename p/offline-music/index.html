@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101511">
+  <meta name="description" content="Thirty historic vocal recordings in a pocket-sized offline jukebox.">
+  <title>Offline Jukebox</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="./"><img src="./icon.svg" alt="" width="40" height="40"> Offline Jukebox</a>
+      <nav class="collection" aria-label="Collections">
+        <button type="button" data-library="all" aria-pressed="true">All songs</button>
+        <button type="button" data-library="liked" aria-pressed="false">Liked songs</button>
+      </nav>
+      <div class="genres">
+        <label for="genre">Genres</label>
+        <select id="genre"><option value="">All genres</option></select>
+      </div>
+      <section class="offline" aria-labelledby="offline-title">
+        <h2 id="offline-title">Offline library</h2>
+        <p id="offline-status" role="status">Checking offline storage…</p>
+        <progress id="cache-progress" aria-label="Tracks saved for offline" value="0" max="30"></progress>
+        <button id="save" class="primary" type="button" disabled>Save All for Offline</button>
+      </section>
+      <a class="back" href="/">← Back to the AI Portfolio</a>
+    </aside>
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">The public-domain collection</p>
+          <h1 id="page-title">Offline Jukebox</h1>
+          <p>Thirty voices from the shellac era. Save the collection once, then listen wherever you go.</p>
+        </div>
+        <div class="record" aria-hidden="true"><span></span></div>
+      </section>
+      <section class="library" aria-labelledby="library-title">
+        <div class="library-heading">
+          <div>
+            <h2 id="library-title">All songs</h2>
+            <p id="results" role="status">Loading tracks…</p>
+          </div>
+          <div class="controls">
+            <input type="search" id="search" aria-label="Search songs" placeholder="Search songs or artists">
+            <select id="sort" aria-label="Sort songs">
+              <option value="collection">Collection order</option>
+              <option value="title">Title A–Z</option>
+              <option value="artist">Artist A–Z</option>
+              <option value="year">Year, oldest first</option>
+            </select>
+          </div>
+        </div>
+        <ol id="tracks"></ol>
+        <p class="credit">Historic transfers from the <a href="https://www.loc.gov/collections/national-jukebox/">Library of Congress National Jukebox</a>. The recordings are public domain in the United States; rules may differ elsewhere.</p>
+      </section>
+    </main>
+  </div>
+  <footer class="player" aria-label="Music player">
+    <div class="now">
+      <div class="art" id="now-art" aria-hidden="true">♫</div>
+      <div><strong id="now-title">Nothing playing</strong><span id="now-artist">Choose a song to get started</span></div>
+    </div>
+    <div class="transport">
+      <div class="buttons">
+        <button id="shuffle" type="button" aria-pressed="false">Shuffle</button>
+        <button id="prev" type="button" aria-label="Previous track">↤</button>
+        <button id="play" class="play primary" type="button" aria-label="Play">▶</button>
+        <button id="next" type="button" aria-label="Next track">↦</button>
+        <button id="repeat" type="button" aria-pressed="false">Repeat</button>
+      </div>
+      <div class="timeline">
+        <span id="elapsed">0:00</span>
+        <input id="seek" type="range" aria-label="Playback position" min="0" max="1" value="0" step="any" disabled>
+        <span id="duration">0:00</span>
+      </div>
+      <p id="playback-status" role="status" hidden></p>
+    </div>
+    <div class="extras">
+      <button id="details" type="button" disabled>Lyrics &amp; credits</button>
+      <label for="volume">Volume</label>
+      <input id="volume" type="range" min="0" max="1" step="0.05" value="1">
+    </div>
+  </footer>
+  <audio id="audio" preload="metadata"></audio>
+  <dialog id="track-details" aria-labelledby="detail-title">
+    <form method="dialog"><button class="close" type="submit" aria-label="Close track details">×</button></form>
+    <p class="eyebrow">From the archive</p>
+    <h2 id="detail-title"></h2>
+    <p id="detail-meta"></p>
+    <h3 id="detail-heading"></h3>
+    <p id="detail-words"></p>
+    <p class="credit"><a id="detail-source" target="_blank" rel="noopener">Recording at the Library of Congress ↗</a></p>
+    <p id="lyrics-credit" class="credit" hidden><a id="lyrics-source" target="_blank" rel="noopener">Lyrics source ↗</a></p>
+  </dialog>
+</body>
+</html>
