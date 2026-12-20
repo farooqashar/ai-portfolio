@@ -74,8 +74,13 @@ test('preview and export draw through the same transforms and edit the same sour
   renderPhoto(source, state, download);
   assert.equal(preview.width, 1100);
   assert.equal(download.width, 2400);
-  const withoutScale = calls => calls.filter(([method]) => method !== 'scale');
-  assert.deepEqual(withoutScale(runs[0]), withoutScale(runs[1]));
+  // Preview and export intentionally use different raster sizes. Source-space
+  // transforms and pixel edits must match; output fills/scales follow that size.
+  const sourceSpace = calls => calls.filter(([method]) => !['scale', 'fillRect'].includes(method));
+  assert.deepEqual(sourceSpace(runs[0]), sourceSpace(runs[1]));
+  assert.deepEqual(runs[0].find(([method]) => method === 'fillRect'), ['fillRect', 0, 0, 1100, 1100]);
+  assert.deepEqual(runs[1].find(([method]) => method === 'fillRect'), ['fillRect', 0, 0, 2400, 2400]);
+  assert.deepEqual(runs[0].findLast(([method]) => method === 'scale'), ['scale', -1, 1]);
   assert.equal(runs[0].find(([method]) => method === 'drawImage')[1], source);
 });
 
