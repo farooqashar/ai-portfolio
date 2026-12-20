@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khutbah Directory</title>
+<meta name="claude:search" content="A personal directory of Friday khutbah notes from mosques in New York City. Browse sermons by date, mosque and theme, search the lessons, and open any khutbah to read its key takeaways, outline and the Quran verses and hadith it cited. Deep blue and turquoise tile-inspired design, like a sermon archive or study journal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1220);--ink:light-dark(#121a2b,#e8ecf5);--mute:light-dark(#566079,#9aa5bd);--line:light-dark(#e2e6ef,#24304a);--card:light-dark(#f6f8fc,#131c30);--lapis:#1d3f8f;--lapis2:light-dark(#1d3f8f,#8fb0ff);--turq:#2bb3a8;--turqbg:light-dark(#e2f6f4,#123532);--red:light-dark(#c8342b,#ff7a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="icon" href="/favicon.svg">
+</head>
+<body>
+
+<style>
+header{background:var(--lapis);color:#fff;position:relative;overflow:hidden}
+header svg.tile{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
+header .wrap{position:relative;padding-top:40px;padding-bottom:30px;display:grid;gap:22px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end}
+header h1{font-size:clamp(34px,5vw,52px)}
+header p{margin:10px 0 0;color:#d6e0ff;max-width:56ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font:700 30px/1 Fraunces,serif}
+.stat span{font-size:13px;color:#d6e0ff}
+@media(max-width:760px){header .wrap{grid-template-columns:1fr}}
+</style>
+<header>
+<svg class="tile" aria-hidden="true"><defs><pattern id="star" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.4"><rect x="14" y="14" width="36" height="36"/><rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="7"/><path d="M0 0L14 14M64 0L50 14M0 64L14 50M64 64L50 50"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#star)"/></svg>
+<div class="wrap">
+<div>
+<h1>Khutbah Directory</h1>
+<p>Lessons from the Friday khutbahs I've attended across New York City, taken from my Granola notes.</p>
+</div>
+<div class="stats" id="stats"></div>
+</div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{padding-top:12px;padding-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#q{flex:1 1 260px;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px}
+.chip[aria-pressed=true]{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.themes{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.themes .chip{min-height:36px;padding:6px 12px;font-size:13px}
+.themes .chip[aria-pressed=true]{background:var(--turq);border-color:var(--turq);color:#06302d}
+</style>
+<div class="bar"><div class="wrap">
+<input id="q" type="search" placeholder="Search lessons, verses, topics…" aria-label="Search khutbahs">
+<div class="chips" id="mosques" role="group" aria-label="Filter by mosque"></div>
+<div class="themes" id="themes" role="group" aria-label="Filter by theme"></div>
+</div></div>
+
+<style>
+main .wrap{padding-top:24px;padding-bottom:40px}
+.count{color:var(--mute);font-size:14px;margin-bottom:14px}
+#list{display:grid;gap:14px}
+.k{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.k>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;width:100%;padding:18px;cursor:pointer}
+.k>button:focus-visible{outline:3px solid var(--turq);outline-offset:-3px}
+.date{background:var(--lapis);color:#fff;border-radius:10px;text-align:center;padding:10px 4px;align-self:start}
+.date b{display:block;font:700 28px/1 Fraunces,serif}
+.date span{font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.k h3{font-size:clamp(20px,2.4vw,24px)}
+.meta{font-size:13px;color:var(--mute);margin:4px 0 8px}
+.meta .m{color:var(--lapis2);font-weight:600}
+.flag{color:var(--red);font-weight:600}
+.gist{margin:0 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--turqbg);color:light-dark(#0d5a54,#8fe3da)}
+.detail{display:none;padding:0 18px 20px;border-top:1px solid var(--line)}
+.k.open .detail{display:block}
+.take{background:var(--bg);border-left:4px solid var(--turq);border-radius:8px;padding:14px 16px;margin:18px 0}
+.take h4,.outline h4,.refs h4{margin:0 0 8px;font-size:14px;color:var(--mute);font-weight:600}
+.take ul{margin:0;padding-left:20px}
+.take li{margin:4px 0}
+.outline{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.sec{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.sec b{display:block;font-family:Fraunces,serif;font-size:17px;margin-bottom:6px}
+.sec ul{margin:0;padding-left:18px;font-size:15px}
+.sec li{margin:3px 0}
+.refs{margin-top:16px}
+.refs ul{margin:0;padding-left:20px;font-size:15px}
+.src{display:inline-block;margin-top:14px;color:var(--lapis2);font-weight:600}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+@media(max-width:520px){.k>button{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:14px}.date b{font-size:22px}}
+</style>
+<main><div class="wrap">
+<div class="count" id="count"></div>
+<div id="list"></div>
+</div></main>
+
+<style>
+.index{background:var(--lapis);color:#fff}
+.index .wrap{padding-top:36px;padding-bottom:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.index h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:14px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.row button{all:unset;cursor:pointer;color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35)}
+.row button:focus-visible{outline:2px solid var(--turq)}
+.track{height:12px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--turq);border-radius:6px}
+.verses{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.verses li{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;font-size:15px}
+.verses small{display:block;color:#c3d0f5;font-size:13px}
+@media(max-width:760px){.index .wrap{grid-template-columns:1fr}}
+footer{padding:22px 0;color:var(--mute);font-size:13px}
+</style>
+<section class="index"><div class="wrap">
+<div><h2>Recurring themes</h2><div id="themeBars"></div></div>
+<div><h2>Verses cited</h2><ul class="verses" id="verses"></ul></div>
+</div></section>
+<footer><div class="wrap">Built from my Granola summaries of in-person khutbahs. They're AI summaries of live audio, so wording and references may contain errors. Check against the Quran and hadith sources before quoting. Personal study notes, not religious rulings. </div></footer>
+
+<script>
+(async()=>{
+let D=[];
+try{const r=await fetch("khutbahs.json");D=await r.json()}catch(e){document.getElementById("list").innerHTML='<div class="empty">Couldn\'t load the khutbahs. Refresh to try again.</div>';return}
+D.sort((a,b)=>b.date.localeCompare(a.date));
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mons=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const parts=d=>{const [y,m,dd]=d.split("-").map(Number);return{y,m:mons[m-1],d:dd}};
+const mosques=["All",...new Set(D.map(k=>k.mosque))];
+const counts={};D.forEach(k=>k.themes.forEach(t=>counts[t]=(counts[t]||0)+1));
+const themes=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
+let st={q:"",mosque:"All",theme:null,open:location.hash.slice(1)||null};
+
+$("#stats").innerHTML=[[D.length,"khutbahs"],[mosques.length-1,"mosques"],[themes.length,"themes"]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+
+function chips(){
+ $("#mosques").innerHTML=mosques.map(m=>`<button class="chip" data-m="${esc(m)}" aria-pressed="${st.mosque===m}">${esc(m)}</button>`).join("");
+ $("#themes").innerHTML=themes.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="${st.theme===t}">${esc(t)} · ${counts[t]}</button>`).join("");
+}
+const hay=k=>[k.title,k.mosque,k.gist,...k.take,...k.themes,...k.refs,...k.secs.flat(2)].join(" ").toLowerCase();
+const shown=()=>D.filter(k=>(st.mosque==="All"||k.mosque===st.mosque)&&(!st.theme||k.themes.includes(st.theme))&&(!st.q||hay(k).includes(st.q)));
+
+function render(){
+ const L=shown();
+ $("#count").textContent=`${L.length} of ${D.length} khutbahs`+(st.theme?` · ${st.theme}`:"")+(st.mosque!=="All"?` · ${st.mosque}`:"");
+ $("#list").innerHTML=L.length?L.map(k=>{const p=parts(k.date);const o=st.open===k.id;return `<article class="k${o?" open":""}" id="${k.id}">
+<button aria-expanded="${o}" data-id="${k.id}"><div class="date"><span>${p.m}</span><b>${p.d}</b><span>${p.y}</span></div>
+<div><h3>${esc(k.title)}</h3><div class="meta"><span class="m">${esc(k.mosque)}</span>${k.partial?` · <span class="flag">Partial recording</span>`:""}</div>
+<p class="gist">${esc(k.gist)}</p><div class="tags">${k.themes.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div></button>
+<div class="detail"><div class="take"><h4>Key takeaways</h4><ul>${k.take.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+<div class="outline">${k.secs.map(([h,pts])=>`<div class="sec"><b>${esc(h)}</b><ul>${pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
+${k.refs.length?`<div class="refs"><h4>Cited</h4><ul>${k.refs.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>`:""}</div></article>`}).join(""):`<div class="empty">No khutbahs match. Try another word or clear the filters.</div>`;
+}
+
+const bars=()=>{const max=Math.max(...Object.values(counts));$("#themeBars").innerHTML=themes.map(t=>`<div class="row"><button data-t="${esc(t)}">${esc(t)}</button><div class="track"><div class="fill" style="width:${counts[t]/max*100}%"></div></div><span>${counts[t]}</span></div>`).join("")};
+const vmap={};D.forEach(k=>k.refs.filter(r=>/^Surah/.test(r)).forEach(r=>(vmap[r]=vmap[r]||[]).push(k)));
+$("#verses").innerHTML=Object.entries(vmap).map(([v,ks])=>`<li>${esc(v)}<small>${ks.map(k=>esc(k.title)).join(" · ")}</small></li>`).join("");
+
+document.addEventListener("click",e=>{
+ const m=e.target.closest("[data-m]"),t=e.target.closest("[data-t]"),c=e.target.closest("button[data-id]");
+ if(m){st.mosque=m.dataset.m;chips();render()}
+ else if(t){st.theme=st.theme===t.dataset.t?null:t.dataset.t;chips();render();if(t.closest(".index"))$(".bar").scrollIntoView({behavior:"smooth"})}
+ else if(c){const id=c.dataset.id;st.open=st.open===id?null:id;history.replaceState(null,"",st.open?"#"+st.open:location.pathname);render()}
+});
+$("#q").addEventListener("input",e=>{st.q=e.target.value.trim().toLowerCase();render()});
+addEventListener("hashchange",()=>{st.open=location.hash.slice(1)||null;render();if(st.open)document.getElementById(st.open)?.scrollIntoView()});
+addEventListener("claude:export",e=>e.detail.setRows("#list",D.map(k=>({Date:k.date,Mosque:k.mosque,Title:k.title,Themes:k.themes.join(", "),Summary:k.gist,Takeaways:k.take.join(" | "),Cited:k.refs.join("; ")}))));
+
+chips();render();bars();
+if(st.open)document.getElementById(st.open)?.scrollIntoView();
+})();
+</script>
+
+<a class="home-link" href="/" style="position:fixed;right:16px;bottom:16px;z-index:9999;padding:8px 14px;border-radius:999px;background:#15192B;color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">More things I made with AI</a>
+<!-- Feedback widget (github.com/farooqashar/feedback-relay) -->
+<script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · Khutbah Directory" defer></script>
+</body>
+</html>
