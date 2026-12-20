@@ -197,8 +197,11 @@ svg.addEventListener('pointermove', event => {
 svg.addEventListener('pointerup', event => {
   if (!drag || drag.id !== event.pointerId) return;
   if (!drag.moved) {
-    const point = screenPoint(event);
-    if (point[0] >= 0 && point[0] <= 1100 && point[1] >= 0 && point[1] <= 560) placePin(point);
+    // On tall phone viewports, visible SVG content can extend past the viewBox
+    // into its letterboxing. Accept the whole rendered viewport, not just its
+    // nominal coordinate rectangle; pointer capture still requires a bounds check.
+    const rect = svg.getBoundingClientRect();
+    if (event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom) placePin(screenPoint(event));
   }
   drag = null;
 });
