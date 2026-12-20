@@ -18,6 +18,8 @@ Imported photos are re-encoded in memory at a maximum edge of 2400 pixels,
 which drops embedded metadata. Transparent areas are flattened onto white.
 No images or edits are uploaded, saved to storage, shared publicly, or retained
 across reloads. Importing is **not** publishing. Download to keep your work.
+Browser Back/Forward may restore the in-memory tab, including imported photos;
+use **Clear your photos** to discard them immediately.
 Demo exports are limited to the bundled image's resolution (up to 1800 px).
 The original file on a visitor's device is never modified.
 Closing the darkroom resets its adjustments; this is disclosed inside the editor.
