@@ -20,6 +20,7 @@ No images or edits are uploaded, saved to storage, shared publicly, or retained
 across reloads. Importing is **not** publishing. Download to keep your work.
 Demo exports are limited to the bundled image's resolution (up to 1800 px).
 The original file on a visitor's device is never modified.
+Closing the darkroom resets its adjustments; this is disclosed inside the editor.
 
 The existing portfolio feedback widget loads separately; photos are never
 passed to it. There are no image-service requests, remote fonts or analytics
