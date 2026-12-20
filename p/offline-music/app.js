@@ -103,7 +103,9 @@ function showError(message = "") {
 }
 
 function play() {
+  if (!current) return;
   showError();
+  if (audio.error || audio.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) audio.load();
   audio.play().catch((error) => {
     if (error.name !== "AbortError") showError("Can’t play this track. If it isn’t saved offline, reconnect and try again.");
   });

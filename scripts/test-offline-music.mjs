@@ -14,10 +14,12 @@ async function setupPlayer(localStorage, audio = {}) {
     children = [];
     dataset = {};
     attributes = new Map();
+    events = new Map();
     style = { setProperty() {} };
     classList = { add() {}, toggle() {} };
     value = "";
-    addEventListener(type, fn) { this[type] = fn; }
+    addEventListener(type, fn) { this.events.set(type, fn); }
+    click() { this.events.get("click")(); }
     setAttribute(key, value) { this.attributes.set(key, String(value)); }
     getAttribute(key) { return this.attributes.get(key); }
     removeAttribute(key) { this.attributes.delete(key); }
@@ -97,6 +99,23 @@ test("favorites still toggle in memory when storage rejects writes", async () =>
   first.click();
   assert.equal(first.getAttribute("aria-pressed"), "false");
   assert.equal(second.getAttribute("aria-pressed"), "true");
+});
+
+test("retrying playback reloads a failed or unavailable source, but does not reload healthy audio", async () => {
+  const calls = [];
+  const { element } = await setupPlayer({ getItem: () => null }, {
+    paused: true, networkState: 1,
+    load() { calls.push("load"); this.networkState = 1; this.error = null; },
+    async play() { calls.push("play"); },
+  });
+  const audio = element("audio");
+  element("play").click();
+  audio.error = { code: 2 };
+  element("play").click();
+  audio.networkState = 3;
+  element("play").click();
+  assert.deepEqual(calls, ["play", "load", "play", "load", "play"]);
+  assert.equal(audio.src, tracks[0].file);
 });
 
 test("the collection has 30 distinct local recordings with catalog credits", () => {
