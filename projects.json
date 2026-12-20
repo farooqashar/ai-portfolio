@@ -1297,6 +1297,23 @@
     "notes": "A static photography portfolio and private photo editor, built with AI. Nine photographs from my travel journal are bundled locally. Visitors can bring their own JPG, PNG, WebP or AVIF files, experiment with looks, exposure, contrast, saturation, warmth, rotation, flipping and centered ratio crops, then download a JPEG. Imports are resized to at most 2400 px, stay only in the current browser tab and are cleared on refresh; there is no upload service or photo storage. The preview and export share a dependency-free pixel pipeline."
   },
   {
+    "id": "khutbah-directory",
+    "title": "Khutbah Directory",
+    "kind": "Website",
+    "year": 2026,
+    "summary": "Key lessons from the Friday khutbahs I attend at NYC mosques, searchable by mosque, theme and the verses they cite.",
+    "builtWith": [
+      "Claude",
+      "Granola",
+      "Google Drive",
+      "Vercel"
+    ],
+    "url": "/p/khutbah-directory/",
+    "color": "#5B8E7D",
+    "glyph": "K",
+    "notes": "I record Friday khutbahs with Granola, which summarizes the audio, and my notes are backed up to Google Drive every month. AI read the summaries, wrote each khutbah's takeaways, outline and the verses it cited into one JSON file, and built the page around it. Adding a new Friday means adding one entry to that file."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
