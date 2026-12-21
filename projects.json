@@ -1410,6 +1410,21 @@
     "notes": "I made a static jukebox with 30 public-domain vocal recordings from the Library of Congress, plus lyrics or recording notes. A service worker saves the whole collection on the device, and favorites stay in the browser. No account or streaming service is needed."
   },
   {
+    "id": "data-map",
+    "title": "Ashar’s Data Map",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-21T00:27:18.554Z",
+    "summary": "A links-only directory of where I keep my travel records, reading, films, food lists, life logs, projects, and social profiles.",
+    "builtWith": [
+      "Claude"
+    ],
+    "url": "/p/data-map/",
+    "color": "#D1495B",
+    "glyph": "A",
+    "notes": "Search and filter sources across seven categories. Public links point to the original services, companion sites, or repositories; private data stays where it is."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",

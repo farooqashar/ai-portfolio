@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A directory of where Ashar Farooq keeps his travel records, reading lists, film logs, and other data.">
+  <title>Ashar’s Data Map</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="back" href="/">← AI Portfolio</a>
+    <a href="https://ashar.vercel.app/">Ashar Farooq <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="map-title">
+      <div>
+        <p class="eyebrow">A personal directory</p>
+        <h1 id="map-title">Ashar’s Data Map</h1>
+        <p class="intro-copy">Where I keep the things I track, read, watch, and build.</p>
+        <p class="byline">Software engineer in NYC · MIT ’23</p>
+      </div>
+      <aside class="map-key" aria-labelledby="key-title">
+        <p class="eyebrow" id="key-title">How to read this map</p>
+        <p><strong>Source of truth</strong> is where the original lives. Links go to public profiles, companion sites, or code. Private records stay where they are.</p>
+      </aside>
+    </section>
+    <section class="directory" aria-labelledby="directory-title">
+      <div class="directory-heading">
+        <div>
+          <h2 id="directory-title">Browse sources</h2>
+          <p id="result-count" role="status">Loading sources…</p>
+        </div>
+        <div class="search">
+          <label for="search">Search the directory</label>
+          <input id="search" type="search" placeholder="Try “Notion” or “Letterboxd”" disabled>
+        </div>
+      </div>
+      <div id="categories" class="categories" role="group" aria-label="Filter by category"></div>
+      <div id="sections"></div>
+      <div id="empty" class="empty" hidden>
+        <p>No sources match your search and category.</p>
+        <button id="reset" type="button">Clear filters</button>
+      </div>
+      <noscript><p>This directory needs JavaScript to read its local source list. You can also <a href="./sources.json">open the source list</a>.</p></noscript>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <p id="updated" hidden>Last updated <time></time></p>
+    <p>No live stats or account access.</p>
+  </footer>
+</body>
+</html>
