@@ -1,0 +1,270 @@
+{
+  "lastUpdated": "2026-12-21",
+  "categories": [
+    { "id": "travel", "name": "Travel", "icon": "🧳", "description": "Where I’ve been and how I got there." },
+    { "id": "reading", "name": "Reading", "icon": "📚", "description": "Clippings, books, and the links I keep." },
+    { "id": "movies", "name": "Movies", "icon": "🎬", "description": "My film diary, ratings, and watchlist." },
+    { "id": "food", "name": "Food", "icon": "🍽️", "description": "Places I’ve tried and places I want to go." },
+    { "id": "life-log", "name": "Life Log", "icon": "🗓️", "description": "Things I did, habits I track, and lists I keep." },
+    { "id": "tech", "name": "Tech", "icon": "🛠️", "description": "What I’m building and the tools I use." },
+    { "id": "social", "name": "Social", "icon": "🌐", "description": "Public profiles, writing, and ways to find me." }
+  ],
+  "sources": [
+    {
+      "id": "notion-travel", "category": "travel", "name": "Travel databases", "icon": "🗺️",
+      "description": "Trips, Cities Visited, Countries, US States & Territories, Airports, Airlines, and Continents.",
+      "sourceOfTruth": "Notion", "links": [],
+      "note": "Challenge lists: GCC, ASEAN, EU, Stan countries, SAARC, Arab League, Muslim Nations, 7 Wonders, and 7 Natural Wonders."
+    },
+    {
+      "id": "travel-atlas", "category": "travel", "name": "Travel Atlas", "icon": "🧭",
+      "description": "My public travel map, published from the travel databases.",
+      "sourceOfTruth": "Notion",
+      "links": [
+        { "label": "Travel Atlas", "url": "https://travel.asharfarooq.xyz" },
+        { "label": "Vercel address", "url": "https://ashar-travel.vercel.app" },
+        { "label": "GitHub repo", "url": "https://github.com/farooqashar/ashar-travel" }
+      ],
+      "note": "The site’s data snapshot lives in data/data.ts."
+    },
+    {
+      "id": "portfolio-travel", "category": "travel", "name": "Portfolio travel counts", "icon": "📍",
+      "description": "My personal site shows a summary of the places I’ve visited.",
+      "sourceOfTruth": "Notion travel databases",
+      "links": [
+        { "label": "Personal site", "url": "https://ashar.vercel.app" },
+        { "label": "GitHub repo", "url": "https://github.com/farooqashar/portfolio" }
+      ]
+    },
+    {
+      "id": "trip-recaps", "category": "travel", "name": "Trip recaps", "icon": "📓",
+      "description": "Standalone pages that tell the story of individual trips.",
+      "sourceOfTruth": "Individual recap sites",
+      "links": [{ "label": "Boston & the Big E", "url": "https://bostonbige2026.asharfarooq.workers.dev" }]
+    },
+    {
+      "id": "personal-mcp", "category": "travel", "name": "Personal MCP server", "icon": "🔌",
+      "description": "An interface for apps to look up my trips, trackers, and Things Done log.",
+      "sourceOfTruth": "Notion and Things Done",
+      "links": [{ "label": "GitHub repo", "url": "https://github.com/farooqashar/ashar-mcp" }]
+    },
+    {
+      "id": "obsidian-vault", "category": "reading", "name": "Obsidian vault", "icon": "💎",
+      "description": "The notes and reading clippings I save in Obsidian and sync to GitHub.",
+      "sourceOfTruth": "Obsidian",
+      "links": [{ "label": "Vault repo", "url": "https://github.com/farooqashar/ashar-obsidian-vault" }]
+    },
+    {
+      "id": "reading-shelf", "category": "reading", "name": "Reading Shelf", "icon": "📖",
+      "description": "A public bookshelf and searchable reading log built from my clippings.",
+      "sourceOfTruth": "Obsidian vault",
+      "links": [
+        { "label": "Reading Shelf", "url": "https://reading.asharfarooq.xyz" },
+        { "label": "GitHub repo", "url": "https://github.com/farooqashar/Reading-Shelf" }
+      ],
+      "note": "Hosted on Netlify."
+    },
+    {
+      "id": "goodreads", "category": "reading", "name": "Goodreads", "icon": "📕",
+      "description": "Where I keep my book shelves and reading activity.",
+      "sourceOfTruth": "Goodreads", "links": []
+    },
+    {
+      "id": "letterboxd", "category": "movies", "name": "Letterboxd", "icon": "🎞️",
+      "description": "Where I log watched films, ratings, and what I want to watch next.",
+      "sourceOfTruth": "Letterboxd", "links": []
+    },
+    {
+      "id": "beli", "category": "food", "name": "Beli", "icon": "🍜",
+      "description": "600+ ranked places and a list of restaurants I want to try.",
+      "sourceOfTruth": "Beli", "links": []
+    },
+    {
+      "id": "google-maps", "category": "food", "name": "Google Maps saved lists", "icon": "📌",
+      "description": "Saved places, including my “Want To Go Places (Non-Food)” list.",
+      "sourceOfTruth": "Google Maps", "links": []
+    },
+    {
+      "id": "things-done", "category": "life-log", "name": "Things Done", "icon": "✅",
+      "description": "A public view of the accomplishments and experiences I log in a Google Doc.",
+      "sourceOfTruth": "Things Done Google Doc",
+      "links": [
+        { "label": "Things Done site", "url": "https://done.asharfarooq.xyz" },
+        { "label": "Vercel address", "url": "https://ashar-things-done.vercel.app" },
+        { "label": "GitHub repo", "url": "https://github.com/farooqashar/ashar-things-done" }
+      ]
+    },
+    {
+      "id": "ashar-lists", "category": "life-log", "name": "Ashar Lists", "icon": "📝",
+      "description": "Notion pages for yearly resolutions, religious goals, and personal collections.",
+      "sourceOfTruth": "Notion", "links": [],
+      "note": "Religion: yearly goals, Ramadan, Dhul Hijjah, Muharram, and Rabi-Al-Awwal. Collections: Shows, Concerts, Sports Watched Live, Soccer Leagues, MLB Stadiums, Ivy+ and Other College Campuses, Adventures, Random Experiences, MIT Experiences, Things to Learn, and Things to Buy."
+    },
+    {
+      "id": "notion-tracker", "category": "life-log", "name": "Tracker", "icon": "🚆",
+      "description": "Monthly LIRR trackers, NYC subway lines and neighborhoods, and Long Island towns and places.",
+      "sourceOfTruth": "Notion", "links": []
+    },
+    {
+      "id": "strava", "category": "life-log", "name": "Strava", "icon": "🏃",
+      "description": "Where I track workouts and activity.",
+      "sourceOfTruth": "Strava", "links": []
+    },
+    {
+      "id": "daylio", "category": "life-log", "name": "Daylio", "icon": "🌤️",
+      "description": "My private mood and habit journal.",
+      "sourceOfTruth": "Daylio", "links": []
+    },
+    {
+      "id": "dhikr", "category": "life-log", "name": "Dhikr app", "icon": "📿",
+      "description": "My private daily dhikr tracker.",
+      "sourceOfTruth": "Dhikr app", "links": []
+    },
+    {
+      "id": "quranly", "category": "life-log", "name": "Quranly", "icon": "📗",
+      "description": "Where I track my Quran reading habit privately.",
+      "sourceOfTruth": "Quranly", "links": []
+    },
+    {
+      "id": "ai-portfolio", "category": "tech", "name": "AI Portfolio", "icon": "✨",
+      "description": "The public gallery of projects and small sites I build with AI.",
+      "sourceOfTruth": "AI Portfolio GitHub repo",
+      "links": [
+        { "label": "Open gallery", "url": "/" },
+        { "label": "Custom address", "url": "https://ai.asharfarooq.xyz" },
+        { "label": "GitHub repo", "url": "https://github.com/farooqashar/ai-portfolio" }
+      ]
+    },
+    {
+      "id": "khutbah-directory", "category": "tech", "name": "Khutbah Directory", "icon": "🕌",
+      "description": "A public directory of lessons from Friday khutbahs I attend in New York.",
+      "sourceOfTruth": "Granola notes, backed up to Google Drive",
+      "links": [
+        { "label": "Open directory", "url": "/p/khutbah-directory/" },
+        { "label": "GitHub folder", "url": "https://github.com/farooqashar/ai-portfolio/tree/main/p/khutbah-directory" }
+      ]
+    },
+    {
+      "id": "ai-tools-tried", "category": "tech", "name": "AI tools tried", "icon": "🔎",
+      "description": "My public radar of AI tools I’ve tried and products I want to try.",
+      "sourceOfTruth": "Products Tried Google Doc",
+      "links": [
+        { "label": "AI Tools Radar", "url": "https://tools.asharfarooq.xyz" },
+        { "label": "GitHub repo", "url": "https://github.com/farooqashar/tried-stack-tools" }
+      ],
+      "note": "Hosted on Render."
+    },
+    {
+      "id": "ai-memory", "category": "tech", "name": "AI memory snapshots", "icon": "🗃️",
+      "description": "Snapshots of my AI context kept in the ai-memory/ folder of Ashar-Context-Base.",
+      "sourceOfTruth": "Ashar-Context-Base",
+      "links": [{ "label": "GitHub repo", "url": "https://github.com/farooqashar/Ashar-Context-Base" }]
+    },
+    {
+      "id": "github-readme", "category": "tech", "name": "GitHub profile README", "icon": "📋",
+      "description": "My profile README, which already pulls travel stats from Notion weekly through GitHub Actions.",
+      "sourceOfTruth": "Notion for travel; GitHub for the README",
+      "links": [{ "label": "Profile README repo", "url": "https://github.com/farooqashar/farooqashar" }]
+    },
+    {
+      "id": "social-hub", "category": "social", "name": "Social hub", "icon": "🔗",
+      "description": "My public directory of social accounts.",
+      "sourceOfTruth": "Profiles.blue",
+      "links": [{ "label": "Ashar Farooq", "url": "https://www.profiles.blue/ashar-farooq" }]
+    },
+    {
+      "id": "short-links", "category": "social", "name": "Short links", "icon": "↗️",
+      "description": "Redirects to my profiles, including /linkedin.",
+      "sourceOfTruth": "goto-links GitHub repo",
+      "links": [
+        { "label": "Short links site", "url": "https://goto.asharfarooq.xyz" },
+        { "label": "GitHub repo", "url": "https://github.com/farooqashar/goto-links" }
+      ]
+    },
+    {
+      "id": "medium", "category": "social", "name": "Medium", "icon": "✍️",
+      "description": "Where I publish articles.",
+      "sourceOfTruth": "Medium", "links": [{ "label": "@afarooq", "url": "https://medium.com/@afarooq" }]
+    },
+    {
+      "id": "gravatar", "category": "social", "name": "Gravatar", "icon": "👤",
+      "description": "My public avatar and profile card.",
+      "sourceOfTruth": "Gravatar", "links": [{ "label": "farooqashar", "url": "https://gravatar.com/farooqashar" }]
+    },
+    {
+      "id": "github", "category": "social", "name": "GitHub", "icon": "💻",
+      "description": "My code, repositories, and public contributions.",
+      "sourceOfTruth": "GitHub", "links": [{ "label": "farooqashar", "url": "https://github.com/farooqashar" }]
+    },
+    {
+      "id": "linkedin", "category": "social", "name": "LinkedIn", "icon": "💼",
+      "description": "My professional profile and work history.",
+      "sourceOfTruth": "LinkedIn", "links": [{ "label": "Ashar Farooq", "url": "https://www.linkedin.com/in/ashar-f-415249131/" }]
+    },
+    {
+      "id": "x", "category": "social", "name": "X", "icon": "💬",
+      "description": "My profile and posts on X.",
+      "sourceOfTruth": "X", "links": [{ "label": "@ashar7041", "url": "https://x.com/ashar7041" }]
+    },
+    {
+      "id": "instagram", "category": "social", "name": "Instagram", "icon": "📷",
+      "description": "My photos, stories, and short videos.",
+      "sourceOfTruth": "Instagram", "links": [{ "label": "@ashar115", "url": "https://www.instagram.com/ashar115" }]
+    },
+    {
+      "id": "youtube", "category": "social", "name": "YouTube", "icon": "▶️",
+      "description": "My YouTube channel.",
+      "sourceOfTruth": "YouTube", "links": [{ "label": "View channel", "url": "https://www.youtube.com/channel/UCVrVKyIe3ENRVImiuAunCaQ" }]
+    },
+    {
+      "id": "tiktok", "category": "social", "name": "TikTok", "icon": "🎵",
+      "description": "My TikTok profile.",
+      "sourceOfTruth": "TikTok", "links": [{ "label": "@ashar.farooq100", "url": "https://tiktok.com/@ashar.farooq100" }]
+    },
+    {
+      "id": "spotify", "category": "social", "name": "Spotify", "icon": "🎧",
+      "description": "My music profile and public playlists.",
+      "sourceOfTruth": "Spotify", "links": [{ "label": "View profile", "url": "https://open.spotify.com/user/vjhv1ka1zhong8uhpq0x8aj2g" }]
+    },
+    {
+      "id": "twitch", "category": "social", "name": "Twitch", "icon": "🎮",
+      "description": "My Twitch profile.",
+      "sourceOfTruth": "Twitch", "links": [{ "label": "afarooq27", "url": "https://www.twitch.tv/afarooq27" }]
+    },
+    {
+      "id": "pinterest", "category": "social", "name": "Pinterest", "icon": "📍",
+      "description": "My Pinterest profile and boards.",
+      "sourceOfTruth": "Pinterest", "links": [{ "label": "ashar744", "url": "https://in.pinterest.com/ashar744" }]
+    },
+    {
+      "id": "vimeo", "category": "social", "name": "Vimeo", "icon": "🎥",
+      "description": "My Vimeo video profile.",
+      "sourceOfTruth": "Vimeo", "links": [{ "label": "asharfarooq", "url": "https://vimeo.com/asharfarooq" }]
+    },
+    {
+      "id": "snapchat", "category": "social", "name": "Snapchat", "icon": "👻",
+      "description": "My public Snapchat profile link.",
+      "sourceOfTruth": "Snapchat", "links": [{ "label": "ashar_115", "url": "https://www.snapchat.com/add/ashar_115" }]
+    },
+    {
+      "id": "facebook", "category": "social", "name": "Facebook", "icon": "👥",
+      "description": "My Facebook profile.",
+      "sourceOfTruth": "Facebook", "links": [{ "label": "Ashar Farooq", "url": "https://www.facebook.com/ashar.farooq.395" }]
+    },
+    {
+      "id": "telegram", "category": "social", "name": "Telegram", "icon": "✈️",
+      "description": "My public Telegram username.",
+      "sourceOfTruth": "Telegram", "links": [{ "label": "@farooqashar", "url": "https://t.me/farooqashar" }]
+    },
+    {
+      "id": "discord", "category": "social", "name": "Discord", "icon": "🗨️",
+      "description": "The Discord invite listed on my social hub.",
+      "sourceOfTruth": "Discord", "links": [{ "label": "View invite", "url": "https://discord.gg/Sk5Q6FCFn" }]
+    },
+    {
+      "id": "calendly", "category": "social", "name": "Calendly", "icon": "📆",
+      "description": "My public scheduling page.",
+      "sourceOfTruth": "Calendly", "links": [{ "label": "Book a time", "url": "https://calendly.com/asharfarooq" }]
+    }
+  ]
+}
