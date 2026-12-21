@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight log</title>
+<meta name="claude:search" content="A personal flight log built from airline booking emails: a world map of great-circle routes, total miles, airports and airlines, flights per year and a trip-by-trip route list. Styled like a Swiss railway timetable in black, white and signal red. Also known as a flight tracker, travel stats page or flight history map.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--grey:light-dark(#8a8a8a,#7a7a7a);--rule:light-dark(#0b0b0b,#f2f2f2);--soft:light-dark(#efefef,#1c1c1c);--red:#e4002b;--land:light-dark(#ececec,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(24px,3.4vw,34px);border-top:6px solid var(--rule);padding-top:14px;margin-bottom:18px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="icon" href="/favicon.svg">
+</head>
+<body>
+
+<style>
+header{padding:28px 0 8px}
+header h1{font-size:clamp(34px,5.4vw,52px);max-width:16ch}
+header p{color:var(--grey);margin:10px 0 0;max-width:68ch}
+#map{width:100%;display:block;aspect-ratio:2/1;margin-top:18px}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--grey);padding:8px 0 0}
+.key i{display:inline-block;width:26px;height:0;border-top:2.5px solid var(--red);vertical-align:middle;margin-right:7px}
+.key i.d{border-top:2px dashed var(--grey)}
+</style>
+<header class="w">
+  <h1 id="headline">Flights logged from my inbox</h1>
+  <p id="sub">Every leg here was rebuilt from airline and booking-site emails in Gmail, 2022 to today.</p>
+</header>
+<div class="w">
+  <svg id="map" role="img" aria-label="World map of flight routes"></svg>
+  <div class="key"><span><i></i>Route stated in an email</span><span><i class="d"></i>Leg or airport inferred from a booking</span><span id="hover">Tap a route for details</span></div>
+</div>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;margin:34px 0 8px;border-top:6px solid var(--rule)}
+.figs div{padding:14px 16px 16px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font-size:clamp(34px,4.2vw,54px);font-weight:800;font-stretch:112%;line-height:1;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--grey)}
+.figs b.r{color:var(--red)}
+</style>
+<section class="w"><div class="figs" id="figs"></div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;margin-top:44px}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;align-items:center;gap:10px;font-size:15px}
+.bar .t{height:20px;background:var(--soft)}
+.bar .t i{display:block;height:100%;background:var(--ink)}
+.bar.top .t i{background:var(--red)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.note{font-size:13px;color:var(--grey);margin-top:10px}
+</style>
+<section class="w two">
+  <div><h2>Flights per year</h2><div class="bars" id="years"></div><p class="note" id="yearnote"></p></div>
+  <div><h2>Most-flown airlines</h2><div class="bars" id="airlines"></div><p class="note">“Via” means a booking site sold the ticket and the carrier isn’t named in the email.</p></div>
+</section>
+
+<section class="w two">
+  <div><h2>Busiest airports</h2><div class="bars" id="airports"></div></div>
+  <div><h2>Longest legs</h2><div class="bars" id="longest"></div></div>
+</section>
+
+<style>
+.log{margin-top:44px}
+.trip{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.trip .when{font-weight:800;font-stretch:112%;font-size:18px}
+.trip h3{margin:0 0 4px;font-size:18px;font-stretch:112%}
+.legs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
+.legs span{white-space:nowrap}
+.legs .i{color:var(--grey)}
+.legs small{color:var(--grey);font-size:13px}
+@media(max-width:600px){.trip{grid-template-columns:1fr}}
+</style>
+<section class="w log">
+  <h2>The log, trip by trip</h2>
+  <p class="note" style="margin-top:-8px">Months only. Grey legs are inferred. No confirmation codes, seats or exact dates are shown.</p>
+  <div id="trips"></div>
+</section>
+
+<style>
+.gaps{margin:44px 0 0}
+.gaps ul{list-style:none;padding:0;margin:0}
+.gaps li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:18px;padding:10px 0;border-bottom:1px solid var(--soft)}
+.gaps li b{font-stretch:112%}
+footer{padding:40px 0 60px;color:var(--grey);font-size:14px}
+</style>
+<section class="w gaps">
+  <h2>Not in the inbox</h2>
+  <p style="max-width:68ch;margin-top:-6px">These trips happened, but their flights were booked through apps or another inbox, so no email shows the route. They’re left off the map instead of guessed.</p>
+  <ul id="gaps"></ul>
+</section>
+<footer class="w" id="foot">Built from Gmail booking emails. Distances are great-circle miles between airports.</footer>
+
+<script id="data" type="application/json">{"segments":[{"m":"2022-06","f":"JFK","t":"IST","al":"Turkish Airlines","c":"i","trip":"Tajikistan","mi":4988},{"m":"2022-06","f":"IST","t":"DYU","al":"Turkish Airlines","c":"i","trip":"Tajikistan","mi":2113},{"m":"2022-06","f":"DYU","t":"IST","al":"Turkish Airlines","c":"c","trip":"Tajikistan","mi":2113},{"m":"2022-06","f":"IST","t":"JFK","al":"Turkish Airlines","c":"c","trip":"Tajikistan","mi":4988},{"m":"2022-07","f":"LGA","t":"BNA","al":"American Airlines","c":"c","trip":"Nashville","mi":763},{"m":"2022-07","f":"BNA","t":"LGA","al":"Spirit Airlines","c":"c","trip":"Nashville","mi":763},{"m":"2022-07","f":"LGA","t":"ATL","al":"American Airlines","c":"c","trip":"Atlanta","mi":761},{"m":"2022-08","f":"ATL","t":"LGA","al":"American Airlines","c":"i","trip":"Atlanta","mi":761},{"m":"2022-08","f":"SFO","t":"LAX","al":"United Airlines","c":"i","trip":"California & Las Vegas","mi":338},{"m":"2023-02","f":"BCN","t":"VCE","al":"Ryanair","c":"c","trip":"Spain & Europe","mi":591},{"m":"2023-02","f":"VCE","t":"FCO","al":"ITA Airways","c":"c","trip":"Spain & Europe","mi":256},{"m":"2023-02","f":"FCO","t":"ATH","al":"ITA Airways","c":"c","trip":"Spain & Europe","mi":675},{"m":"2023-03","f":"BOS","t":"KEF","al":"PLAY","c":"c","trip":"Iceland","mi":2407},{"m":"2023-04","f":"KEF","t":"BOS","al":"PLAY","c":"c","trip":"Iceland","mi":2407},{"m":"2023-06","f":"JFK","t":"LIS","al":"TAP Air Portugal","c":"c","trip":"South Africa & Europe","mi":3358},{"m":"2023-06","f":"LIS","t":"CMN","al":"TAP Air Portugal","c":"i","trip":"South Africa & Europe","mi":384},{"m":"2023-06","f":"CMN","t":"DOH","al":"Royal Air Maroc","c":"c","trip":"South Africa & Europe","mi":3561},{"m":"2023-06","f":"DOH","t":"CPT","al":"Qatar Airways","c":"c","trip":"South Africa & Europe","mi":4629},{"m":"2023-06","f":"CPT","t":"JNB","al":"South African Airways","c":"c","trip":"South Africa & Europe","mi":790},{"m":"2023-06","f":"JNB","t":"CPT","al":"FlySafair","c":"i","trip":"South Africa & Europe","mi":790},{"m":"2023-08","f":"CPT","t":"DXB","al":"Emirates","c":"i","trip":"South Africa & Europe","mi":4750},{"m":"2023-08","f":"DXB","t":"SAW","al":"flydubai","c":"i","trip":"South Africa & Europe","mi":1844},{"m":"2023-08","f":"SAW","t":"BUD","al":"Turkish Airlines","c":"i","trip":"South Africa & Europe","mi":671},{"m":"2023-08","f":"BUD","t":"WAW","al":"LOT Polish Airlines","c":"c","trip":"South Africa & Europe","mi":335},{"m":"2023-08","f":"WAW","t":"VIE","al":"LOT Polish Airlines","c":"i","trip":"South Africa & Europe","mi":341},{"m":"2023-08","f":"VIE","t":"AMS","al":"KLM","c":"c","trip":"South Africa & Europe","mi":596},{"m":"2023-08","f":"AMS","t":"JFK","al":"Delta Air Lines","c":"c","trip":"South Africa & Europe","mi":3634},{"m":"2024-03","f":"JFK","t":"DEN","al":"American Airlines","c":"c","trip":"Midwest road trip","mi":1622},{"m":"2024-03","f":"MSP","t":"LGA","al":"American Airlines","c":"c","trip":"Midwest road trip","mi":1018},{"m":"2024-06","f":"EWR","t":"SJU","al":"Spirit Airlines","c":"i","trip":"Caribbean & Colombia","mi":1612},{"m":"2024-06","f":"SJU","t":"DOM","al":"Silver Airways","c":"i","trip":"Caribbean & Colombia","mi":369},{"m":"2024-06","f":"DOM","t":"SLU","al":"interCaribbean","c":"c","trip":"Caribbean & Colombia","mi":107},{"m":"2024-06","f":"UVF","t":"TAB","al":"British Airways","c":"i","trip":"Caribbean & Colombia","mi":179},{"m":"2024-06","f":"TAB","t":"POS","al":"Caribbean Airlines","c":"i","trip":"Caribbean & Colombia","mi":51},{"m":"2024-06","f":"POS","t":"MIA","al":"American Airlines","c":"c","trip":"Caribbean & Colombia","mi":1624},{"m":"2024-06","f":"MIA","t":"BOG","al":"American Airlines","c":"c","trip":"Caribbean & Colombia","mi":1513},{"m":"2024-06","f":"BOG","t":"FLL","al":"Spirit Airlines","c":"i","trip":"Caribbean & Colombia","mi":1529},{"m":"2024-07","f":"FLL","t":"LAX","al":"Spirit Airlines","c":"i","trip":"California & the North","mi":2338},{"m":"2024-07","f":"LAX","t":"SEA","al":"Alaska Airlines","c":"i","trip":"California & the North","mi":955},{"m":"2024-07","f":"SEA","t":"ORD","al":"American Airlines","c":"i","trip":"California & the North","mi":1716},{"m":"2024-07","f":"DTW","t":"LGA","al":"Spirit Airlines","c":"i","trip":"California & the North","mi":500},{"m":"2024-12","f":"JFK","t":"HNL","al":"Hawaiian Airlines","c":"i","trip":"East & Southeast Asia","mi":4975},{"m":"2024-12","f":"HNL","t":"KIX","al":"Hawaiian Airlines","c":"c","trip":"East & Southeast Asia","mi":4110},{"m":"2024-12","f":"DMK","t":"DPS","al":"AirAsia","c":"i","trip":"East & Southeast Asia","mi":1857},{"m":"2025-01","f":"HRB","t":"NRT","al":"Spring Airlines","c":"c","trip":"East & Southeast Asia","mi":1003},{"m":"2025-02","f":"NRT","t":"ICN","al":"ZIPAIR","c":"i","trip":"East & Southeast Asia","mi":782},{"m":"2025-02","f":"ICN","t":"DFW","al":"American Airlines","c":"c","trip":"East & Southeast Asia","mi":6827},{"m":"2025-02","f":"DFW","t":"LGA","al":"American Airlines","c":"c","trip":"East & Southeast Asia","mi":1386},{"m":"2025-03","f":"JFK","t":"MEX","al":"American Airlines","c":"c","trip":"Mexico","mi":2091},{"m":"2025-03","f":"MEX","t":"JFK","al":"American Airlines","c":"c","trip":"Mexico","mi":2091},{"m":"2025-04","f":"EWR","t":"LAX","al":"Spirit Airlines","c":"i","trip":"Los Angeles","mi":2449},{"m":"2025-07","f":"ALA","t":"KUL","al":"AirAsia","c":"i","trip":"Summer 2025","mi":3188},{"m":"2025-11","f":"LIM","t":"AEP","al":"via Booking.com","c":"i","trip":"South America","mi":1950},{"m":"2026-01","f":"EWR","t":"IAH","al":"United Airlines","c":"i","trip":"Houston","mi":1398},{"m":"2026-01","f":"IAH","t":"EWR","al":"United Airlines","c":"i","trip":"Houston","mi":1398},{"m":"2026-04","f":"EWR","t":"IAH","al":"United Airlines","c":"i","trip":"Texas & Florida","mi":1398},{"m":"2026-04","f":"MCO","t":"EWR","al":"Spirit Airlines","c":"c","trip":"Texas & Florida","mi":938},{"m":"2026-07","f":"LAS","t":"CLE","al":"via Kiwi.com","c":"c","trip":"Las Vegas","mi":1820},{"m":"2026-07","f":"CLE","t":"LGA","al":"via Kiwi.com","c":"i","trip":"Las Vegas","mi":418},{"m":"2026-07","f":"JFK","t":"SFO","al":"Alaska Airlines","c":"c","trip":"West Coast & Canada","mi":2580},{"m":"2026-07","f":"SFO","t":"YVR","al":"Air Canada","c":"i","trip":"West Coast & Canada","mi":801},{"m":"2026-07","f":"YVR","t":"YYC","al":"via Kiwi.com","c":"c","trip":"West Coast & Canada","mi":427},{"m":"2026-08","f":"YYC","t":"YYZ","al":"via Kiwi.com","c":"c","trip":"West Coast & Canada","mi":1671},{"m":"2026-08","f":"YYZ","t":"EWR","al":"Porter Airlines","c":"i","trip":"West Coast & Canada","mi":347},{"m":"2026-10","f":"EWR","t":"ORY","al":"French bee","c":"c","trip":"Paris, Moldova & Bulgaria","mi":3639},{"m":"2026-10","f":"CDG","t":"WAW","al":"LOT Polish Airlines","c":"i","trip":"Paris, Moldova & Bulgaria","mi":834},{"m":"2026-10","f":"WAW","t":"RMO","al":"LOT Polish Airlines","c":"i","trip":"Paris, Moldova & Bulgaria","mi":508},{"m":"2026-10","f":"RMO","t":"WAW","al":"LOT Polish Airlines","c":"i","trip":"Paris, Moldova & Bulgaria","mi":508},{"m":"2026-10","f":"WAW","t":"SOF","al":"LOT Polish Airlines","c":"i","trip":"Paris, Moldova & Bulgaria","mi":664},{"m":"2026-10","f":"SOF","t":"BVA","al":"Wizz Air","c":"i","trip":"Paris, Moldova & Bulgaria","mi":1118},{"m":"2026-10","f":"ORY","t":"EWR","al":"French bee","c":"c","trip":"Paris, Moldova & Bulgaria","mi":3639},{"m":"2026-11","f":"LGA","t":"ATL","al":"via Kiwi.com","c":"i","trip":"Houston & Orlando","mi":761},{"m":"2026-11","f":"ATL","t":"IAH","al":"via Kiwi.com","c":"c","trip":"Houston & Orlando","mi":688},{"m":"2026-11","f":"IAH","t":"MCO","al":"via Kiwi.com","c":"c","trip":"Houston & Orlando","mi":853},{"m":"2026-11","f":"MCO","t":"LGA","al":"via Kiwi.com","c":"i","trip":"Houston & Orlando","mi":951}],"airports":{"LAX":{"n":"Los Angeles International","c":"Los Angeles","cc":"US","la":33.9425,"lo":-118.4081},"DOH":{"n":"Hamad International","c":"Doha","cc":"QA","la":25.2611,"lo":51.5651},"KEF":{"n":"Keflavík International","c":"Reykjavik","cc":"IS","la":63.985,"lo":-22.6056},"BOS":{"n":"Logan International","c":"Boston","cc":"US","la":42.3656,"lo":-71.0096},"JFK":{"n":"John F. Kennedy International","c":"New York","cc":"US","la":40.6413,"lo":-73.7781},"LGA":{"n":"LaGuardia","c":"New York","cc":"US","la":40.7769,"lo":-73.874},"EWR":{"n":"Newark Liberty International","c":"Newark","cc":"US","la":40.6895,"lo":-74.1745},"SFO":{"n":"San Francisco International","c":"San Francisco","cc":"US","la":37.6213,"lo":-122.379},"LAS":{"n":"McCarran International","c":"Las Vegas","cc":"US","la":36.084,"lo":-115.1537},"BWI":{"n":"Baltimore/Washington International","c":"Baltimore","cc":"US","la":39.1774,"lo":-76.6684},"BNA":{"n":"Nashville International","c":"Nashville","cc":"US","la":36.1245,"lo":-86.6782},"ATL":{"n":"Hartsfield-Jackson Atlanta International","c":"Atlanta","cc":"US","la":33.6407,"lo":-84.4277},"CVG":{"n":"Cincinnati/Northern Kentucky International","c":"Cincinnati","cc":"US","la":39.0488,"lo":-84.6678},"CLT":{"n":"Charlotte Douglas International","c":"Charlotte","cc":"US","la":35.2144,"lo":-80.9473},"BUD":{"n":"Budapest Ferenc Liszt International","c":"Budapest","cc":"HU","la":47.4394,"lo":19.2618},"WAW":{"n":"Warsaw Chopin","c":"Warsaw","cc":"PL","la":52.1657,"lo":20.9671},"VIE":{"n":"Vienna International","c":"Vienna","cc":"AT","la":48.1103,"lo":16.5697},"LIS":{"n":"Lisbon Portela","c":"Lisbon","cc":"PT","la":38.7813,"lo":-9.1359},"CMN":{"n":"Mohammed V International","c":"Casablanca","cc":"MA","la":33.3675,"lo":-7.5898},"ATH":{"n":"Athens International","c":"Athens","cc":"GR","la":37.9364,"lo":23.9445},"FRA":{"n":"Frankfurt am Main","c":"Frankfurt","cc":"DE","la":50.0379,"lo":8.5622},"LHR":{"n":"Heathrow","c":"London","cc":"GB","la":51.47,"lo":-0.4543},"VCE":{"n":"Venice Marco Polo","c":"Venice","cc":"IT","la":45.5053,"lo":12.3519},"FCO":{"n":"Leonardo da Vinci-Fiumicino","c":"Rome","cc":"IT","la":41.8003,"lo":12.2389},"CPT":{"n":"Cape Town International","c":"Cape Town","cc":"ZA","la":-33.9648,"lo":18.6017},"DXB":{"n":"Dubai International","c":"Dubai","cc":"AE","la":25.2532,"lo":55.3657},"BCN":{"n":"Barcelona-El Prat","c":"Barcelona","cc":"ES","la":41.2971,"lo":2.0785},"SAW":{"n":"Istanbul Sabiha Gökçen","c":"Istanbul","cc":"TR","la":40.8986,"lo":29.3092},"AMS":{"n":"Amsterdam Schiphol","c":"Amsterdam","cc":"NL","la":52.3105,"lo":4.7683},"JNB":{"n":"O. R. Tambo International","c":"Johannesburg","cc":"ZA","la":-26.1392,"lo":28.246},"KHI":{"n":"Jinnah International","c":"Karachi","cc":"PK","la":24.9065,"lo":67.1608},"DFW":{"n":"Dallas/Fort Worth International","c":"Dallas","cc":"US","la":32.8998,"lo":-97.0403},"DEN":{"n":"Denver International","c":"Denver","cc":"US","la":39.8561,"lo":-104.6737},"MSP":{"n":"Minneapolis-Saint Paul International","c":"Minneapolis","cc":"US","la":44.8848,"lo":-93.2223},"DCA":{"n":"Ronald Reagan Washington National","c":"Washington","cc":"US","la":38.8521,"lo":-77.0377},"SJU":{"n":"Luis Muñoz Marín International","c":"San Juan","cc":"US","la":18.4394,"lo":-66.0018},"DOM":{"n":"Douglas-Charles","c":"Roseau","cc":"DM","la":15.547,"lo":-61.3},"UVF":{"n":"Hewanorra International","c":"Vieux Fort","cc":"LC","la":13.7332,"lo":-60.9526},"SLU":{"n":"George F. L. Charles","c":"Castries","cc":"LC","la":14.0202,"lo":-60.9929},"TAB":{"n":"A.N.R. Robinson International","c":"Scarborough","cc":"TT","la":11.1497,"lo":-60.8322},"POS":{"n":"Piarco International","c":"Port of Spain","cc":"TT","la":10.5954,"lo":-61.3372},"MIA":{"n":"Miami International","c":"Miami","cc":"US","la":25.7959,"lo":-80.287},"BOG":{"n":"El Dorado International","c":"Bogotá","cc":"CO","la":4.7016,"lo":-74.1469},"FLL":{"n":"Fort Lauderdale-Hollywood International","c":"Fort Lauderdale","cc":"US","la":26.0726,"lo":-80.1527},"SEA":{"n":"Seattle-Tacoma International","c":"Seattle","cc":"US","la":47.4502,"lo":-122.3088},"ORD":{"n":"O'Hare International","c":"Chicago","cc":"US","la":41.9786,"lo":-87.9048},"DTW":{"n":"Detroit Metropolitan","c":"Detroit","cc":"US","la":42.2162,"lo":-83.3554},"OSL":{"n":"Oslo Gardermoen","c":"Oslo","cc":"NO","la":60.1939,"lo":11.1004},"ARN":{"n":"Stockholm Arlanda","c":"Stockholm","cc":"SE","la":59.6519,"lo":17.9186},"TAS":{"n":"Tashkent International","c":"Tashkent","cc":"UZ","la":41.2575,"lo":69.2811},"FRU":{"n":"Manas International","c":"Bishkek","cc":"KG","la":43.0613,"lo":74.4776},"ALA":{"n":"Almaty International","c":"Almaty","cc":"KZ","la":43.3522,"lo":77.0405},"KUL":{"n":"Kuala Lumpur International","c":"Kuala Lumpur","cc":"MY","la":2.7456,"lo":101.7099},"HAN":{"n":"Noi Bai International","c":"Hanoi","cc":"VN","la":21.2211,"lo":105.8072},"SGN":{"n":"Tan Son Nhat International","c":"Ho Chi Minh City","cc":"VN","la":10.8188,"lo":106.652},"DMK":{"n":"Don Mueang International","c":"Bangkok","cc":"TH","la":13.9126,"lo":100.6068},"HKT":{"n":"Phuket International","c":"Phuket","cc":"TH","la":8.1132,"lo":98.3169},"AUH":{"n":"Abu Dhabi International","c":"Abu Dhabi","cc":"AE","la":24.433,"lo":54.6511},"JED":{"n":"King Abdulaziz International","c":"Jeddah","cc":"SA","la":21.6796,"lo":39.1565},"LBU":{"n":"Labuan","c":"Labuan","cc":"MY","la":5.3007,"lo":115.25},"SIN":{"n":"Singapore Changi","c":"Singapore","cc":"SG","la":1.3644,"lo":103.9915},"CGK":{"n":"Soekarno-Hatta International","c":"Jakarta","cc":"ID","la":-6.1256,"lo":106.6558},"MNL":{"n":"Ninoy Aquino International","c":"Manila","cc":"PH","la":14.5086,"lo":121.0196},"CMB":{"n":"Bandaranaike International","c":"Colombo","cc":"LK","la":7.1758,"lo":79.8842},"KWI":{"n":"Kuwait International","c":"Kuwait City","cc":"KW","la":29.2266,"lo":47.9689},"TPE":{"n":"Taiwan Taoyuan International","c":"Taipei","cc":"TW","la":25.0797,"lo":121.2342},"LIM":{"n":"Jorge Chávez International","c":"Lima","cc":"PE","la":-12.0219,"lo":-77.1143},"AEP":{"n":"Aeroparque Jorge Newbery","c":"Buenos Aires","cc":"AR","la":-34.5592,"lo":-58.4156},"EZE":{"n":"Ministro Pistarini International","c":"Buenos Aires","cc":"AR","la":-34.8222,"lo":-58.5358},"SCL":{"n":"Arturo Merino Benítez International","c":"Santiago","cc":"CL","la":-33.393,"lo":-70.7858},"CDG":{"n":"Charles de Gaulle","c":"Paris","cc":"FR","la":49.0097,"lo":2.5479},"IAH":{"n":"George Bush Intercontinental","c":"Houston","cc":"US","la":29.9844,"lo":-95.3414},"TUN":{"n":"Tunis–Carthage","c":"Tunis","cc":"TN","la":36.851,"lo":10.2272},"CAI":{"n":"Cairo International","c":"Cairo","cc":"EG","la":30.1219,"lo":31.4056},"BAH":{"n":"Bahrain International","c":"Manama","cc":"BH","la":26.2708,"lo":50.6336},"MCO":{"n":"Orlando International","c":"Orlando","cc":"US","la":28.4312,"lo":-81.3081},"ORY":{"n":"Paris Orly","c":"Paris","cc":"FR","la":48.7262,"lo":2.3652},"BVA":{"n":"Paris Beauvais","c":"Beauvais","cc":"FR","la":49.4544,"lo":2.1128},"RMO":{"n":"Chișinău International","c":"Chișinău","cc":"MD","la":46.9277,"lo":28.931},"OTP":{"n":"Henri Coandă International","c":"Bucharest","cc":"RO","la":44.5711,"lo":26.085},"SOF":{"n":"Sofia Airport","c":"Sofia","cc":"BG","la":42.6967,"lo":23.4114},"PHX":{"n":"Phoenix Sky Harbor International","c":"Phoenix","cc":"US","la":33.4342,"lo":-112.0116},"CLE":{"n":"Cleveland Hopkins International","c":"Cleveland","cc":"US","la":41.4058,"lo":-81.8539},"YVR":{"n":"Vancouver International","c":"Vancouver","cc":"CA","la":49.1967,"lo":-123.1815},"YYC":{"n":"Calgary International","c":"Calgary","cc":"CA","la":51.1215,"lo":-114.0076},"YYZ":{"n":"Toronto Pearson International","c":"Toronto","cc":"CA","la":43.6777,"lo":-79.6248},"IST":{"n":"Istanbul Airport","c":"Istanbul","cc":"TR","la":41.2753,"lo":28.7519,"x":1},"DYU":{"n":"Dushanbe International","c":"Dushanbe","cc":"TJ","la":38.5433,"lo":68.825,"x":1},"HNL":{"n":"Daniel K. Inouye International","c":"Honolulu","cc":"US","la":21.3187,"lo":-157.9225,"x":1},"KIX":{"n":"Kansai International","c":"Osaka","cc":"JP","la":34.4347,"lo":135.244,"x":1},"DPS":{"n":"Ngurah Rai International","c":"Bali","cc":"ID","la":-8.7482,"lo":115.1672,"x":1},"HRB":{"n":"Harbin Taiping International","c":"Harbin","cc":"CN","la":45.6234,"lo":126.25,"x":1},"NRT":{"n":"Narita International","c":"Tokyo","cc":"JP","la":35.772,"lo":140.3929,"x":1},"ICN":{"n":"Incheon International","c":"Seoul","cc":"KR","la":37.4602,"lo":126.4407,"x":1},"MEX":{"n":"Benito Juárez International","c":"Mexico City","cc":"MX","la":19.4363,"lo":-99.0721,"x":1}},"logged":["AEP","ALA","AMS","ATH","ATL","BCN","BNA","BOG","BOS","BUD","BVA","CDG","CLE","CMN","CPT","DEN","DFW","DMK","DOH","DOM","DPS","DTW","DXB","DYU","EWR","FCO","FLL","HNL","HRB","IAH","ICN","IST","JFK","JNB","KEF","KIX","KUL","LAS","LAX","LGA","LIM","LIS","MCO","MEX","MIA","MSP","NRT","ORD","ORY","POS","RMO","SAW","SEA","SFO","SJU","SLU","SOF","TAB","UVF","VCE","VIE","WAW","YVR","YYC","YYZ"],"gaps":[{"m":"2022-12","label":"Spain & Europe — flights to/from London"},{"m":"2023-09","label":"Karachi (family weddings)"},{"m":"2025-06","label":"Scandinavia, Central & SE Asia, Middle East — most of ~20 countries"},{"m":"2025-11","label":"South America Thanksgiving — most legs"},{"m":"2026-02","label":"MENA — Tunisia, Egypt, Saudi Arabia, Bahrain"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js" integrity="sha384-su5kReKyYlIFrI62mbQRKXHzFobMa7BHp1cK6julLPbnYcCW9NIZKJiTODjLPeDh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const A=D.airports,S=D.segments;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('en-US');
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mlabel=m=>MON[+m.slice(5)-1]+' '+m.slice(0,4);
+const city=c=>A[c].c;
+
+// figures
+const miles=S.reduce((a,s)=>a+s.mi,0);
+const codes=new Set(S.flatMap(s=>[s.f,s.t]));
+const countries=new Set([...codes].map(c=>A[c].cc));
+const carriers=new Set(S.map(s=>s.al).filter(a=>!a.startsWith('via')));
+const conf=S.filter(s=>s.c==='c').length;
+document.getElementById('headline').textContent=`${fmt(miles)} miles in the air, ${(miles/24901).toFixed(1)}× around the Earth`;
+document.getElementById('sub').textContent=`${S.length} flights across ${codes.size} airports in ${countries.size} countries, rebuilt from airline and booking-site emails in Gmail since 2022. ${conf} routes are spelled out in an email; the rest are pieced together from bookings and trip dates.`;
+const figs=[[S.length,'flights logged'],[fmt(miles),'miles flown',1],[codes.size,'airports'],[countries.size,'countries flown to or from'],[carriers.size,'airlines']];
+document.getElementById('figs').innerHTML=figs.map(([v,l,r])=>`<div><b class="${r?'r':''}">${v}</b><span>${l}</span></div>`).join('');
+
+const bars=(id,rows,unit='')=>{const max=Math.max(...rows.map(r=>r[1]));document.getElementById(id).innerHTML=rows.map(([k,v,lab],i)=>`<div class="bar ${i===0?'top':''}"><span>${esc(k)}</span><div class="t"><i style="width:${(v/max*100).toFixed(1)}%"></i></div><em>${lab??fmt(v)+unit}</em></div>`).join('')};
+const count=f=>{const m=new Map();S.forEach(s=>[].concat(f(s)).forEach(k=>m.set(k,(m.get(k)||0)+1)));return [...m].sort((a,b)=>b[1]-a[1])};
+
+const yrs=count(s=>s.m.slice(0,4)).sort((a,b)=>a[0]-b[0]);
+bars('years',yrs);
+const ymi={};S.forEach(s=>ymi[s.m.slice(0,4)]=(ymi[s.m.slice(0,4)]||0)+s.mi);
+const bestY=Object.entries(ymi).sort((a,b)=>b[1]-a[1])[0];
+document.getElementById('yearnote').textContent=`Most miles: ${bestY[0]} with ${fmt(bestY[1])}. 2025 looks light because most of that summer’s flights aren’t in email (see below).`;
+bars('airlines',count(s=>s.al).slice(0,8));
+bars('airports',count(s=>[s.f,s.t]).slice(0,8).map(([k,v])=>[`${k} · ${city(k)}`,v]));
+bars('longest',[...S].sort((a,b)=>b.mi-a.mi).slice(0,6).map(s=>[`${s.f} → ${s.t}`,s.mi,fmt(s.mi)+' mi']));
+document.querySelectorAll('#airports .bar,#longest .bar,#airlines .bar').forEach(b=>b.style.gridTemplateColumns='10.5em minmax(0,1fr) 4.6em');
+
+// trip log
+const trips=[];S.forEach(s=>{let t=trips.at(-1);if(!t||t.name!==s.trip){t={name:s.trip,m:s.m,legs:[]};trips.push(t)}t.legs.push(s)});
+document.getElementById('trips').innerHTML=trips.slice().reverse().map(t=>{const last=t.legs.at(-1).m;const when=last.slice(0,4)!==t.m.slice(0,4)||last===t.m?mlabel(t.m):mlabel(t.m);const mi=t.legs.reduce((a,s)=>a+s.mi,0);
+return `<div class="trip"><div class="when">${when}</div><div><h3>${esc(t.name)} <small style="color:var(--grey);font-weight:400;font-size:14px">· ${t.legs.length} flight${t.legs.length>1?'s':''}, ${fmt(mi)} mi</small></h3><div class="legs">${t.legs.map(s=>`<span class="${s.c==='i'?'i':''}" title="${esc(A[s.f].n)} → ${esc(A[s.t].n)}">${esc(city(s.f))} → ${esc(city(s.t))} <small>${esc(s.al)}</small></span>`).join('')}</div></div></div>`}).join('');
+document.getElementById('gaps').innerHTML=D.gaps.map(g=>`<li><b>${mlabel(g.m)}</b><span>${esc(g.label)}</span></li>`).join('');
+
+// map
+const svg=d3.select('#map');
+let land=null,sel=null;
+const hover=document.getElementById('hover');
+function draw(){
+  const el=svg.node(),w=el.clientWidth,h=w/2;
+  svg.attr('viewBox',`0 0 ${w} ${h}`).selectAll('*').remove();
+  const proj=d3.geoNaturalEarth1().fitExtent([[4,4],[w-4,h-4]],{type:'Sphere'}).rotate([-10,0]);
+  const path=d3.geoPath(proj);
+  if(land)svg.append('path').attr('d',path(land)).attr('fill','var(--land)');
+  const g=svg.append('g').attr('fill','none').attr('stroke-linecap','round');
+  S.forEach(s=>{
+    const line={type:'LineString',coordinates:[[A[s.f].lo,A[s.f].la],[A[s.t].lo,A[s.t].la]]};
+    const p=g.append('path').attr('d',path(line)).attr('stroke',s.c==='c'?'var(--red)':'var(--grey)').attr('stroke-width',s.c==='c'?1.6:1.2).attr('stroke-dasharray',s.c==='c'?null:'3 3').attr('opacity',.9).style('cursor','pointer');
+    g.append('path').attr('d',path(line)).attr('stroke','transparent').attr('stroke-width',12).style('cursor','pointer')
+      .on('mouseenter click',()=>{if(sel)sel.attr('stroke-width',sel.datum());sel=p.datum(+p.attr('stroke-width')).attr('stroke-width',3.4);hover.textContent=`${city(s.f)} → ${city(s.t)} · ${s.al} · ${mlabel(s.m)} · ${fmt(s.mi)} mi${s.c==='i'?' (inferred)':''}`;hover.style.color='var(--ink)'});
+  });
+  const r=Math.max(2,w/420);
+  [...codes].forEach(c=>{const [x,y]=proj([A[c].lo,A[c].la]);svg.append('circle').attr('cx',x).attr('cy',y).attr('r',r).attr('fill','var(--ink)')});
+}
+const ro=new ResizeObserver(draw);ro.observe(svg.node());
+fetch('land.json').then(r=>r.json()).then(t=>{land=topojson.feature(t,t.objects.land);draw()}).catch(()=>{});
+}
+</script>
+
+<a class="home-link" href="/" style="position:fixed;right:16px;bottom:16px;z-index:9999;padding:8px 14px;border-radius:999px;background:#15192B;color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">More things I made with AI</a>
+<!-- Feedback widget (github.com/farooqashar/feedback-relay) -->
+<script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · Flight log" defer></script>
+</body>
+</html>

@@ -1425,6 +1425,23 @@
     "notes": "Search and filter sources across seven categories. Public links point to the original services, companion sites, or repositories; private data stays where it is."
   },
   {
+    "id": "flight-log",
+    "title": "Flight log",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-21T12:01:10.068Z",
+    "summary": "My flights since 2022 on a world map, with miles, airports and airlines, rebuilt from the booking emails in my inbox.",
+    "builtWith": [
+      "Claude",
+      "Gmail",
+      "D3"
+    ],
+    "url": "/p/flight-log/",
+    "color": "#3D5A80",
+    "glyph": "F",
+    "notes": "Claude searched every airline and booking-site email in my Gmail, pulled out each leg, and checked them against my trips and the airports on my travel site. Routes spelled out in an email are drawn solid; legs pieced together from a booking are dashed. It only shows months, never confirmation codes or exact dates, and trips with no email trail are listed instead of guessed."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
