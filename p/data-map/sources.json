@@ -32,7 +32,7 @@
       "description": "My personal site shows a summary of the places I’ve visited.",
       "sourceOfTruth": "Notion travel databases",
       "links": [
-        { "label": "Personal site", "url": "https://ashar.vercel.app" },
+        { "label": "Personal site", "url": "https://asharfarooq.xyz/" },
         { "label": "GitHub repo", "url": "https://github.com/farooqashar/portfolio" }
       ]
     },
