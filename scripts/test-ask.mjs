@@ -132,6 +132,7 @@ test("system prompt caches projects.json catalog and uses default model with low
   const catalogText = calls[0].body.system[1].text;
   assert.ok(catalogText.includes("PROJECTS:"), catalogText.slice(0, 200));
   assert.ok(catalogText.includes("Ashar Travel"));
+  assert.ok(catalogText.includes("added 2026-10-26T11:24:15.000Z"));
   assert.ok(catalogText.includes("https://ai.asharfarooq.xyz/#ashar-travel"));
 });
 

@@ -43,6 +43,7 @@ function formatCatalog(projects) {
       `id: ${p.id}`,
       p.kind,
       p.year,
+      p.addedAt ? `added ${p.addedAt}` : null,
       p.schedule ? `Runs ${p.schedule}` : null,
       p.featured ? 'Featured' : null,
     ].filter(Boolean).join(' | ');
