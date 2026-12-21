@@ -57,7 +57,7 @@ let ipSeq = 0;
 async function ask(handler, overrides = {}) {
   const req = {
     method: overrides.method ?? "POST",
-    headers: { "x-forwarded-for": overrides.ip ?? `10.0.0.${++ipSeq}` },
+    headers: { "x-forwarded-for": overrides.ip ?? `10.0.0.${++ipSeq}`, ...(overrides.headers || {}) },
     body: overrides.body ?? { messages: [{ role: "user", content: "What has he built?" }] },
   };
   let out = "";
@@ -184,4 +184,27 @@ test("rate limits after 20 requests from the same IP", async () => {
   const limited = await ask(handler, { ip });
   assert.equal(limited.status, 429);
   assert.match(limited.body, /Too many questions/);
+});
+
+test("rejects cross-origin requests with 403 without consuming IP quota", async () => {
+  const handler = load();
+  stubFetch(answer("end_turn"));
+  const ip = "192.0.2.100";
+  for (let i = 0; i < 25; i++) {
+    const bad = await ask(handler, {
+      ip,
+      headers: { origin: "https://evil.example", host: "ai.asharfarooq.xyz" },
+    });
+    assert.equal(bad.status, 403);
+  }
+  const nullOrigin = await ask(handler, {
+    ip,
+    headers: { origin: "null", host: "ai.asharfarooq.xyz" },
+  });
+  assert.equal(nullOrigin.status, 403);
+  const sameOrigin = await ask(handler, {
+    ip,
+    headers: { origin: "https://ai.asharfarooq.xyz", host: "ai.asharfarooq.xyz" },
+  });
+  assert.equal(sameOrigin.status, 200);
 });

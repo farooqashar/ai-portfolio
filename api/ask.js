@@ -96,12 +96,24 @@ async function readBody(req) {
   return JSON.parse(raw || '{}');
 }
 
+function isAllowedOrigin(req) {
+  const origin = req.headers.origin;
+  if (!origin) return true;
+  let originHost;
+  try {
+    originHost = new URL(origin).host;
+  } catch {
+    return false;
+  }
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
+  if (host) return originHost === host;
+  return origin === SITE_ORIGIN;
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+  if (!isAllowedOrigin(req)) return res.status(403).json({ error: 'Forbidden' });
   if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: 'The chat is not configured yet.' });
-
-  const ip = String(req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
-  if (limited(ip)) return res.status(429).json({ error: 'Too many questions — try again in a few minutes.' });
 
   let messages;
   try {
@@ -118,6 +130,9 @@ module.exports = async function handler(req, res) {
   if (!messages.length || messages[messages.length - 1].role !== 'user') {
     return res.status(400).json({ error: 'Ask a question first.' });
   }
+
+  const ip = String(req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
+  if (limited(ip)) return res.status(429).json({ error: 'Too many questions — try again in a few minutes.' });
 
   let catalog;
   try {
