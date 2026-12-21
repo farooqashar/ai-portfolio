@@ -14,11 +14,13 @@ Choose **Recently added** in the gallery's Sort menu to see the latest additions
 
 ```
 index.html, styles.css, app.js   the gallery page
+ask.js, ask.css, api/ask.js      "Ask AI" chat widget and Vercel function
 projects.json                    every project shown on the page
 p/<slug>/                        small sites hosted here, served at /p/<slug>/
 scripts/new-site.mjs             adds a hosted site and its gallery entry
 scripts/check-projects.mjs       checks projects.json before it ships
 scripts/test-gallery.mjs         tests the shared gallery
+scripts/test-ask.mjs             tests api/ask.js
 templates/site/                  starter page for a new hosted site
 vercel.json, .vercelignore       deploy settings
 ```
@@ -72,7 +74,7 @@ Set `addedAt` once when you add the entry (`node -p 'new Date().toISOString()'` 
 
 ```sh
 node scripts/check-projects.mjs
-node --test scripts/test-gallery.mjs p/*/test*.mjs
+node --test scripts/test-*.mjs p/*/test*.mjs
 ```
 
 The first command validates `projects.json` against the fields below and the folders in `p/`. The second runs the shared gallery and project tests. Pull requests run both commands.
@@ -110,6 +112,8 @@ Open http://localhost:8000. Opening `index.html` directly won't work, because th
 ## Deploy
 
 The repo is a Vercel project with no framework and no build command, deploying from `main` to `ai.asharfarooq.xyz`. The domain's DNS is managed outside Vercel, with a CNAME record for `ai` pointing at Vercel.
+
+The "Ask AI" chat calls `/api/ask/` (`api/ask.js`), which needs `ANTHROPIC_API_KEY` set in Vercel project environment variables. Optional: `ANTHROPIC_MODEL`, `ANTHROPIC_BASE_URL`.
 
 ## Changelog
 

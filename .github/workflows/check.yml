@@ -15,4 +15,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: node scripts/check-projects.mjs
-      - run: node --test scripts/test-gallery.mjs p/*/test*.mjs
+      - run: node --test scripts/test-*.mjs p/*/test*.mjs
