@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ashar's devbox wrapped 2026</title>
+<meta name="description" content="A year-in-review page for one developer's devbox, in the style of a music app's yearly wrapped. Scroll through colourful full-width panels with commits by month, prompts by time of day, real prompts, tiny test apps and a season-by-season story. Also called a year in code or developer recap.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Rubik:wght@800;900&display=swap">
+<style>
+:root{color-scheme:light;--red:#ff5436;--pink:#ffc9dc;--sun:#ffd83d;--ink:#30091a;--paper:#fff6f2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--ink);font:500 17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(48px,8vw,104px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+h1,h2,.big{font-family:Rubik,system-ui,sans-serif;font-weight:900;line-height:1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7.4vw,84px)}
+h2{font-size:clamp(32px,5vw,54px);max-width:17ch}
+p{margin:16px 0 0;max-width:56ch}
+.big{display:block;font-size:clamp(44px,7vw,80px);font-variant-numeric:tabular-nums}
+.pink{background:var(--pink)}.sun{background:var(--sun)}.ink{background:var(--ink);color:var(--paper)}.paper{background:var(--paper)}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+header svg{width:100%;height:auto;display:block}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}
+.nums span:last-child{display:block;margin-top:8px;max-width:26ch}
+.cols{display:flex;align-items:flex-end;gap:clamp(3px,.8vw,10px);height:300px;margin-top:44px}
+.cols div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+.cols i{display:block;background:var(--ink);border-radius:6px 6px 0 0;margin:4px 0 6px;min-height:3px}
+.cols .hot i{background:var(--red)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+ul{list-style:none;margin:0;padding:0}
+.say li{background:var(--paper);border-radius:22px 22px 22px 4px;padding:14px 20px;margin-bottom:12px;width:fit-content;max-width:100%;font-size:19px;line-height:1.35}
+.say li:nth-child(even){margin-left:auto;border-radius:22px 22px 4px 22px;background:var(--ink);color:var(--paper)}
+.prs li{border-top:2px solid #ffffff40;padding:14px 0;font-size:19px;line-height:1.35;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px}
+.prs b{color:var(--sun)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips li{border:2px solid var(--ink);border-radius:99px;padding:8px 18px;font-size:clamp(17px,2vw,22px)}
+.chips li:nth-child(4n+1){background:var(--ink);color:var(--paper)}
+.year{margin-top:36px}
+.year li{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:6px 28px;padding:20px 0;border-top:2px solid var(--ink)}
+.year b{font:800 24px/1.1 Rubik,system-ui,sans-serif}
+.year strong{font-size:20px}
+.year p{margin:4px 0 0;max-width:62ch}
+footer small{display:block;margin-top:32px;font-size:14px;max-width:80ch}
+@media(max-width:640px){header .in,.two{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.year li{grid-template-columns:minmax(0,1fr)}.cols{height:240px}.cols div{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.eye{animation:b 5s infinite;transform-box:fill-box;transform-origin:center}@keyframes b{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}}
+</style><link rel="icon" href="/favicon.svg">
+</head><body>
+<header><div class="in">
+<div><h1>Ashar's devbox wrapped 2026</h1><p style="font-size:20px">One small Linux box, one developer, and a whole lot of prompts that start with “ok”.</p></div>
+<svg viewBox="0 0 520 460" role="img" aria-label="A smiling server box with a name label reading DEVBOX, wearing a party hat">
+<circle cx="270" cy="235" r="215" fill="#ffd83d"/><ellipse cx="270" cy="424" rx="190" ry="20" fill="#30091a" opacity=".25"/>
+<path d="M205 118 276 8l58 110z" fill="#ffc9dc"/><path d="M276 8l58 110h-40z" fill="#f79dbd"/><path d="m238 67 74 0-10-18h-52zM218 98h106l-8-14h-90z" fill="#ff5436"/><circle cx="276" cy="12" r="13" fill="#fff6f2"/>
+<rect x="96" y="112" width="340" height="304" rx="30" fill="#30091a"/><path d="M396 112h10a30 30 0 0 1 30 30v244a30 30 0 0 1-30 30h-10z" fill="#1c040e"/>
+<rect x="120" y="136" width="256" height="156" rx="18" fill="#fff6f2"/>
+<g fill="#30091a"><ellipse class="eye" cx="200" cy="200" rx="13" ry="19"/><ellipse class="eye" cx="296" cy="200" rx="13" ry="19"/></g>
+<path d="M210 236q38 38 76 0" fill="none" stroke="#30091a" stroke-width="9" stroke-linecap="round"/><g fill="#ffc9dc"><circle cx="166" cy="236" r="15"/><circle cx="330" cy="236" r="15"/></g>
+<rect x="120" y="310" width="256" height="38" rx="8" fill="#ffd83d"/><text x="248" y="335" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-weight="700" font-size="19" fill="#30091a">DEVBOX</text>
+<g fill="#5c2338"><rect x="120" y="366" width="150" height="9" rx="4"/><rect x="120" y="384" width="150" height="9" rx="4"/></g><circle cx="312" cy="380" r="10" fill="#ff5436"/><circle cx="342" cy="380" r="10" fill="#ffd83d"/><circle cx="370" cy="380" r="10" fill="#ffc9dc"/>
+</svg></div></header>
+
+<section class="ink"><div class="in nums">
+<div><span class="big">1,156</span><span>commits</span></div>
+<div><span class="big">177</span><span>pull requests merged</span></div>
+<div><span class="big">3,058</span><span>prompts typed to Claude Code since mid-April</span></div>
+<div><span class="big">19</span><span>of those prompts sent on a weekend</span></div>
+<div><span class="big">92</span><span>pull requests reviewed by a bot on this box since November</span></div>
+<div><span class="big">58</span><span>extra copies of the same repo checked out at once</span></div>
+</div></section>
+
+<section class="paper"><div class="in"><h2>June was the busiest month for commits</h2><p>It took 173 of them. Nearly four in five of the year's commits landed from May on.</p><div class="cols" id="months" role="img" aria-label="Commits per month, January to December: 30, 34, 152, 38, 113, 173, 118, 120, 130, 96, 58, 94"></div></div></section>
+
+<section class="pink"><div class="in"><h2>Definitely a morning person</h2><p>Just over half of the prompts were sent in the morning. The afternoon kept a steady pace, and nights were mostly quiet.</p><div class="cols" id="daypart" role="img" aria-label="Prompts by time of day: morning 1,576, afternoon 1,233, evening 195, night 54"></div></div></section>
+
+<section class="sun"><div class="in two">
+<div><h2>“ok” is the magic word</h2><p><span class="big">433</span>prompts opened with “ok” or “okay”. That's about one in seven.</p><p><span class="big">60</span>said please.</p><p><span class="big">5</span>times “/exit” came out as “/eixt”.</p></div>
+<ul class="say"><li>can you just hang for 1 min and not do anything</li><li>just like a very simple couple of bullets only please</li><li>why is this taking forever?</li></ul>
+</div></section>
+
+<section class="ink"><div class="in two">
+<div><h2>Ship it, check it, put it back</h2><p>Three times, a tiny text change went in just to test the deploy, then came right back out.</p><p><span class="big">10</span>pull requests merged on the busiest day of the year.</p></div>
+<ul class="prs"><li><b>1</b>Change one line of text</li><li><b>2</b>Watch it go all the way through the deploy</li><li><b>3</b>Put the old line right back</li><li><b>4</b>Feel good about the deploy</li><li><b>5</b>Do it again another day</li></ul>
+</div></section>
+
+<section class="paper"><div class="in"><h2>Twelve little apps live here</h2><p>All built just to have something to deploy. A few favorites:</p><ul class="chips" id="apps"></ul></div></section>
+
+<section class="sun"><div class="in"><h2>How the year went</h2><ul class="year" id="year"></ul></div></section>
+
+<footer><div class="in"><h2>See you in 2027, little box</h2><small>Counted on December 21, 2026. Commits are Ashar's, from every repo and branch on this machine. Pull requests are from the main repo. Prompts come from Claude Code's history here, which starts April 13. Quotes are real prompts. This is the public version, so project names and work details are left out.</small></div></footer>
+<script>{
+const put=(id,a,f)=>{document.getElementById(id).innerHTML=a.map(f).join('')};
+const bars=(id,a)=>{const m=Math.max(...a.map(x=>x[1]));put(id,a,([l,v,h])=>`<div class="${h?'hot':''}"><span class="v">${v.toLocaleString("en-US")}</span><i style="height:${v/m*82}%"></i><span>${l}</span></div>`)};
+bars('months',[['Jan',30],['Feb',34],['Mar',152],['Apr',38],['May',113],['Jun',173,1],['Jul',118],['Aug',120],['Sep',130],['Oct',96],['Nov',58],['Dec',94]]);
+bars('daypart',[['Morning',1576,1],['Afternoon',1233],['Evening',195],['Night',54]]);
+const li=x=>`<li>${x}</li>`;
+put('apps',['Diet Coke tracker','Gum tracker','Calorie tracker','Traffic time tracker'],li);
+put('year',[['Jan to Mar','Spring cleaning, early','Clearing out unused code, then adding smoke tests and a review site for each change.'],
+['Apr to May','New project','Automated checks and a proper way to build and ship releases.'],
+['Jun to Jul','All about deploys','First static pages, then full-stack apps. Scheduled tasks too. June was the commit peak.'],
+['Aug to Sep','Quiet plumbing','Databases, storage and staging: the parts nobody sees.'],
+['October','Plugged into everything','An MCP server, connections to other tools, and image generation.'],
+['November','Infrastructure season','First steps with Terraform and Kubernetes, and a bot that reviews pull requests.'],
+['December','Faster everything','An overhaul of the automated checks, and a live preview for each pull request.']],([a,b,c])=>`<li><b>${a}</b><div><strong>${b}</strong><p>${c}</p></div></li>`);
+}</script>
+<a class="home-link" href="/" style="position:fixed;right:16px;bottom:16px;z-index:9999;padding:8px 14px;border-radius:999px;background:#15192B;color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">More things I made with AI</a>
+<!-- Feedback widget (github.com/farooqashar/feedback-relay) -->
+<script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · Devbox Wrapped" defer></script>
+</body></html>
