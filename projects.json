@@ -1479,6 +1479,25 @@
     "notes": "Claude pieced the year together from Slack and my Google Drive backups, sorted every plan by kind and area, and put an estimated menu price on each deal. The detailed version stays private. This public page shares the full totals and one redacted day's plan, with no stop list, addresses or names. The coin pile is a small physics simulation on a canvas, and everything else is drawn with D3."
   },
   {
+    "id": "devbox-wrapped",
+    "title": "Devbox Wrapped",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-22T20:02:54.550Z",
+    "summary": "My work devbox's year in review: 1,156 commits, 3,058 prompts to Claude Code, and how many of them started with \"ok\".",
+    "builtWith": [
+      "Claude",
+      "Claude Code",
+      "HTML",
+      "CSS",
+      "Git"
+    ],
+    "url": "/p/devbox-wrapped/",
+    "color": "#FF5436",
+    "glyph": "D",
+    "notes": "Claude counted the year from the git history on my work devbox, its pull requests and Claude Code's own prompt log, then turned it into a scrolling year in review. The detailed version stays private. This public page keeps the real totals and a few real prompts, and leaves out project names, pull request titles and other work details. It's one HTML file, with the charts and the little box drawn in plain CSS and SVG."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
