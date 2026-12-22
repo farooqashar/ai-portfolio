@@ -27,6 +27,7 @@ export function searchCities(cities,query) {
   const score=c=>{
     const name=normalize(c.name),aliases=normalize(c.alias??"").split(/\s+/);
     if(name===q)return 0;
+    if(normalize(c.name+" "+c.country)===q.replace(/,/g," ").replace(/\s+/g," ").trim())return .5;
     if(aliases.includes(q))return 1;
     if(name.startsWith(q))return 2;
     if(name.includes(q))return 3;
