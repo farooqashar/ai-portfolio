@@ -80,4 +80,13 @@ test('stale tabs preserve each other’s bookmarks and blocked storage remains u
   const fallback = toggleSaved(new Set(['a']),'b',blocked,valid);
   assert.deepEqual(fallback.ids,new Set(['a','b']));
   assert.equal(fallback.persisted,false);
+  const readOnly = {getItem:()=> '[]',setItem:()=>{throw Error('quota');}};
+  const first = toggleSaved(new Set(),'a',readOnly,valid);
+  const second = toggleSaved(first.ids,'b',readOnly,valid);
+  assert.deepEqual(second.ids,new Set(['a','b']));
+  const removed = toggleSaved(second.ids,'a',readOnly,valid);
+  assert.deepEqual(removed.ids,new Set(['b']));
+  const staleWithA = {getItem:()=> '["a"]',setItem:()=>{throw Error('quota');}};
+  const noResurrection = toggleSaved(removed.ids,'b',staleWithA,valid);
+  assert.deepEqual(noResurrection.ids,new Set());
 });

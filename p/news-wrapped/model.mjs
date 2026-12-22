@@ -38,6 +38,10 @@ export function toggleSaved(current, id, storage, validIds) {
   } catch { /* Keep this visit's state when storage is blocked or corrupt. */ }
   if (adding) ids.add(id); else ids.delete(id);
   let persisted = false;
-  try { storage.setItem(SAVED_KEY, JSON.stringify([...ids])); persisted = true; } catch { /* Optional persistence. */ }
+  try { storage.setItem(SAVED_KEY, JSON.stringify([...ids])); persisted = true; } catch {
+    // A readable but unwritable store is stale relative to this visit's edits.
+    ids = new Set(current);
+    if (adding) ids.add(id); else ids.delete(id);
+  }
   return {ids, persisted};
 }
