@@ -25,9 +25,16 @@ function syncUrl() {
   history.replaceState(null, '', url);
 }
 function setState(patch, scroll = false) {
+  const active = document.activeElement;
+  const focusKey = ['data-topic','data-region','data-clear'].find(key=>active.hasAttribute(key));
+  const focusValue = focusKey ? active.getAttribute(focusKey) : null;
   state = {...state, ...patch};
   shown = 24;
   render();
+  if (!active.isConnected && (focusKey || active.hasAttribute('data-reset'))) {
+    const replacement = focusKey ? [...document.querySelectorAll('['+focusKey+']')].find(el=>el.getAttribute(focusKey)===focusValue) : null;
+    (replacement || $('#reset')).focus({preventScroll:true});
+  }
   syncUrl();
   if (scroll) $('#archive').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
 }
