@@ -87,7 +87,9 @@ function draw() {
   const overview=coords.length?d3.geoCentroid({type:"MultiPoint",coordinates:coords}):[20,20];
   if(!overview.every(Number.isFinite)){overview[0]=20;overview[1]=20;}
   const current=stops.length>1?d3.geoInterpolate(coords[seg.index],coords[seg.index+1])(d3.easeCubicInOut(seg.t)):coords[0]??overview;
-  const influence=state.follow?Math.sin(progress*Math.PI)*.85:0;
+  // Follow through arrival, including the final hold. Returning to a route
+  // centroid can hide a distant destination behind the globe.
+  const influence=state.follow?1:0;
   const center=d3.geoInterpolate(overview,current)(influence);
   const projection=state.view==="globe"
     ?d3.geoOrthographic().rotate([-center[0],-center[1],0]).translate([w*.5,h*(portrait?.53:.54)]).scale(Math.min(w*.44,h*.50)*(1+influence*.65)).clipAngle(90)
