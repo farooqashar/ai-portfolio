@@ -32,6 +32,12 @@ body{margin:0;background:#f3f6fd}
 .w-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:28px 24px;margin:44px 0 0}
 .w-big{font-size:clamp(46px,6vw,74px);display:block}
 .w-lab{font-size:14.5px;line-height:1.35;display:block;margin-top:6px}
+.w-board{background:#0b0f24;color:#fff;padding:clamp(16px,3vw,34px);border-radius:6px;margin-top:40px;overflow-x:auto}
+.w-board table{border-collapse:collapse;width:100%;font-family:"Shoulders",Impact,sans-serif;font-weight:800;font-size:clamp(17px,2.3vw,26px);line-height:1.1}
+.w-board th{font:500 13px sans-serif;color:#98a4d6;text-align:left;padding:0 12px 10px 0}
+.w-board td{color:#fff;border-top:1px solid #29315c;padding:9px 12px 9px 0;vertical-align:top}
+.w-board td:first-child{color:var(--sun);white-space:nowrap}
+.w-board td:last-child{color:#b9c4ef;padding-right:0}
 .w-tix{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:12px;margin-top:20px}
 .w-tk{background:#fff;color:var(--ink);padding:12px 14px 11px;border-radius:4px;border-left:6px dotted var(--navy);display:flex;flex-direction:column;justify-content:space-between;min-height:104px}
 .w-tk b{font-family:"Shoulders",Impact,sans-serif;font-weight:800;font-size:20px;line-height:1.02;overflow-wrap:anywhere}
@@ -46,6 +52,7 @@ body{margin:0;background:#f3f6fd}
 .w-fin>div{background:var(--navy);padding:22px 20px}
 .w-fin .w-big{font-size:clamp(32px,3.6vw,46px);color:var(--sun);overflow-wrap:anywhere}
 .w-det{font-size:15px}.w-det summary{cursor:pointer;font-weight:650}.w-det li{margin:8px 0;max-width:72ch}
+@media (max-width:520px){.w-board th:nth-child(3),.w-board td:nth-child(3){display:none}}
 
 .w-cash{background:#063b2c;color:#fff}.w-cash .w-s{color:#a9dcc8}
 .w-total{font-family:"Shoulders",Impact,sans-serif;font-weight:800;font-size:clamp(120px,27vw,340px);line-height:1;color:#8df0bd;margin:18px 0 14px;font-variant-numeric:tabular-nums}
@@ -54,6 +61,8 @@ body{margin:0;background:#f3f6fd}
 .w-rain:hover{background:#ffe27a}.w-rain:active{transform:translateY(1px)}.w-rain:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .w-key span{display:inline-flex;gap:7px;align-items:center;font-size:14px;margin-right:10px}
 #coins canvas{border-bottom:3px solid #8df0bd}
+.w-redact{display:inline-block;height:.72em;width:var(--n);background:#33407f;border-radius:2px;vertical-align:baseline}
+.w-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .w-note{font-size:14px;color:var(--mute);max-width:70ch;margin:0}
 .w-note+.w-note{margin-top:8px}
 #notes{padding-bottom:110px}
