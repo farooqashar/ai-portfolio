@@ -1461,6 +1461,24 @@
     "notes": "A static 2026 world-news Wrapped with 7,401 dated dispatches through December 21, adapted from Wikipedia Current events with original publisher links and CC BY-SA attribution. Includes a 12-chapter visual recap, searchable archive, month/topic/region filters, saved stories, deep links, and transparent coverage limits. No backend or live API; a project-local Python standard-library script refreshes the checked-in snapshot."
   },
   {
+    "id": "slack-wrapped",
+    "title": "Squad Slack Wrapped",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-22T03:50:04.253Z",
+    "summary": "A year of group plans and food deals from my friends' Slack: 599 stops, 46 movies and $773 in deals that rain down as coins.",
+    "builtWith": [
+      "Claude",
+      "D3.js",
+      "Slack",
+      "Google Drive"
+    ],
+    "url": "/p/slack-wrapped/",
+    "color": "#0F1A4A",
+    "glyph": "S",
+    "notes": "Claude pieced the year together from Slack and my Google Drive backups, sorted every plan by kind and area, and put an estimated menu price on each deal. The detailed version stays private. This public page ships only totals: no stop list, exact dates, addresses or names. The coin pile is a small physics simulation on a canvas, and everything else is drawn with D3."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
