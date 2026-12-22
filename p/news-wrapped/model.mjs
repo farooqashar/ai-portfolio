@@ -27,3 +27,17 @@ export function readState(params) {
     saved: params.get('saved') === '1', sort: params.get('sort') === 'oldest' ? 'oldest' : 'newest',
   };
 }
+
+export const SAVED_KEY = 'the-year-everywhere-saved-v1';
+export function toggleSaved(current, id, storage, validIds) {
+  const adding = !current.has(id);
+  let ids = new Set(current);
+  try {
+    const latest = JSON.parse(storage.getItem(SAVED_KEY) || '[]');
+    if (Array.isArray(latest)) ids = new Set(latest.filter(value => validIds.has(value)));
+  } catch { /* Keep this visit's state when storage is blocked or corrupt. */ }
+  if (adding) ids.add(id); else ids.delete(id);
+  let persisted = false;
+  try { storage.setItem(SAVED_KEY, JSON.stringify([...ids])); persisted = true; } catch { /* Optional persistence. */ }
+  return {ids, persisted};
+}

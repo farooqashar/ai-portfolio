@@ -1,4 +1,4 @@
-import { MONTHS, REGIONS, TOPICS, selectStories, counts, safeUrl, readState } from './model.mjs';
+import { MONTHS, REGIONS, TOPICS, selectStories, counts, safeUrl, readState, SAVED_KEY, toggleSaved } from './model.mjs';
 
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7,7 +7,7 @@ const prettyDate = value => new Date(value + 'T12:00:00Z').toLocaleDateString('e
 const shortDate = value => new Date(value + 'T12:00:00Z').toLocaleDateString('en-US', {month:'short',day:'numeric',timeZone:'UTC'});
 const colors = ['#9b3b30','#65548b','#356d79','#ab6d34','#8a7630','#46735d','#6b7e35','#8a5364','#8c5c37','#397276'];
 const bookmark = '<svg viewBox="0 0 18 21" aria-hidden="true"><path d="M3 2h12v17l-6-4-6 4V2z" stroke-width="1.3"/></svg>';
-const STORAGE_KEY = 'the-year-everywhere-saved-v1';
+const STORAGE_KEY = SAVED_KEY;
 let data, stories = [], byId, state = readState(new URLSearchParams(location.search)), shown = 24, filtered = [], monthCounts, saved = new Set(), recapIndex = 0, highlights = [];
 let toastTimer, searchTimer;
 let activeStory = null;
@@ -67,12 +67,16 @@ function render() {
 function toggleSave(id) {
   if (!byId.has(id)) return;
   const adding = !saved.has(id);
-  if (adding) saved.add(id); else saved.delete(id);
-  let persisted = true;
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...saved])); } catch { persisted = false; }
+  const focusInDetail = $('#story-dialog').contains(document.activeElement);
+  let storage;
+  try { storage = localStorage; } catch { /* Browser storage is optional. */ }
+  const result = toggleSaved(saved, id, storage, byId);
+  saved = result.ids;
   render();
   if (activeStory) renderDetail(byId.get(activeStory));
-  toast(persisted ? (adding ? 'Saved to your time capsule' : 'Removed from saved dispatches') : 'Saved for this visit only; browser storage is unavailable');
+  const replacement = document.querySelector((focusInDetail ? '#story-detail' : '#stories')+' [data-save="'+id+'"]');
+  (replacement || $('#saved-filter')).focus({preventScroll:true});
+  toast(result.persisted ? (adding ? 'Saved to your time capsule' : 'Removed from saved dispatches') : 'Saved for this visit only; browser storage is unavailable');
 }
 function renderDetail(s) {
   const label = s.context.at(-1) || s.topic;

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { MONTHS, REGIONS, TOPICS, selectStories, counts, safeUrl, readState } from './model.mjs';
+import { MONTHS, REGIONS, TOPICS, selectStories, counts, safeUrl, readState, SAVED_KEY, toggleSaved } from './model.mjs';
 
 const data = JSON.parse(readFileSync(new URL('./news.json', import.meta.url),'utf8'));
 const all = data.stories;
@@ -64,4 +64,20 @@ test('malformed URL filters and unsafe source schemes are rejected',()=>{
 });
 test('nested extraction preserves reporting and excludes unsourced and future entries',()=>{
   execFileSync('python3',[fileURLToPath(new URL('./test-import.py',import.meta.url))],{stdio:'pipe'});
+});
+
+test('stale tabs preserve each other’s bookmarks and blocked storage remains usable',()=>{
+  const valid = new Set(['a','b']);
+  let value = '[]';
+  const storage = {getItem:key=>{assert.equal(key,SAVED_KEY);return value;},setItem:(key,v)=>{assert.equal(key,SAVED_KEY);value=v;}};
+  const tabA = toggleSaved(new Set(),'a',storage,valid);
+  const tabB = toggleSaved(new Set(),'b',storage,valid);
+  assert.deepEqual(new Set(JSON.parse(value)),new Set(['a','b']));
+  assert.deepEqual(tabB.ids,new Set(['a','b']));
+  toggleSaved(tabA.ids,'a',storage,valid);
+  assert.deepEqual(JSON.parse(value),['b']);
+  const blocked = {getItem:()=>{throw Error('blocked');},setItem:()=>{throw Error('blocked');}};
+  const fallback = toggleSaved(new Set(['a']),'b',blocked,valid);
+  assert.deepEqual(fallback.ids,new Set(['a','b']));
+  assert.equal(fallback.persisted,false);
 });
