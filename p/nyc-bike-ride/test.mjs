@@ -71,6 +71,15 @@ test('buildings stop movement and steering can turn away while stationary', () =
 const data=JSON.parse(fs.readFileSync(new URL('./city.json',import.meta.url)));
 const [minX,maxZ]=project([data.bbox[1],data.bbox[0]]),[maxX,minZ]=project([data.bbox[3],data.bbox[2]]);
 const collision=createCollision(data.buildings,{minX:minX+35,maxX:maxX-35,minZ:minZ+35,maxZ:maxZ-35});
+test('follow camera never forces a minimum offset into a wall beside the stopped rider', () => {
+  const ride={x:24.62940600596982,z:139.0766571325799,angle:0};
+  assert.equal(collision(ride.x,ride.z),false);
+  for(const angle of [4.693146719308283,2.1498360154260645,...Array.from({length:360},(_,i)=>i*Math.PI/180)]) {
+    ride.angle=angle;
+    const distance=followCameraDistance(ride,collision);
+    assert.equal(collision(ride.x-Math.sin(angle)*distance,ride.z+Math.cos(angle)*distance),false);
+  }
+});
 test('all three bundled starting points are on clear streets with room to ride', () => {
   assert.ok(data.buildings.length>10000);
   assert.ok(data.roads.length>1500);

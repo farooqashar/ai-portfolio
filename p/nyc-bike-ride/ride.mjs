@@ -72,7 +72,7 @@ export function createRide() {
 export function followCameraDistance(ride, collision) {
   const sin = Math.sin(ride.angle), cos = Math.cos(ride.angle);
   for (let distance = .25; distance <= 7; distance += .25) {
-    if (collision(ride.x - sin * distance, ride.z + cos * distance)) return Math.max(.05, distance - .5);
+    if (collision(ride.x - sin * distance, ride.z + cos * distance)) return Math.max(0, distance - .5);
   }
   return 7;
 }
