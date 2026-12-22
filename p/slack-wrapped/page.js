@@ -21,7 +21,7 @@ function chart(name,h,fn){const el=document.querySelector(`[data-c="${name}"]`);
  const go=()=>{el.replaceChildren();const w=el.clientWidth,H=typeof h==='function'?h(w):h;
  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${w} ${H}`).attr('height',H).attr('role','img'),tip=d3.select(el).append('div').attr('class','w-tip');
  const show=(sel,txt)=>sel.on('pointerenter pointermove',(e,d)=>{const b=el.getBoundingClientRect();tip.text(txt(d)).style('opacity',1);const t=tip.node();
-  tip.style('left',Math.max(0,Math.min(w-t.offsetWidth,e.clientX-b.left+12))+'px').style('top',Math.max(0,e.clientY-b.top-t.offsetHeight-12)+'px')}).on('pointerleave',()=>tip.style('opacity',0));
+  tip.style('left',Math.max(0,Math.min(w-t.offsetWidth,e.clientX-b.left+12))+'px').style('top',Math.max(0,e.clientY-b.top-t.offsetHeight-12)+'px')}).on('pointerleave',e=>{if(e.pointerType==='mouse')tip.style('opacity',0)});
  fn({svg,w,H,show})};draws[name]=go;go()}
 document.querySelectorAll('.w-leg[data-for]').forEach(box=>box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  const on=b.getAttribute('aria-pressed')!=='true';box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b&&on)));picks[box.dataset.for]=on?+b.dataset.g:null;draws[box.dataset.for]()}));
@@ -143,9 +143,10 @@ const coins=()=>{const el=document.getElementById('coins'),g={data:priced};cance
  document.fonts?.load?.('800 20px Shoulders').then(()=>frame>=560&&paint());
  const at=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;hot=B.find(b=>(b.x-x)**2+(b.y-y)**2<b.r*b.r)||null;if(frame>=560)paint();
   if(!hot){tip.style.opacity=0;return}tip.textContent=`${hot.d.brand}: ${hot.d.item}\n${usd(+hot.d.value)}, ${FULL[hot.d.m]}`;tip.style.opacity=1;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x+12))+'px';tip.style.top=Math.max(0,y-tip.offsetHeight-12)+'px'};
- cv.addEventListener('pointermove',at);cv.addEventListener('pointerdown',at);cv.addEventListener('pointerleave',()=>{hot=null;tip.style.opacity=0;if(frame>=560)paint()});
+ cv.addEventListener('pointermove',at);cv.addEventListener('pointerdown',at);cv.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;hot=null;tip.style.opacity=0;if(frame>=560)paint()});
 };
 coins();
+priced.forEach(d=>{const li=document.createElement('li');li.textContent=`${d.brand}: ${d.item}, ${usd(d.value)} (${MO[d.m]})`;document.getElementById('deal-list').append(li)});
 document.getElementById('rain').addEventListener('click',()=>{rained=true;again()});
 chart('payers',360,({svg,w})=>{svg.attr('aria-label','Deal value by brand');bars(svg,w,d3.rollups(priced,v=>d3.sum(v,r=>r.value),d=>d.brand).map(([k,n])=>({k,n})).sort((a,b)=>b.n-a.n).slice(0,10),{left:148,rh:36,fill:()=>'#8df0bd',fmt:d=>usd(d.n)})});
 chart('voices',w=>Math.ceil(D.messages/Math.floor(w/44))*40+10,({svg,w})=>{
