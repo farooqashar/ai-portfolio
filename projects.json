@@ -1442,6 +1442,25 @@
     "notes": "Claude searched every airline and booking-site email in my Gmail, pulled out each leg, and checked them against my trips and the airports on my travel site. Routes spelled out in an email are drawn solid; legs pieced together from a booking are dashed. It only shows months, never confirmation codes or exact dates, and trips with no email trail are listed instead of guessed."
   },
   {
+    "id": "news-wrapped",
+    "title": "The Year, Everywhere",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-22T00:30:11.761Z",
+    "summary": "An expansive, source-linked 2026 world-news Wrapped. Explore the year through thousands of dispatches, twelve monthly chapters, regions, and topics.",
+    "builtWith": [
+      "Devin",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Wikipedia Current events"
+    ],
+    "url": "/p/news-wrapped/",
+    "color": "#173E32",
+    "glyph": "Y",
+    "notes": "A static 2026 world-news Wrapped with 7,401 dated dispatches through December 21, adapted from Wikipedia Current events with original publisher links and CC BY-SA attribution. Includes a 12-chapter visual recap, searchable archive, month/topic/region filters, saved stories, deep links, and transparent coverage limits. No backend or live API; a project-local Python standard-library script refreshes the checked-in snapshot."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
