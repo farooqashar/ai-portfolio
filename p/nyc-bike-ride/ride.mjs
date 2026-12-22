@@ -68,6 +68,15 @@ export function createRide() {
   return { x: 0, z: 0, angle: 0, speed: 0, distance: 0, elapsed: 0, steering: 0, running: false };
 }
 
+// Retract the trailing camera before a footprint can intersect its view of the bike.
+export function followCameraDistance(ride, collision) {
+  const sin = Math.sin(ride.angle), cos = Math.cos(ride.angle);
+  for (let distance = .25; distance <= 7; distance += .25) {
+    if (collision(ride.x - sin * distance, ride.z + cos * distance)) return Math.max(.05, distance - .5);
+  }
+  return 7;
+}
+
 export function stepRide(ride, input, delta, collision) {
   if (!ride.running) return false;
   // Substeps keep collisions and steering stable at low frame rates.

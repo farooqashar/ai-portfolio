@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { createRide, stepRide, inRing, onSegment, createCollision, spawnRide, project, unproject, STARTS } from './ride.mjs';
+import { createRide, stepRide, inRing, onSegment, createCollision, spawnRide, project, unproject, STARTS, followCameraDistance } from './ride.mjs';
 
 test('projection round trips geographic coordinates', () => {
   for (const { point } of Object.values(STARTS)) {
@@ -44,6 +44,18 @@ test('pausing freezes position, distance and elapsed time', () => {
   const before={...ride};
   stepRide(ride,{pedal:true,right:true},.1,()=>false);
   assert.deepEqual(ride,before);
+});
+
+test('follow camera retracts before a building even when its desired endpoint is clear', () => {
+  const ride=createRide();ride.x=10;ride.z=20;
+  assert.equal(followCameraDistance(ride,()=>false),7);
+  const collision=(x,z)=>x>=8&&x<=12&&z>=23&&z<=24?'building':false;
+  const distance=followCameraDistance(ride,collision);
+  assert.ok(distance<3&&distance>2);
+  assert.equal(collision(ride.x,ride.z+distance),false);
+  ride.angle=Math.PI/2;
+  assert.equal(followCameraDistance(ride,collision),7);
+  assert.ok(followCameraDistance(ride,(x)=>x<9.8?'building':false)<.2);
 });
 
 test('buildings stop movement and steering can turn away while stationary', () => {

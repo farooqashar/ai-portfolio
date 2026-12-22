@@ -1,5 +1,5 @@
 import * as THREE from './three.module.min.js';
-import { inRing, project } from './ride.mjs';
+import { inRing, project, followCameraDistance } from './ride.mjs';
 
 const palette = ['#c8b89c', '#d7c4a3', '#c59b83', '#a7b0a2', '#dbcfb4', '#b6a68d', '#d5b49c', '#a5b4ae'].map(c => new THREE.Color(c));
 const random = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -187,7 +187,7 @@ export async function buildWorld(canvas, data, collision) {
     const sin=Math.sin(ride.angle),cos=Math.cos(ride.angle);
     const bob=reducedMotion?0:Math.sin(time*ride.speed*1.6)*Math.min(.025,ride.speed*.003);
     if(mode===0){camera.position.set(ride.x,1.72+bob,ride.z);target.set(ride.x+sin*60,2.2,ride.z-cos*60);}
-    else if(mode===1){camera.position.set(ride.x-sin*7,4.2,ride.z+cos*7);target.set(ride.x+sin*9,1.3,ride.z-cos*9);}
+    else if(mode===1){const distance=followCameraDistance(ride,collision),scale=distance/7;camera.position.set(ride.x-sin*distance,2.4+1.8*scale,ride.z+cos*distance);target.set(ride.x+sin*9*scale,1.3,ride.z-cos*9*scale);}
     else{camera.position.set(ride.x-90,330,ride.z+230);target.set(ride.x,0,ride.z);}
     camera.up.set(0,1,0);camera.lookAt(target);bike.position.set(ride.x,.04,ride.z);bike.rotation.y=-ride.angle;bike.visible=mode!==0;
     renderer.render(scene,camera);
