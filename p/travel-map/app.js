@@ -12,7 +12,7 @@ function status(text){$("status").textContent=text;}
 function stopCopy(s){return {name:s.name,country:s.country,coords:[...s.coords]};}
 function setPreset(key) {
   const p=presets[key];
-  state={version:1,preset:key,title:p.title,stops:p.names.map(n=>stopCopy(cities.find(c=>c.name===n))),theme:state?.theme??"midnight",format:state?.format??"wide",view:state?.view??"globe",transport:"plane",duration:20,follow:true,labels:true};
+  state={version:1,preset:key,title:p.title,stops:p.names.map(n=>stopCopy(cities.find(c=>c.name===n))),theme:state?.theme??"midnight",format:state?.format??"wide",view:state?.view??"globe",transport:"plane",duration:20,follow:!matchMedia("(prefers-reduced-motion: reduce)").matches,labels:true};
   progress=0;pause();sync();save();
 }
 function save() {
@@ -224,7 +224,6 @@ async function init(){
     loaded=true;$("loading").hidden=true;
     try{const stored=localStorage.getItem(storageKey);if(stored)state=validateProject(JSON.parse(stored));}catch{/* A blocked store or old draft must not prevent opening the editor. */}
     if(state)sync();else setPreset("mena");
-    if(matchMedia("(prefers-reduced-motion: reduce)").matches){state.follow=false;$("follow").checked=false;}
   }catch(e){$("loading").textContent="The map couldn't load. Please reload to try again.";status("Couldn't load the local map assets: "+e.message);}
 }
 init();
