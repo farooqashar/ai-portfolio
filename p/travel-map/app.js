@@ -205,7 +205,7 @@ for(const key of ["transport","duration","follow","labels"])$(key).onchange=()=>
 for(const key of ["style","view"])document.querySelectorAll("[data-"+key+"]").forEach(b=>b.onclick=()=>{state[key==="style"?"theme":key]=b.dataset[key];save();sync();});
 $("format").onchange=()=>{state.format=$("format").value;save();sync();};
 $("play").onclick=()=>playing?pause():play();$("restart").onclick=()=>{pause();progress=0;draw();updateUI();};
-$("timeline").oninput=()=>{pause();progress=Number($("timeline").value)/1000;draw();updateUI();};
+$("timeline").oninput=()=>{const next=Number($("timeline").value)/1000;pause();progress=next;draw();updateUI();};
 $("snapshot").onclick=()=>canvas.toBlob(b=>download(b,filename()+".png"));
 $("fullscreen").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($("stage").requestFullscreen)await $("stage").requestFullscreen();else status("Fullscreen isn't supported by this browser. Rotate your device for a larger preview.");}catch{status("Fullscreen is unavailable in this view.");}};
 $("save-project").onclick=()=>download(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),filename()+".json");
