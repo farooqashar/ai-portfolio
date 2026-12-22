@@ -209,6 +209,7 @@ $("timeline").oninput=()=>{pause();progress=Number($("timeline").value)/1000;dra
 $("snapshot").onclick=()=>canvas.toBlob(b=>download(b,filename()+".png"));
 $("fullscreen").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($("stage").requestFullscreen)await $("stage").requestFullscreen();else status("Fullscreen isn't supported by this browser. Rotate your device for a larger preview.");}catch{status("Fullscreen is unavailable in this view.");}};
 $("save-project").onclick=()=>download(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),filename()+".json");
+$("open-project").onclick=()=>$("load-project").click();
 $("load-project").onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
   try{if(file.size>200000)throw new Error("This file is too large. Choose a saved journey JSON file.");const next=validateProject(JSON.parse(await file.text()));pause();state=next;progress=0;sync();save();status("Journey opened. Your changes are saved in this browser.");}catch(err){status("Couldn't open this journey: "+err.message);}finally{e.target.value="";}
