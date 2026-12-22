@@ -32,7 +32,9 @@ export function searchCities(cities,query) {
     if(name.startsWith(q))return 2;
     if(name.includes(q))return 3;
     const haystack=normalize(c.name+" "+c.country+" "+(c.alias??""));
-    if(q.replace(/,/g," ").split(/\s+/).filter(Boolean).every(term=>haystack.includes(term)))return 4;
+    const terms=q.replace(/,/g," ").split(/\s+/).filter(Boolean),words=haystack.split(/\s+/);
+    if(terms.every(term=>words.includes(term)))return 3.5;
+    if(terms.every(term=>haystack.includes(term)))return 4;
     return 5;
   };
   return cities.map(c=>({c,rank:score(c)})).filter(x=>x.rank<5).sort((a,b)=>a.rank-b.rank||a.c.name.localeCompare(b.c.name)).slice(0,7).map(x=>x.c);

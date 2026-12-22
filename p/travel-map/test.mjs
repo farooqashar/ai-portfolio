@@ -32,6 +32,8 @@ test("city names and airport codes outrank country substring matches",()=>{
   assert.equal(searchCities(cities,"Tunis, Tunisia")[0].name,"Tunis");
   assert.equal(searchCities(cities,"New York")[0].name,"New York");
   assert.equal(searchCities(cities,"JFK")[0].name,"New York");
+  assert.equal(searchCities(cities,"LAS, United States")[0].name,"Las Vegas");
+  assert.equal(searchCities(cities,"JFK United States")[0].name,"New York");
   assert.equal(searchCities(cities,"bogota")[0].name,"Bogotá");
   assert.deepEqual(searchCities(cities,""),[]);
   assert.deepEqual(searchCities(cities,"unknown city"),[]);
