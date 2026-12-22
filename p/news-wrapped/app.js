@@ -33,7 +33,11 @@ function setState(patch, scroll = false) {
   render();
   if (!active.isConnected && (focusKey || active.hasAttribute('data-reset'))) {
     const replacement = focusKey ? [...document.querySelectorAll('['+focusKey+']')].find(el=>el.getAttribute(focusKey)===focusValue) : null;
-    (replacement || $('#reset')).focus({preventScroll:true});
+    const origin = focusKey === 'data-clear' ? {
+      month:$('#month-select'), region:document.querySelector('[data-region=""]'),
+      topic:document.querySelector('[data-topic=""]'), q:$('#search'), saved:$('#saved-filter')
+    }[focusValue] : null;
+    (replacement || origin || $('#reset')).focus();
   }
   syncUrl();
   if (scroll) $('#archive').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
