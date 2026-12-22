@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ede8da">
+  <meta name="description" content="No destination. Just New York. A small, free-roaming 3D bike ride through real Manhattan streets.">
+  <title>Side Street — A New York bike ride</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="experience" aria-label="Interactive 3D bike ride through Manhattan">
+  <canvas id="city" tabindex="0" aria-label="3D city. W or up arrow to pedal, A and D or arrows to steer, S or down arrow to brake."></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="./" aria-label="Side Street home"><span class="brand-icon"><svg viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="19" r="7"/><circle cx="31" cy="19" r="7"/><path d="m9 19 7-13 8 13H9l11-9h7m-1-7h4l1 16M12 6h8"/></svg></span><span>SIDE STREET<small>A NEW YORK BIKE RIDE</small></span></a>
+    <div class="edition"><span class="live-dot"></span> MANHATTAN, NYC <span class="edition-no">/ VOL. 01</span></div>
+    <button class="icon-button" id="help" aria-label="How to ride" title="How to ride">?</button>
+  </header>
+  <section id="intro" class="intro" aria-labelledby="intro-title">
+    <p class="eyebrow"><span></span> A LITTLE ESCAPE ON TWO WHEELS</p>
+    <h1 id="intro-title">Take the<br><em>long way.</em></h1>
+    <p class="intro-copy">No traffic. No hurry. No wrong turns.<br>Just you and a little piece of New York.</p>
+    <button id="start" class="primary" disabled><span id="start-label">Drawing the city…</span><span aria-hidden="true">↗</span></button>
+    <p class="start-note" id="load-note" role="status">Real streets. A different point of view.</p>
+  </section>
+  <nav class="tools" aria-label="Ride settings">
+    <button class="tool" id="pause" aria-label="Pause ride" title="Pause / resume (Space)" hidden><span class="tool-symbol" id="pause-symbol">Ⅱ</span><span class="tool-caption">Pause</span></button>
+    <button class="tool" id="camera" aria-label="Change camera, currently handlebars" title="Change camera (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5l2-3h4l2 3h5v13H3Z"/><circle cx="12" cy="13" r="4"/></svg><span class="tool-caption" id="camera-label">Ride view</span></button>
+    <button class="tool" id="light" aria-label="Switch to blue hour" title="Change light (L)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><span class="tool-caption" id="light-label">Golden hour</span></button>
+    <button class="tool" id="reset" aria-label="Return to selected starting point" title="Back to the start (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 3v7h7"/></svg><span class="tool-caption">Recenter</span></button>
+  </nav>
+  <div class="ride-status" id="ride-status" hidden><span class="live-dot"></span><span id="ride-state">OUT FOR A RIDE</span><button id="change-start">Change start ↗</button></div>
+  <section class="locations" id="locations" aria-label="Choose your starting point">
+    <div class="location-heading"><span>EVERY GOOD RIDE STARTS SOMEWHERE.</span><span>CHOOSE A CORNER ↴</span></div>
+    <div class="location-list">
+      <button class="location active" data-start="flatiron" aria-pressed="true"><span class="location-number">01</span><span><strong>Flatiron</strong><small>Broadway, but slower.</small></span><span class="location-arrow">↗</span></button>
+      <button class="location" data-start="village" aria-pressed="false"><span class="location-number">02</span><span><strong>The Village</strong><small>A little downtown detour.</small></span><span class="location-arrow">↗</span></button>
+      <button class="location" data-start="bryant" aria-pressed="false"><span class="location-number">03</span><span><strong>Bryant Park</strong><small>Under the big buildings.</small></span><span class="location-arrow">↗</span></button>
+    </div>
+  </section>
+  <div class="dashboard" aria-label="Ride statistics"><div class="speed"><span id="speed">00</span><span>KM/H</span></div><div class="dash-divider"></div><div class="distance"><span id="distance">0.00 <small>KM</small></span><span>THE SCENIC ROUTE</span></div></div>
+  <div class="street-label"><span class="street-line"></span><span id="street">BROADWAY</span><small id="neighborhood">FLATIRON DISTRICT</small></div>
+  <aside class="minimap" aria-label="Your location on a map of Manhattan"><div class="map-heading"><span>YOU ARE HERE</span><span>↟ N</span></div><canvas id="map" width="340" height="280" aria-label="Local streets with your position and direction"></canvas><div class="map-footer"><span id="coordinates">40.740° N · 73.990° W</span><span>MANHATTAN</span></div></aside>
+  <div class="keyboard-hint"><span><kbd>W</kbd><kbd>↑</kbd> pedal</span><span><kbd>A</kbd><kbd>D</kbd> steer</span><span><kbd>S</kbd> brake</span><span><kbd>SPACE</kbd> pause</span></div>
+  <div id="handlebars" aria-hidden="true"><svg viewBox="0 0 900 270"><defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#e6e5d9"/><stop offset=".35" stop-color="#9caaa5"/><stop offset=".5" stop-color="#e4dfcf"/><stop offset="1" stop-color="#667b79"/></linearGradient></defs><path class="bar-shadow" d="M136 119c-45-12-71-9-73-43S86 28 136 34l140 21c46 8 76 42 111 46h126c35-4 65-38 111-46l140-21c50-6 75 8 73 42s-28 31-73 43"/><path class="bar" d="M136 119c-45-12-71-9-73-43S86 28 136 34l140 21c46 8 76 42 111 46h126c35-4 65-38 111-46l140-21c50-6 75 8 73 42s-28 31-73 43"/><path class="grip" d="m139 35 105 16m-107 68-58-13m682-71L656 51m107 68 58-13"/><path class="cable" d="M228 65q-18 91 161 155m283-155q18 91-161 155"/><path class="stem" d="M450 108v162"/><rect x="414" y="82" width="72" height="52" rx="13" fill="#efede0" stroke="#526763" stroke-width="5"/><rect x="426" y="91" width="48" height="29" rx="5" fill="#abbcaf"/><path d="m442 112 8-14 8 14" fill="none" stroke="#3a5448" stroke-width="2"/></svg></div>
+  <div class="touch-controls" aria-label="Touch riding controls"><div><button data-control="left" aria-label="Steer left">←</button><button data-control="right" aria-label="Steer right">→</button></div><div><button class="brake" data-control="brake" aria-label="Brake">BRAKE</button><button class="pedal" data-control="pedal" aria-label="Pedal">↑<small>PEDAL</small></button></div></div>
+  <div id="toast" role="status"></div>
+  <footer><a class="home-link" href="/">← More things I made with AI</a><button id="about">The city & the credits ↗</button></footer>
+</main>
+<dialog id="help-dialog"><button class="dialog-close" aria-label="Close instructions">×</button><p class="eyebrow">FIND YOUR OWN PACE</p><h2>It’s just a bike ride.</h2><p>Explore a real slice of Manhattan, from Washington Square to Bryant Park. There’s no finish line.</p><dl><div><dt><kbd>W</kbd> / <kbd>↑</kbd></dt><dd>Hold to pedal</dd></div><div><dt><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd></dt><dd>Steer left / right</dd></div><div><dt><kbd>S</kbd> / <kbd>↓</kbd></dt><dd>Brake</dd></div><div><dt><kbd>SPACE</kbd></dt><dd>Pause / resume</dd></div><div><dt><kbd>C</kbd> · <kbd>L</kbd> · <kbd>R</kbd></dt><dd>Camera · Light · Reset</dd></div></dl><p class="dialog-note">On a phone? Hold the on-screen pedals and arrows. Buildings are solid, and the map has an edge. Recenter anytime.</p><button class="primary dialog-close">Got it. Let’s ride. ↗</button></dialog>
+<dialog id="about-dialog"><button class="dialog-close" aria-label="Close credits">×</button><p class="eyebrow">A SMALL TRIBUTE TO GETTING LOST</p><h2>Real city.<br>Different rhythm.</h2><p>An original browser experiment inspired by <a href="https://bikenyc.netlify.app/" target="_blank" rel="noopener">Bike NYC</a>. Built from scratch, not its code or assets. The warm palette, quiet streets and low-poly skyline are our own take.</p><p>11,651 building shapes and roof heights: <a href="https://data.cityofnewyork.us/Housing-Development/Building-Footprints/5zhs-2jue" target="_blank" rel="noopener">NYC Open Data / OTI</a>. Streets: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>. Bundled geographic extract, December 2026. Park outlines are simplified; trees and street details are illustrative.</p><p>Rendered with <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a> (MIT). No account, API key, or backend. This is a small playable city, not a navigation tool.</p><p class="dialog-note">Made with AI, by Ashar.</p></dialog>
+<noscript><div class="fatal">This bike ride needs JavaScript and WebGL. Please enable JavaScript to explore the city.</div></noscript>
+<script type="module" src="./app.js"></script>
+<script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · Side Street NYC" data-color="#d85534" data-bottom="8" defer></script>
+</body>
+</html>

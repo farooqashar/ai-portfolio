@@ -1498,6 +1498,25 @@
     "notes": "Claude counted the year from the git history on my work devbox, its pull requests and Claude Code's own prompt log, then turned it into a scrolling year in review. The detailed version stays private. This public page keeps the real totals and a few real prompts, and leaves out project names, pull request titles and other work details. It's one HTML file, with the charts and the little box drawn in plain CSS and SVG."
   },
   {
+    "id": "nyc-bike-ride",
+    "title": "Side Street — NYC",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-22T20:50:56.271Z",
+    "summary": "A little escape on two wheels. Ride a 3D slice of Manhattan, from Washington Square to Bryant Park.",
+    "builtWith": [
+      "Devin",
+      "Three.js",
+      "OpenStreetMap",
+      "NYC Open Data",
+      "Vercel"
+    ],
+    "url": "/p/nyc-bike-ride/",
+    "color": "#D85534",
+    "glyph": "↗",
+    "notes": "An original, free-roaming 3D bike ride inspired by Bike NYC, rebuilt from scratch with a warm low-poly look. NYC building footprints and OpenStreetMap streets make a real slice of Manhattan, with three starting points, keyboard and touch controls, camera views, and golden-hour or blue-hour lighting. Everything runs as a static site; no account, backend or map API key."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
