@@ -146,7 +146,7 @@ const coins=()=>{const el=document.getElementById('coins'),g={data:priced};cance
  cv.addEventListener('pointermove',at);cv.addEventListener('pointerdown',at);cv.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;hot=null;tip.style.opacity=0;if(frame>=560)paint()});
 };
 coins();
-priced.forEach(d=>{const li=document.createElement('li');li.textContent=`${d.brand}: ${d.item}, ${usd(d.value)} (${MO[d.m]})`;document.getElementById('deal-list').append(li)});
+deals.forEach(d=>{const li=document.createElement('li');li.textContent=`${d.brand}: ${d.item}, ${d.value?usd(d.value):'not priced'} (${MO[d.m]})`;document.getElementById('deal-list').append(li)});
 document.getElementById('rain').addEventListener('click',()=>{rained=true;again()});
 chart('payers',360,({svg,w})=>{svg.attr('aria-label','Deal value by brand');bars(svg,w,d3.rollups(priced,v=>d3.sum(v,r=>r.value),d=>d.brand).map(([k,n])=>({k,n})).sort((a,b)=>b.n-a.n).slice(0,10),{left:148,rh:36,fill:()=>'#8df0bd',fmt:d=>usd(d.n)})});
 chart('voices',w=>Math.ceil(D.messages/Math.floor(w/44))*40+10,({svg,w})=>{
