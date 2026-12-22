@@ -28,6 +28,8 @@ test("offline places are valid and every preset stop is searchable",()=>{
 test("city names and airport codes outrank country substring matches",()=>{
   const cities=JSON.parse(readFileSync(new URL("./cities.json",import.meta.url)));
   assert.equal(searchCities(cities,"Tunis")[0].name,"Tunis");
+  assert.equal(searchCities(cities,"Tunis Tunisia")[0].name,"Tunis");
+  assert.equal(searchCities(cities,"Tunis, Tunisia")[0].name,"Tunis");
   assert.equal(searchCities(cities,"New York")[0].name,"New York");
   assert.equal(searchCities(cities,"JFK")[0].name,"New York");
   assert.equal(searchCities(cities,"bogota")[0].name,"Bogotá");
