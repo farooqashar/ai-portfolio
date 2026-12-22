@@ -1,0 +1,27 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {validateProject,distance,routeDistance,segmentAt} from "./model.mjs";
+const sample={version:1,title:"A journey",stops:[{name:"New York",country:"United States",coords:[-74.006,40.7128]},{name:"London",country:"United Kingdom",coords:[-.1276,51.5072]}],theme:"midnight",format:"wide",transport:"plane",duration:20,view:"globe",follow:true,labels:true,preset:"blank"};
+test("journey files round-trip without retaining untrusted extra properties",()=>{
+  const clean=validateProject({...sample,script:"bad",stops:sample.stops.map(s=>({...s,html:"bad"}))});
+  assert.deepEqual(clean,sample);assert.notEqual(clean.stops[0],sample.stops[0]);
+});
+test("invalid imported settings and coordinates cannot enter the renderer",()=>{
+  for(const patch of [{version:2},{theme:"__proto__"},{format:"banana"},{duration:0},{transport:"rocket"},{follow:"true"},{stops:[{name:"Broken",country:"Test",coords:[Infinity,0]}]},{stops:[{name:"Outside Earth",country:"Test",coords:[181,0]}]},{stops:Array(61).fill(sample.stops[0])}])assert.throws(()=>validateProject({...sample,...patch}));
+});
+test("great-circle distance takes the short path over the dateline",()=>{
+  assert.ok(Math.abs(distance([179,0],[-179,0])-222.39)<1);assert.equal(distance([0,0],[0,0]),0);
+  assert.ok(routeDistance(sample.stops)>5500 && routeDistance(sample.stops)<5650);
+});
+test("animation endpoints and empty routes stay within valid segments",()=>{
+  assert.deepEqual(segmentAt([],0),{index:0,t:0});assert.deepEqual(segmentAt(sample.stops,0),{index:0,t:0});
+  assert.deepEqual(segmentAt(sample.stops,1),{index:0,t:1});assert.deepEqual(segmentAt([...sample.stops,sample.stops[0]],1),{index:1,t:1});
+});
+test("offline places are valid and every preset stop is searchable",()=>{
+  const cities=JSON.parse(readFileSync(new URL("./cities.json",import.meta.url)));
+  const expected=["Tunis","La Marsa","Sidi Bou Said","Carthage","Sousse","Cairo","Giza","Madinah","Makkah","Jeddah","Muharraq","Manama","Mexico City","Oaxaca","New York","London","Istanbul","Dubai","Singapore","Tokyo","Honolulu","San Francisco"];
+  assert.equal(new Set(cities.map(c=>c.name)).size,cities.length);
+  for(const city of cities)assert.doesNotThrow(()=>validateProject({...sample,stops:[city]}));
+  for(const name of expected)assert.ok(cities.some(c=>c.name===name),name);
+});

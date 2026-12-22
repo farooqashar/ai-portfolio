@@ -1479,6 +1479,24 @@
     "notes": "Claude pieced the year together from Slack and my Google Drive backups, sorted every plan by kind and area, and put an estimated menu price on each deal. The detailed version stays private. This public page ships only totals: no stop list, exact dates, addresses or names. The coin pile is a small physics simulation on a canvas, and everything else is drawn with D3."
   },
   {
+    "id": "travel-map",
+    "title": "Travel Map Studio",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-22T04:12:19.731Z",
+    "summary": "Turn a trip into a cinematic map animation. Edit stops, choose a look, and export a video entirely in your browser.",
+    "builtWith": [
+      "JavaScript",
+      "Canvas",
+      "D3.js",
+      "TopoJSON"
+    ],
+    "url": "/p/travel-map/",
+    "color": "#183528",
+    "glyph": "↗",
+    "notes": "A static, browser-only travel map animator inspired by mult.dev. Great-circle routes, a moving globe camera, three map styles, editable city stops, local drafts, JSON journey files and silent video/PNG export. Includes illustrative presets based on cities from my MENA and Mexico trips. No server, sign-in, API key or build step."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
