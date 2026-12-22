@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {validateProject,distance,routeDistance,segmentAt} from "./model.mjs";
+import {validateProject,distance,routeDistance,segmentAt,searchCities} from "./model.mjs";
 const sample={version:1,title:"A journey",stops:[{name:"New York",country:"United States",coords:[-74.006,40.7128]},{name:"London",country:"United Kingdom",coords:[-.1276,51.5072]}],theme:"midnight",format:"wide",transport:"plane",duration:20,view:"globe",follow:true,labels:true,preset:"blank"};
 test("journey files round-trip without retaining untrusted extra properties",()=>{
   const clean=validateProject({...sample,script:"bad",stops:sample.stops.map(s=>({...s,html:"bad"}))});
@@ -24,4 +24,13 @@ test("offline places are valid and every preset stop is searchable",()=>{
   assert.equal(new Set(cities.map(c=>c.name)).size,cities.length);
   for(const city of cities)assert.doesNotThrow(()=>validateProject({...sample,stops:[city]}));
   for(const name of expected)assert.ok(cities.some(c=>c.name===name),name);
+});
+test("city names and airport codes outrank country substring matches",()=>{
+  const cities=JSON.parse(readFileSync(new URL("./cities.json",import.meta.url)));
+  assert.equal(searchCities(cities,"Tunis")[0].name,"Tunis");
+  assert.equal(searchCities(cities,"New York")[0].name,"New York");
+  assert.equal(searchCities(cities,"JFK")[0].name,"New York");
+  assert.equal(searchCities(cities,"bogota")[0].name,"Bogotá");
+  assert.deepEqual(searchCities(cities,""),[]);
+  assert.deepEqual(searchCities(cities,"unknown city"),[]);
 });

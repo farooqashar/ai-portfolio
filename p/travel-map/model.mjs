@@ -21,3 +21,17 @@ export function segmentAt(stops,progress) {
   const scaled=Math.max(0,Math.min(1,progress))*n;
   return {index:Math.min(n-1,Math.floor(scaled)),t:scaled>=n?1:scaled%1};
 }
+const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+export function searchCities(cities,query) {
+  const q=normalize(query);if(!q)return [];
+  const score=c=>{
+    const name=normalize(c.name),aliases=normalize(c.alias??"").split(/\s+/);
+    if(name===q)return 0;
+    if(aliases.includes(q))return 1;
+    if(name.startsWith(q))return 2;
+    if(name.includes(q))return 3;
+    if(normalize(c.country+" "+(c.alias??"")).includes(q))return 4;
+    return 5;
+  };
+  return cities.map(c=>({c,rank:score(c)})).filter(x=>x.rank<5).sort((a,b)=>a.rank-b.rank||a.c.name.localeCompare(b.c.name)).slice(0,7).map(x=>x.c);
+}

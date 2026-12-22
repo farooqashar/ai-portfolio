@@ -1,4 +1,4 @@
-import {FORMATS,THEMES,validateProject,routeDistance,segmentAt} from "./model.mjs";
+import {FORMATS,THEMES,validateProject,routeDistance,segmentAt,searchCities} from "./model.mjs";
 const $=id=>document.getElementById(id);
 const canvas=$("map-canvas"),ctx=canvas.getContext("2d"),storageKey="travel-map-studio-v1";
 let state,world,cities=[],playing=false,progress=0,frame=0,startTime=0,recording=null,loaded=false;
@@ -61,7 +61,7 @@ function hideSuggestions(){$("suggestions").hidden=true;$("place").setAttribute(
 function search() {
   const q=$("place").value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const list=$("suggestions");list.replaceChildren();if(!q){hideSuggestions();return;}
-  const found=cities.filter(c=>(c.name+" "+c.country+" "+(c.alias??"")).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().includes(q)).slice(0,7);
+  const found=searchCities(cities,q);
   for(const c of found){const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.textContent=c.name+", "+c.country;b.onclick=()=>addStop(c);li.append(b);list.append(li);}
   if(!found.length){const li=document.createElement("li"),s=document.createElement("span");s.textContent="Not in the offline list. Add it using coordinates below.";li.append(s);list.append(li);}
   list.hidden=false;$("place").setAttribute("aria-expanded","true");
