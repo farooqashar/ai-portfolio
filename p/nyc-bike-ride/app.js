@@ -98,6 +98,8 @@ const isEditing = event => event.composedPath().some(node =>
   ['INPUT','TEXTAREA','SELECT'].includes(node.tagName) || node.isContentEditable);
 window.addEventListener('keydown', event => {
   if (event.ctrlKey || event.metaKey || event.altKey || isEditing(event) || document.querySelector('dialog[open]')) return;
+  // Space belongs to the focused native control; pause only from the riding surface.
+  if (event.code === 'Space' && event.composedPath().some(node => node.matches?.('button, a[href], summary, [role="button"]'))) return;
   const key = event.key.toLowerCase();
   if (movement.includes(key)) { event.preventDefault(); keys.add(key); }
   if (event.repeat) return;
