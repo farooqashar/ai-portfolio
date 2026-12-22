@@ -76,7 +76,17 @@ function updateUI(){
 function tick(now) {
   if(!playing)return;
   progress=Math.min(1,(now-startTime)/(state.duration*1000));draw();updateUI();
-  if(progress>=1){playing=false;updateUI();if(recording)recording.timer=setTimeout(()=>finishRecording(false),850);return;}
+  if(progress>=1){
+    playing=false;updateUI();
+    if(recording){
+      // captureStream emits canvas updates, not wall-clock stillness. Keep
+      // producing the final frame so the downloaded video includes the hold.
+      const hold=()=>{if(!recording)return;draw();frame=requestAnimationFrame(hold);};
+      frame=requestAnimationFrame(hold);
+      recording.timer=setTimeout(()=>finishRecording(false),850);
+    }
+    return;
+  }
   frame=requestAnimationFrame(tick);
 }
 function draw() {
@@ -184,7 +194,7 @@ function exportVideo(){
     recorder.onerror=()=>{job.cancelled=true;status("Video encoding failed. Try a shorter video or another browser.");finishRecording(true);};
     recorder.onstop=()=>{
       stream.getTracks().forEach(t=>t.stop());recording=null;setLocked(false);$("export").textContent="Export video ↗";
-      if(!job.cancelled){download(new Blob(job.chunks,{type:recorder.mimeType}),filename()+(recorder.mimeType.includes("mp4")?".mp4":".webm"));status("Your video is ready. WebM files can be played in Chrome or converted to MP4 for social apps.");}
+      if(!job.cancelled){download(new Blob(job.chunks,{type:recorder.mimeType}),filename()+(recorder.mimeType.includes("mp4")?".mp4":".webm"));status(recorder.mimeType.includes("mp4")?"Your MP4 video is ready to share.":"Your WebM video is ready. Play it in Chrome or convert it to MP4 for social apps.");}
       else{progress=previous;draw();updateUI();status("Export cancelled. Keep this tab visible while exporting.");}
     };
     setLocked(true);$("export").textContent="Cancel export";status("Recording your journey… Keep this tab visible until the download starts.");recorder.start(250);play();
