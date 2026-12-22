@@ -14,16 +14,16 @@
 <section class="w-ch w-navy" id="hero"><div class="w-in">
 <h1 class="w-h1">The squad planned <span class="w-hot" data-v="stops">–</span> stops in 2026</h1>
 <p class="w-p">One dot for every coffee run, movie, park and party posted in a friends' Slack.</p>
-<div class="w-box"><div class="w-leg" data-for="dots" role="group" aria-label="Highlight a kind of stop"><button type="button" data-g="0" aria-pressed="false"><i style="background:#ff7a56"></i>Eat &amp; drink</button><button type="button" data-g="1" aria-pressed="false"><i style="background:#b39bff"></i>Movies &amp; culture</button><button type="button" data-g="2" aria-pressed="false"><i style="background:#3fd3a3"></i>Out &amp; about</button><button type="button" data-g="3" aria-pressed="false"><i style="background:#ffd02e"></i>Sports</button><button type="button" data-g="4" aria-pressed="false"><i style="background:#ff7fc0"></i>Tech &amp; work</button></div><div class="w-c" style="min-height:420px" data-c="dots"></div></div>
+<div class="w-box"><div class="w-leg" data-for="dots" role="group" aria-label="Highlight a kind of stop"><button type="button" data-g="0" aria-pressed="false"><i style="background:#ff7a56"></i>Eat &amp; drink</button><button type="button" data-g="1" aria-pressed="false"><i style="background:#b39bff"></i>Movies &amp; culture</button><button type="button" data-g="2" aria-pressed="false"><i style="background:#3fd3a3"></i>Out &amp; about</button><button type="button" data-g="3" aria-pressed="false"><i style="background:#ffd02e"></i>Sports</button><button type="button" data-g="4" aria-pressed="false"><i style="background:#ff7fc0"></i>Tech &amp; work</button><button type="button" data-g="5" aria-pressed="false"><i style="background:#e8edff"></i>Personal</button></div><div class="w-c" style="min-height:420px" data-c="dots"></div></div>
 <div class="w-stats"><div><span class="w-big" data-v="days">–</span><span class="w-lab">days with a plan</span></div><div><span class="w-big" data-v="perDay">–</span><span class="w-lab">stops on an average day out</span></div><div><span class="w-big" data-v="movies">–</span><span class="w-lab">movie plans</span></div><div><span class="w-big" data-v="deals">–</span><span class="w-lab">deals posted</span></div></div>
 </div></section>
 <section class="w-ch " id="year"><div class="w-in">
 <h2 class="w-h2"><span data-v="topMonth">–</span> was the wildest month</h2>
 <p class="w-p">It packed in <b data-v="topMonthN">–</b> stops, powered by <b data-v="techWeek">–</b> NY Tech Week events and most of the summer's <b data-v="worldCup">–</b> World Cup plans.</p>
-<div class="w-box"><h3 class="w-h3">The shape of the year</h3><p class="w-s">Stops per month, by kind</p><div class="w-c" style="min-height:480px" data-c="ridge"></div></div>
+<div class="w-box"><h3 class="w-h3">The shape of the year</h3><p class="w-s">Stops per month, by kind</p><div class="w-c" style="min-height:568px" data-c="ridge"></div></div>
 </div></section>
 <section class="w-ch w-white" id="clock"><div class="w-in">
-<h2 class="w-h2"><span data-v="topDay">–</span> night is the main event</h2>
+<h2 class="w-h2"><span data-v="topDay">–</span> runs the calendar</h2>
 <p class="w-p"><span data-v="topDay">–</span> beat every other day of the week, weekends included. <b data-v="topHour">–</b> was the busiest hour to be out.</p>
 <div class="w-g2"><div><h3 class="w-h3">The 24-hour clock</h3><p class="w-s">Longer spokes mean more stops in that hour</p><div class="w-c" style="min-height:380px" data-c="radial"></div></div>
 <div><h3 class="w-h3">The weekly rhythm</h3><p class="w-s">Stops by weekday and part of the day</p><div class="w-c" style="min-height:380px" data-c="week"></div></div></div>
@@ -38,6 +38,11 @@
 <h2 class="w-h2">All five boroughs, and then some</h2>
 <p class="w-p">Manhattan took <b data-v="manhShare">–</b> of the map. Queens led everywhere else.</p>
 <div class="w-box"><p class="w-s">Bigger circles had more stops</p><div class="w-c" style="min-height:440px" data-c="map"></div></div>
+</div></section>
+<section class="w-ch " id="bigday"><div class="w-in">
+<h2 class="w-h2">The most ambitious day: <span data-v="bigDay">–</span></h2>
+<p class="w-p"><b data-v="bigDayN">–</b> stops in one day: a parade, a park, a museum, a movie and plenty of food in between. Personal stops stay redacted.</p>
+<div class="w-board"><table><thead><tr><th>Time</th><th>Stop</th><th>Kind</th><th>Area</th></tr></thead><tbody id="board"></tbody></table></div>
 </div></section>
 <section class="w-ch w-navy" id="movies"><div class="w-in">
 <h2 class="w-h2"><span data-v="movies">–</span> movie plans on the books</h2>
@@ -72,7 +77,7 @@
 <div class="w-fin"><div><span class="w-big" data-v="stops">–</span><span class="w-lab">stops planned</span></div><div><span class="w-big" data-v="topMonth">–</span><span class="w-lab">busiest month</span></div><div><span class="w-big" data-v="topDay">–</span><span class="w-lab">busiest weekday</span></div><div><span class="w-big" data-v="topBrand">–</span><span class="w-lab">most planned place</span></div><div><span class="w-big" data-v="movies">–</span><span class="w-lab">movie plans</span></div><div><span class="w-big" data-v="deals">–</span><span class="w-lab">deals posted</span></div><div><span class="w-big" data-v="topDeal">–</span><span class="w-lab">most posted deals</span></div><div><span class="w-big" data-v="total">–</span><span class="w-lab">deal value</span></div></div>
 </div></section>
 <section class="w-ch " id="notes"><div class="w-in">
-<p class="w-note">Stops are plans posted through December 21, 2026, with personal ones left out. This page holds totals only.</p>
+<p class="w-note">Stops are plans posted through December 21, 2026. Personal ones count toward the totals but aren't named.</p>
 <p class="w-note">Deals cover January 1 to March 28 and July 27 to December 21. Values are estimated menu prices, one claim per deal.</p>
 </div></section>
 </main>

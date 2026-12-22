@@ -1,7 +1,7 @@
 const D=window.WRAPPED,K=D.kinds,INK='#0e1430',MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const FULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const WF=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],PARTS=['Morning','Midday','Afternoon','Evening','Late'];
-const LT=['#f0532d','#7a55e6','#1b9e77','#d99a00','#d23f8c'],DK=['#ff7a56','#b39bff','#3fd3a3','#ffd02e','#ff7fc0'];
+const LT=['#f0532d','#7a55e6','#1b9e77','#d99a00','#d23f8c','#55608a'],DK=['#ff7a56','#b39bff','#3fd3a3','#ffd02e','#ff7fc0','#e8edff'];
 const deals=D.deals.map(([brand,item,kind,m,value])=>({brand,item,kind,m,value})),priced=deals.filter(d=>d.value>0);
 const hr=h=>(h%12||12)+(h%24<12?' AM':' PM'),usd=v=>'$'+(v%1?v.toFixed(2):v.toLocaleString('en-US'));
 const calm=!matchMedia('(prefers-reduced-motion: no-preference)').matches;
@@ -10,7 +10,7 @@ const pct=x=>Math.round(x*100)+'%';
 // headline numbers, all worked out from data.js
 const mt=D.months.map(r=>d3.sum(r)),wt=D.week.map(r=>d3.sum(r)),total=d3.sum(priced,d=>d.value),mapped=d3.sum(D.areas,a=>a[1]);
 const byBrand=d3.rollups(deals,v=>v.length,d=>d.brand).sort((a,b)=>b[1]-a[1]||d3.ascending(a[0],b[0]));
-const V={stops:D.stops,days:D.days,perDay:(D.stops/D.days).toFixed(1),movies:D.categories.find(c=>c[0]==='Movies')[1],deals:deals.length,worldCup:D.worldCup,techWeek:D.techWeek,messages:D.messages,
+const V={bigDay:D.bigDay[0],bigDayN:D.bigDay[1].length,stops:D.stops,days:D.days,perDay:(D.stops/D.days).toFixed(1),movies:D.categories.find(c=>c[0]==='Movies')[1],deals:deals.length,worldCup:D.worldCup,techWeek:D.techWeek,messages:D.messages,
  topMonth:FULL[d3.maxIndex(mt)],topMonthN:d3.max(mt),topDay:WF[d3.maxIndex(wt)],topHour:hr(d3.maxIndex(D.hours)),topBrand:D.brands[0][0],topBrandN:D.brands[0][1],
  eatShare:pct(d3.sum(D.months,r=>r[0])/D.stops),manhShare:pct(D.areas[0][1]/mapped),freeShare:pct(D.free/deals.length),total:'$'+Math.round(total),priced:priced.length,pita:Math.round(total/3),
  topDeal:byBrand.filter(b=>b[1]===byBrand[0][1]).map(b=>b[0].replace(' Cafe','')).join(' & ')};
@@ -38,7 +38,7 @@ chart('dots',w=>w<560?400:440,({svg,w,H,show})=>{
   svg.append('text').attr('class','w-dsp').attr('x',(m+.5)*cw).attr('y',B-Math.ceil(n/per)*s-8).attr('text-anchor','middle').style('font-size',w<560?'16px':'20px').text(P==null?n:D.months[m][P])});
 });
 
-chart('ridge',w=>w<560?500:480,({svg,w,H,show})=>{
+chart('ridge',w=>w<560?588:568,({svg,w,H,show})=>{
  const rh=88,x=d3.scalePoint(d3.range(12),[w<560?6:150,w-10]);svg.attr('aria-label','Stops per month for each kind');
  K.forEach((k,g)=>{const y0=26+(g+1)*rh-14,d=D.months.map(r=>r[g]),y=d3.scaleLinear([0,37],[0,rh*.86]);
   svg.append('path').attr('d',d3.area().x((_,i)=>x(i)).y0(y0).y1(v=>y0-y(v))(d)).attr('fill',LT[g]).attr('opacity',.25);
@@ -105,6 +105,10 @@ chart('cinemas',230,({svg,w,H,show})=>{
   show(svg.append('g').selectAll('circle').data(m).join('circle').attr('cx',q=>x(q[1])+st*.6+(s[q[1]]=(s[q[1]]??-1)+1)*st).attr('cy',y).attr('r',Math.min(6,st*.62)).attr('fill',c[i]).attr('stroke','#0f1a4a'),q=>`${q[0]}\n${FULL[q[1]]}`)});
  MO.forEach((t,i)=>svg.append('text').attr('x',x(i)).attr('y',H-8).text(w<560?t[0]:t).style('fill','#b9c4ef'));
 });
+const clock=h=>{const m=Math.round(h%1*60),H=Math.floor(h);return (H%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(H<12?' AM':' PM')};
+D.bigDay[1].forEach(([h,t,k,a],i)=>{const tr=document.createElement('tr');
+ (h===null?['','',k,'']:[clock(h),t,k,a]).forEach((x,j)=>{const td=document.createElement('td');td.textContent=x;
+  if(h===null&&j===1){const s=document.createElement('span'),l=document.createElement('span');s.className='w-redact';s.style.setProperty('--n',(6+i*5%7)+'em');l.className='w-sr';l.textContent='Redacted';td.append(s,l)}tr.append(td)});document.getElementById('board').append(tr)});
 D.movies.forEach(([t,m,c])=>{const k=document.createElement('div');k.className='w-tk';const b=document.createElement('b'),s=document.createElement('span'),a=document.createElement('span'),z=document.createElement('span');b.textContent=t;a.textContent=MO[m];z.textContent=c.replace(' Drafthouse','');a.style.margin=z.style.margin=0;s.append(a,z);k.append(b,s);document.getElementById('tickets').append(k)});
 
 const DC={'Drinks':'#0f1a4a','Bakery & sweets':'#d3341c','Savory':'#0f7a5a','Not food':'#6d4bd0'},DKs=Object.keys(DC);
