@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {validateProject,distance,routeDistance,segmentAt,searchCities,sceneAt,playbackDuration,formatMiles,smootherStep} from "./model.mjs";
+import {validateProject,distance,routeDistance,segmentAt,searchCities,sceneAt,playbackDuration,retimeProgress,formatMiles,smootherStep} from "./model.mjs";
 const sample={version:1,title:"A journey",stops:[{name:"New York",country:"United States",coords:[-74.006,40.7128]},{name:"London",country:"United Kingdom",coords:[-.1276,51.5072]}],theme:"midnight",format:"wide",transport:"plane",duration:20,view:"globe",follow:true,labels:true,preset:"blank"};
 test("journey files round-trip without retaining untrusted extra properties",()=>{
   const clean=validateProject({...sample,script:"bad",stops:sample.stops.map(s=>({...s,html:"bad"}))});
@@ -61,6 +61,19 @@ test("mile labels round great-circle distances consistently, including identical
   assert.equal(formatMiles(1.609344*12345),"12,345");
   const total=routeDistance([...sample.stops,sample.stops[0]]);
   assert.equal(formatMiles(total),formatMiles(2*distance(...sample.stops.map(s=>s.coords))));
+});
+test("duration changes preserve route position and finale time rather than jumping scenes",()=>{
+  const finale=retimeProgress(12/18,10,20);
+  assert.equal(finale,22/28);
+  assert.equal(sceneAt(sample.stops,finale,20).phase,"finale");
+  assert.equal(sceneAt(sample.stops,finale,20).orbit,sceneAt(sample.stops,12/18,10).orbit);
+  const flight=retimeProgress(51/68,60,10);
+  assert.equal(sceneAt(sample.stops,flight,10).phase,"route");
+  assert.ok(Math.abs(sceneAt(sample.stops,flight,10).routeProgress-.85)<1e-10);
+  for(const from of [10,20,30,60])for(const to of [10,20,30,60]){
+    assert.equal(retimeProgress(0,from,to),0);
+    assert.equal(retimeProgress(1,from,to),1);
+  }
 });
 test("offline places are valid and every preset stop is searchable",()=>{
   const cities=JSON.parse(readFileSync(new URL("./cities.json",import.meta.url)));

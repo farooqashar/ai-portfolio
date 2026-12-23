@@ -1,4 +1,4 @@
-import {FORMATS,THEMES,validateProject,routeDistance,distance,searchCities,sceneAt,playbackDuration,formatMiles,smootherStep} from "./model.mjs";
+import {FORMATS,THEMES,validateProject,routeDistance,distance,searchCities,sceneAt,playbackDuration,retimeProgress,formatMiles,smootherStep} from "./model.mjs";
 const $=id=>document.getElementById(id);
 const canvas=$("map-canvas"),ctx=canvas.getContext("2d"),storageKey="travel-map-studio-v1";
 const planeShape=new Path2D("M26 0C24-3 16-3 5-3L0-4-9-19Q-11-21-13-18L-7-4-16-3-22-9Q-25-10-24-6L-22 0-24 6Q-25 10-22 9L-16 3-7 4-13 18Q-11 21-9 19L0 4 5 3C16 3 24 3 26 0Z");
@@ -271,7 +271,12 @@ $("place").oninput=search;$("place").onkeydown=e=>{
 $("add-form").onsubmit=e=>{e.preventDefault();$("suggestions").querySelector("button")?.click();};
 document.addEventListener("click",e=>{if(!$("add-form").contains(e.target))hideSuggestions();});
 $("coordinate-form").onsubmit=e=>{e.preventDefault();const name=$("custom-name").value.trim();if(!name)return;addStop({name,country:"Custom place",coords:[Number($("custom-lon").value),Number($("custom-lat").value)]});e.target.reset();};
-for(const key of ["transport","duration","follow","labels"])$(key).onchange=()=>{pause();state[key]=key==="duration"?Number($(key).value):["follow","labels"].includes(key)?$(key).checked:$(key).value;changed();};
+for(const key of ["transport","duration","follow","labels"])$(key).onchange=()=>{
+  pause();const previousDuration=state.duration;
+  state[key]=key==="duration"?Number($(key).value):["follow","labels"].includes(key)?$(key).checked:$(key).value;
+  if(key==="duration")progress=retimeProgress(progress,previousDuration,state.duration);
+  changed();
+};
 for(const key of ["style","view"])document.querySelectorAll("[data-"+key+"]").forEach(b=>b.onclick=()=>{state[key==="style"?"theme":key]=b.dataset[key];save();sync();});
 $("format").onchange=()=>{state.format=$("format").value;save();sync();};
 $("play").onclick=()=>playing?pause():play();$("restart").onclick=()=>{pause();progress=0;draw();updateUI();};

@@ -17,6 +17,12 @@ export function distance(a,b) {
 export function routeDistance(stops) {return stops.slice(1).reduce((n,s,i)=>n+distance(stops[i].coords,s.coords),0);}
 export const FINALE_SECONDS=8;
 export const playbackDuration=duration=>duration+FINALE_SECONDS;
+// Preserve the selected route moment or finale elapsed time when retiming.
+export function retimeProgress(progress,previousDuration,nextDuration){
+  const elapsed=clamp(progress)*playbackDuration(previousDuration);
+  const next=elapsed<previousDuration?elapsed/previousDuration*nextDuration:nextDuration+elapsed-previousDuration;
+  return clamp(next/playbackDuration(nextDuration));
+}
 export const formatMiles=km=>Math.round(km/1.609344).toLocaleString("en-US");
 const clamp=t=>Math.max(0,Math.min(1,t));
 // Quintic easing has continuous velocity and acceleration at both ends.
