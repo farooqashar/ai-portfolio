@@ -125,7 +125,7 @@ function renderRecap() {
   $('#recap-prev').disabled = recapIndex === 0;
   $('#recap-next').textContent = recapIndex === 11 ? 'Explore the archive ↗' : 'Next chapter →';
   $('#recap-page').textContent = String(month).padStart(2,'0')+' / 12';
-  $('#recap-dialog').scrollTop = 0;
+  $('#recap-content').scrollTop = 0;
   motion.chapter(recapIndex);
 }
 function chooseHighlights() {
