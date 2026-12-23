@@ -142,10 +142,10 @@ export function parseTrains(payload) {
     });
 }
 
-export function parseArrivals(payload, nowSeconds) {
+export function parseArrivals(payload, nowSeconds, station) {
   if (!Array.isArray(payload?.arrivals)) throw new Error('unexpected station feed');
   return payload.arrivals
-    .filter((a) => a.railroad === 'LIRR' && a.stop_status !== 'DEPARTED')
+    .filter((a) => a.railroad === 'LIRR' && a.stop_status !== 'DEPARTED' && a.stops?.at(-1) !== station)
     .map((a) => ({
       id: a.train_id,
       num: a.train_num,

@@ -386,7 +386,7 @@ async function loadBoard() {
   if (!code) return;
   try {
     const payload = await getJSON(`${API}/arrivals/${encodeURIComponent(code)}`, HEADERS);
-    if (state.station === code) state.board = parseArrivals(payload, now());
+    if (state.station === code) state.board = parseArrivals(payload, now(), code);
   } catch (error) {
     console.warn('station board', error);
     if (state.station === code) state.board = 'error';

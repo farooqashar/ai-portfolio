@@ -76,6 +76,8 @@ test('parseArrivals sorts by expected time and drops departed trains', () => {
   const gone = { ...arrival('3', 1000, 0), stop_status: 'DEPARTED' };
   const boarding = { ...arrival('4', 1000, 0), stop_status: 'BERTHED' };
   assert.deepEqual(parseArrivals({ arrivals: [gone, boarding] }, 1000).map((r) => r.num), ['4']);
+  assert.deepEqual(parseArrivals({ arrivals: [arrival('5', 1100, 0)] }, 1000, 'NYK'), []);
+  assert.equal(parseArrivals({ arrivals: [arrival('5', 1100, 0)] }, 1000, 'JAM').length, 1);
 });
 
 test('parseAlerts keeps only active alerts', () => {
