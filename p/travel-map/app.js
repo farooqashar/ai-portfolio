@@ -130,20 +130,24 @@ function paintMap(w,h,c,portrait,stops,coords,scene,current,center,view,scale,op
     }
   }
   const visible=p=>view!=="globe"||d3.geoDistance(p,center)<Math.PI/2-.015;
+  // Fade out flat-map labels before revealing globe labels at new positions.
+  const labelOpacity=view==="map"?Math.max(0,1-2*scene.reveal):state.view==="map"?Math.max(0,2*scene.reveal-1):1;
   const occupied=[];
   stops.forEach((s,i)=>{
     if(!visible(s.coords))return;
     const reached=i<=seg.index || i===seg.index+1 && scene.travel>=1;
     const [x,y]=projection(s.coords);ctx.beginPath();ctx.arc(x,y,reached?5:3,0,Math.PI*2);ctx.fillStyle=reached?c.accent:c.muted;ctx.fill();ctx.strokeStyle=c.bg;ctx.lineWidth=2;ctx.stroke();
-    if(state.labels){
+    if(state.labels && labelOpacity>0){
+      ctx.save();ctx.globalAlpha=opacity*labelOpacity;
       const size=portrait?17:15;ctx.font="500 "+size+"px system-ui";
       const text=s.name,tw=ctx.measureText(text).width,ly=y-14,lx=Math.min(w-tw-12,Math.max(12,x+8));
       if(!occupied.some(r=>Math.abs(r.x-lx)<(r.w+tw)/2 && Math.abs(r.y-ly)<size+4)){
         ctx.lineWidth=4;ctx.strokeStyle=c.ocean;ctx.strokeText(text,lx,ly);ctx.fillStyle=c.ink;ctx.fillText(text,lx,ly);occupied.push({x:lx,y:ly,w:tw});
       }
+      ctx.restore();
     }
   });
-  if(stops.length>1 && scene.reveal<1 && visible(current)){
+  if(stops.length>1 && scene.phase==="route" && visible(current)){
     const interpolate=d3.geoInterpolate(coords[seg.index],coords[seg.index+1]);
     const p=projection(current),before=projection(interpolate(Math.max(0,scene.travel-.005))),ahead=projection(interpolate(Math.min(1,scene.travel+.005)));
     // A symmetric tangent retains the arrival heading instead of snapping east.
