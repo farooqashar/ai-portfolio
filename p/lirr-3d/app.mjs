@@ -614,9 +614,11 @@ if (renderer) {
   resize();
   addEventListener('resize', resize);
   view('all');
-  camera.position.copy(flight.position);
-  controls.target.copy(flight.target);
-  flight = null;
+  if (flight) {
+    camera.position.copy(flight.position);
+    controls.target.copy(flight.target);
+    flight = null;
+  }
   renderer.setAnimationLoop(frame);
 }
 if (innerWidth <= 720) $('panel').classList.add('closed');
