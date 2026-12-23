@@ -15,6 +15,23 @@ export function distance(a,b) {
   return 6371*2*Math.asin(Math.sqrt(Math.min(1,Math.sin(lat/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(lon/2)**2)));
 }
 export function routeDistance(stops) {return stops.slice(1).reduce((n,s,i)=>n+distance(stops[i].coords,s.coords),0);}
+export const FINALE_SECONDS=8;
+export const playbackDuration=duration=>duration+FINALE_SECONDS;
+export const formatMiles=km=>Math.round(km/1.609344).toLocaleString("en-US");
+const clamp=t=>Math.max(0,Math.min(1,t));
+// Quintic easing has continuous velocity and acceleration at both ends.
+export function smootherStep(t){t=clamp(t);return t*t*t*(t*(t*6-15)+10);}
+export function sceneAt(stops,progress,duration){
+  const elapsed=clamp(progress)*playbackDuration(duration);
+  const routeProgress=Math.min(1,elapsed/duration),segment=segmentAt(stops,routeProgress);
+  const finaleTime=Math.max(0,elapsed-duration);
+  return {
+    phase:elapsed>=duration?"finale":"route",routeProgress,segment,
+    travel:smootherStep((segment.t-.06)/.82),
+    reveal:smootherStep(finaleTime/1.5),
+    orbit:smootherStep((finaleTime-1.5)/(FINALE_SECONDS-1.5))
+  };
+}
 export function segmentAt(stops,progress) {
   const n=stops.length-1;
   if(n<1) return {index:0,t:0};

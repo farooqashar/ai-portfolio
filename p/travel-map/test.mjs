@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {validateProject,distance,routeDistance,segmentAt,searchCities} from "./model.mjs";
+import {validateProject,distance,routeDistance,segmentAt,searchCities,sceneAt,playbackDuration,formatMiles,smootherStep} from "./model.mjs";
 const sample={version:1,title:"A journey",stops:[{name:"New York",country:"United States",coords:[-74.006,40.7128]},{name:"London",country:"United Kingdom",coords:[-.1276,51.5072]}],theme:"midnight",format:"wide",transport:"plane",duration:20,view:"globe",follow:true,labels:true,preset:"blank"};
 test("journey files round-trip without retaining untrusted extra properties",()=>{
   const clean=validateProject({...sample,script:"bad",stops:sample.stops.map(s=>({...s,html:"bad"}))});
@@ -17,6 +17,50 @@ test("great-circle distance takes the short path over the dateline",()=>{
 test("animation endpoints and empty routes stay within valid segments",()=>{
   assert.deepEqual(segmentAt([],0),{index:0,t:0});assert.deepEqual(segmentAt(sample.stops,0),{index:0,t:0});
   assert.deepEqual(segmentAt(sample.stops,1),{index:0,t:1});assert.deepEqual(segmentAt([...sample.stops,sample.stops[0]],1),{index:1,t:1});
+});
+test("a 10-second route arrives before the globe finale and completes one orbit",()=>{
+  assert.equal(playbackDuration(10),18);
+  const arrival=sceneAt(sample.stops,10/18,10);
+  assert.equal(arrival.phase,"finale");
+  assert.equal(arrival.travel,1);
+  assert.equal(arrival.reveal,0);
+  assert.equal(arrival.orbit,0);
+  const revealed=sceneAt(sample.stops,11.5/18,10);
+  assert.equal(revealed.reveal,1);
+  assert.equal(revealed.orbit,0);
+  const ended=sceneAt(sample.stops,1,10);
+  assert.equal(ended.routeProgress,1);
+  assert.equal(ended.reveal,1);
+  assert.equal(ended.orbit,1);
+  assert.deepEqual(ended.segment,{index:0,t:1});
+});
+test("scrubbing is deterministic, settles each arrival, and keeps empty routes safe",()=>{
+  const stops=[...sample.stops,sample.stops[0]];
+  const landed=sceneAt(stops,9/28,20);
+  assert.equal(landed.segment.index,0);
+  assert.equal(landed.travel,1);
+  const next=sceneAt(stops,10/28,20);
+  assert.equal(next.segment.index,1);
+  assert.equal(next.travel,0);
+  const points=[0,.01,.2,.4,.6,.8,.99,1].map(smootherStep);
+  assert.ok(points.every((t,i)=>t>=0 && t<=1 && (!i || t>=points[i-1])));
+  for(const duration of [10,20,30,60]){
+    for(const route of [[],[sample.stops[0]],stops]){
+      for(const progress of [-1,0,.2,.5,.8,1,2]){
+        const scene=sceneAt(route,progress,duration);
+        assert.ok(Number.isFinite(scene.travel));
+        assert.ok(scene.travel>=0 && scene.travel<=1);
+        assert.ok(scene.segment.index>=0 && scene.segment.index<=Math.max(0,route.length-2));
+      }
+    }
+  }
+});
+test("mile labels round great-circle distances consistently, including identical stops",()=>{
+  assert.equal(formatMiles(0),"0");
+  assert.equal(formatMiles(1.609344*660),"660");
+  assert.equal(formatMiles(1.609344*12345),"12,345");
+  const total=routeDistance([...sample.stops,sample.stops[0]]);
+  assert.equal(formatMiles(total),formatMiles(2*distance(...sample.stops.map(s=>s.coords))));
 });
 test("offline places are valid and every preset stop is searchable",()=>{
   const cities=JSON.parse(readFileSync(new URL("./cities.json",import.meta.url)));
