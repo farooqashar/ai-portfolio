@@ -1535,6 +1535,23 @@
     "notes": "A static, browser-only travel map animator inspired by mult.dev. Great-circle routes, a moving globe camera, three map styles, editable city stops, local drafts, JSON journey files and silent video/PNG export. Includes illustrative presets based on cities from my MENA and Mexico trips. No server, sign-in, API key or build step."
   },
   {
+    "id": "lirr-3d",
+    "title": "LIRR 3D Live",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-23T23:33:29.000Z",
+    "summary": "Every LIRR train moving on a 3D map of Long Island, with delays, car-by-car crowding, station departure boards and service alerts.",
+    "builtWith": [
+      "Devin",
+      "Three.js",
+      "MTA TrainTime"
+    ],
+    "url": "/p/lirr-3d/",
+    "color": "#1D4ED8",
+    "glyph": "3",
+    "notes": "A static site with no server of its own: the browser reads MTA's TrainTime backend and public alerts feed directly and refreshes train positions every 10 seconds, carrying each train along its track between GPS fixes. TrainTime is not a documented public API, so it could change. Tracks and stations come from the LIRR's GTFS schedule data and the coastline from Census county outlines."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
