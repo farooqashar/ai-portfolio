@@ -115,7 +115,7 @@ export function createMotion() {
       const accents = ['#d2f878','#eddbb4','#d5d4ff','#c6e5ef','#e3db9d','#c7e7c0','#efc9a5','#e1d0e8','#e7cdab','#c1e6d7','#e0dcbc','#eac9ab'];
       document.querySelector('#recap-dialog').style.setProperty('--chapter-accent', accents[index]);
       const content = document.querySelector('#recap-content');
-      content.getAnimations().forEach(animation => animation.cancel());
+      if (typeof content.getAnimations === 'function') content.getAnimations().forEach(animation => animation.cancel());
       animate(content, [{opacity: 0, transform: 'translateY(20px)'}, {opacity: 1, transform: 'translateY(0)'}], {duration: 450});
     }
   };

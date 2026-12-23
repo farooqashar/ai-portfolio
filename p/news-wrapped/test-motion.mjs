@@ -51,3 +51,17 @@ test('animations without a finished promise play and can be stopped', () => {
   page.button.click();
   assert.equal(finishes, 1, 'completed animations are removed from the active set');
 });
+
+test('recap chapters work without getAnimations, including while reduced motion is enabled', () => {
+  const page = browser();
+  let plays = 0;
+  page.content.animate = () => { plays++; return { addEventListener() {}, finish() {} }; };
+  page.motion.chapter(2);
+  assert.equal(page.content.textContent, '03');
+  assert.equal(plays, 1);
+  page.preference.matches = true;
+  page.change();
+  page.motion.chapter(3);
+  assert.equal(page.content.textContent, '04');
+  assert.equal(plays, 1, 'reduced-motion chapters do not animate');
+});
