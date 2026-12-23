@@ -6,16 +6,20 @@ Static travel-map animation editor, inspired by mult.dev, not affiliated with it
 
 - Edit up to 60 city stops: add, remove, move up/down or reverse.
 - Search 108 bundled city/airport locations. Coordinates support any other place (latitude −85 to 85).
-- Animate spherical great-circle paths on a globe or flat world map with an optional moving camera.
-- Three map palettes, four transport symbols, city labels, 10–60 second duration, landscape/portrait/square framing.
+- Animate spherical great-circle paths with eased takeoff/landing, a rounded vector airplane, a bright trailing path and arrival pulses.
+- Show approximate per-leg miles in the itinerary, a live mileage counter and a mileage callout at each arrival.
+- Three map palettes, four transport symbols, city labels, 10–60 second route duration, landscape/portrait/square framing.
+- Finish with an eight-second globe finale: zoom out and rotate once through all completed routes, including when the journey uses the flat map.
 - Automatic localStorage draft and JSON journey files for moving between browsers.
-- Canvas PNG or silent video using MediaRecorder (MP4 when supported, otherwise WebM). Recording takes a full playback plus a short final hold. Backgrounding cancels export.
+- Canvas PNG or silent video using MediaRecorder (MP4 when supported, otherwise WebM). Recording takes the selected route duration, the eight-second globe finale and a short final hold. The timeline includes both scenes; scrubbing and export use the same deterministic animation. Backgrounding cancels export.
+
+Reduced-motion preferences suppress the finale's zoom/spin without overriding the user's saved Follow setting for the journey. Nothing autoplays.
 
 ## Presets and accuracy
 
 MENA cities/dates come from Ashar's personal MCP get_trip(trip-17). Mexico's two cities are named in get_trip(trip-3)'s description. Snapshot retrieved December 22, 2026. No credentials, private endpoints, photo URLs or live MCP requests are shipped.
 
-**City ordering, transport and connecting paths are illustrative and editable**, not recorded tracks or navigation directions. Distances are sums of spherical city-to-city distances, not actual flight/road mileage. Car/train/walk change the marker, not the geometry. Around the world is explicitly a fictional demo.
+**City ordering, transport and connecting paths are illustrative and editable**, not recorded tracks or navigation directions. Distances are rounded spherical city-to-city distances in miles, not actual flight/road mileage. The total is rounded after summing unrounded legs, so independently rounded leg labels can differ slightly from the rounded total. Car/train/walk change the marker, not the geometry. Around the world is explicitly a fictional demo.
 
 Unlike the reference product, this has no photorealistic terrain, 3D vehicle models, music, cloud sync, account system, routing engine or server-side export. WebM may need conversion for some social apps.
 
