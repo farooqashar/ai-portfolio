@@ -33,7 +33,8 @@ export function createMotion() {
     }
   }
   button.addEventListener('click', () => { paused = !paused; updatePreference(); });
-  preference.addEventListener('change', updatePreference);
+  if (typeof preference.addEventListener === 'function') preference.addEventListener('change', updatePreference);
+  else if (typeof preference.addListener === 'function') preference.addListener(updatePreference);
   updatePreference();
 
   const observer = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
