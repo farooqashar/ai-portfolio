@@ -134,6 +134,7 @@ dialog[open] { animation: dialog-in .35s cubic-bezier(.2,.8,.2,1); }
 #recap-number { position: absolute; top: 25px; right: 20px; font-family: var(--serif); font-size: clamp(130px,25vw,300px); line-height: 1; letter-spacing: -.08em; color: var(--chapter-accent); opacity: .08; pointer-events: none; }
 #recap-content, .recap-controls, .recap-progress { position: relative; z-index: 1; }
 #recap-content h2 { font-size: clamp(52px,8vw,86px); color: var(--chapter-accent); letter-spacing: -.055em; }
+#recap-title:focus-visible { outline: 2px solid var(--chapter-accent); outline-offset: 4px; }
 .recap-stat { color: #f0f2df; font-size: 26px; }
 .recap-topics { color: #b5c8b9; line-height: 1.8; }
 .recap-progress span { border-radius: 3px; background: #ffffff24; transition: background .4s; }
