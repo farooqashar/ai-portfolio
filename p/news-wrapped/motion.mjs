@@ -15,7 +15,9 @@ export function createMotion() {
       duration: 700, easing: 'cubic-bezier(.2,.75,.25,1)', ...options
     });
     animations.add(animation);
-    animation.finished.then(() => animations.delete(animation), () => animations.delete(animation));
+    const cleanup = () => animations.delete(animation);
+    animation.addEventListener('finish', cleanup, {once: true});
+    animation.addEventListener('cancel', cleanup, {once: true});
   }
   function updatePreference() {
     root.dataset.motion = enabled() ? 'running' : 'paused';

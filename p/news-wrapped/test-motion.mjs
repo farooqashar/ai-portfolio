@@ -33,3 +33,21 @@ test('legacy media-query listeners still initialize and respond to reduced motio
   assert.equal(page.button.disabled, true);
   assert.match(page.button.innerHTML, /Motion reduced/);
 });
+
+test('animations without a finished promise play and can be stopped', () => {
+  const page = browser();
+  let finishes = 0;
+  const events = {};
+  page.content.animate = () => ({
+    addEventListener(type, listener) { events[type] = listener; },
+    finish() { finishes++; events.finish(); }
+  });
+  page.motion.intro();
+  assert.equal(typeof events.finish, 'function');
+  page.button.click();
+  assert.equal(finishes, 1);
+  assert.equal(page.root.dataset.motion, 'paused');
+  page.button.click();
+  page.button.click();
+  assert.equal(finishes, 1, 'completed animations are removed from the active set');
+});
