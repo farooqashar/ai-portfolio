@@ -1,5 +1,18 @@
 # The Year, Everywhere
 
+## Visual experience
+
+The page pairs a dark, animated globe cover with an editorial archive, original
+SVG moment illustrations, scroll reveals, rising monthly bars, count-up totals,
+and color-shifting chapter transitions. It remains a static site with no new
+runtime dependencies or changes to the sourced news snapshot.
+
+The header's **Pause motion** control stops decorative animation and smooth
+scrolling for this visit. The operating system's reduced-motion preference
+automatically disables animation (including changes made while the page is open).
+Content is never hidden waiting for an animation; unsupported animation or
+intersection-observer APIs leave a readable static page.
+
 A plain HTML/CSS/JavaScript world-news Wrapped, served at `/p/news-wrapped/`.
 No build, credentials, third-party frontend libraries, or live news API.
 

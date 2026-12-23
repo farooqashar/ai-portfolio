@@ -1,4 +1,6 @@
 import { MONTHS, REGIONS, TOPICS, selectStories, counts, safeUrl, readState, SAVED_KEY, toggleSaved } from './model.mjs';
+import { createMotion } from './motion.mjs';
+import { FEATURE_ART } from './feature-art.mjs';
 
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -8,6 +10,7 @@ const shortDate = value => new Date(value + 'T12:00:00Z').toLocaleDateString('en
 const colors = ['#9b3b30','#65548b','#356d79','#ab6d34','#8a7630','#46735d','#6b7e35','#8a5364','#8c5c37','#397276'];
 const bookmark = '<svg viewBox="0 0 18 21" aria-hidden="true"><path d="M3 2h12v17l-6-4-6 4V2z" stroke-width="1.3"/></svg>';
 const STORAGE_KEY = SAVED_KEY;
+const motion = createMotion();
 let data, stories = [], byId, state = readState(new URLSearchParams(location.search)), shown = 24, filtered = [], monthCounts, saved = new Set(), recapIndex = 0, highlights = [];
 let toastTimer, searchTimer;
 let activeStory = null;
@@ -40,7 +43,7 @@ function setState(patch, scroll = false) {
     (replacement || origin || $('#reset')).focus();
   }
   syncUrl();
-  if (scroll) $('#archive').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  if (scroll) $('#archive').scrollIntoView({behavior: motion.scrollBehavior()});
 }
 function saveButton(story) {
   return '<button type="button" class="save-button" data-save="'+story.id+'" aria-pressed="'+saved.has(story.id)+'" aria-label="'+(saved.has(story.id) ? 'Unsave' : 'Save')+' dispatch: '+esc(story.headline)+'">'+bookmark+'</button>';
@@ -74,6 +77,7 @@ function render() {
   $('#stories').setAttribute('aria-busy', 'false');
   $('#load-more').hidden = filtered.length <= shown;
   $('#shown-count').textContent = filtered.length ? 'Showing '+fmt(Math.min(shown,filtered.length))+' of '+fmt(filtered.length)+' dispatches' : '';
+  motion.reveal();
 }
 function toggleSave(id) {
   if (!byId.has(id)) return;
@@ -122,6 +126,7 @@ function renderRecap() {
   $('#recap-next').textContent = recapIndex === 11 ? 'Explore the archive ↗' : 'Next chapter →';
   $('#recap-page').textContent = String(month).padStart(2,'0')+' / 12';
   $('#recap-dialog').scrollTop = 0;
+  motion.chapter(recapIndex);
 }
 function chooseHighlights() {
   const ids = ['77d5ef8efc5d64','73e325244b75a0','51557dc50b3755','3d5f5d25089c43','c218805d7dc3a2','00333e7e4bbc97','a61cd752682d6d','76579054483a54','bf04ee7694d591','69c3654af74afa','651ab391900275','070e0fc506973d'];
@@ -130,7 +135,7 @@ function chooseHighlights() {
   const labels = ['A new chapter for the euro.','A little closer to the Moon.','The world, on one pitch.'];
   const numbers = ['21','II','02'];
   const captions = ['Bulgaria joins the eurozone','Artemis II takes flight','Spain’s second World Cup title'];
-  $('#moments').innerHTML = feature.map((s,i)=>'<button type="button" class="moment-card" data-story="'+s.id+'" aria-label="'+esc(captions[i]+'. '+s.summary)+'"><span class="moment-top"><span>'+esc(s.topic.toUpperCase())+'</span><span>'+shortDate(s.date).toUpperCase()+'</span></span><span class="moment-number" aria-hidden="true">'+numbers[i]+'</span><h3>'+labels[i]+'</h3><span class="moment-bottom"><span>'+captions[i]+'</span><span aria-hidden="true">↗</span></span></button>').join('');
+  $('#moments').innerHTML = feature.map((s,i)=>'<button type="button" class="moment-card" data-story="'+s.id+'" aria-label="'+esc(captions[i]+'. '+s.summary)+'"><span class="moment-top"><span>'+esc(s.topic.toUpperCase())+'</span><span>'+shortDate(s.date).toUpperCase()+'</span></span><span class="moment-art" aria-hidden="true">'+FEATURE_ART[i]+'</span><span class="moment-number" aria-hidden="true">'+numbers[i]+'</span><h3>'+labels[i]+'</h3><span class="moment-bottom"><span>'+captions[i]+'</span><span aria-hidden="true">↗</span></span></button>').join('');
 }
 async function boot() {
   try {
@@ -146,6 +151,7 @@ async function boot() {
     $('#stat-topics').textContent = new Set(stories.map(s=>s.topic)).size;
     const domains = new Set(stories.flatMap(s=>s.sources.map(src=>{try{return new URL(src.url).hostname.replace(/^www\./,'');}catch{return '';}})).filter(Boolean));
     $('#stat-publishers').textContent = fmt(domains.size);
+    motion.countStats({'#stat-stories':stories.length, '#stat-topics':new Set(stories.map(s=>s.topic)).size, '#stat-publishers':domains.size});
     $('#scope-line').textContent = 'JAN 1 — DEC 21, 2026 · A SOURCED SNAPSHOT, NOT A LIVE FEED';
     $('#footer-coverage').textContent = 'Snapshot through '+prettyDate(data.through)+'.';
     $('#method-coverage').textContent = fmt(stories.length)+' dispatches from January 1 through '+prettyDate(data.through)+'. Snapshot prepared '+prettyDate(data.generatedAt.slice(0,10))+'.';
@@ -156,6 +162,7 @@ async function boot() {
     chooseHighlights();
     render();
     $('#start-recap').disabled = false;
+    motion.intro();
     const initialStory = new URLSearchParams(location.search).get('story');
     if (initialStory) openStory(initialStory,false);
   } catch (error) {
