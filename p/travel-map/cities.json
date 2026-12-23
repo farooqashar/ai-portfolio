@@ -1,0 +1,974 @@
+[
+  {
+    "name": "Abu Dhabi",
+    "country": "United Arab Emirates",
+    "coords": [
+      54.6511,
+      24.433
+    ],
+    "alias": "AUH"
+  },
+  {
+    "name": "Almaty",
+    "country": "Kazakhstan",
+    "coords": [
+      77.0405,
+      43.3522
+    ],
+    "alias": "ALA"
+  },
+  {
+    "name": "Amsterdam",
+    "country": "Netherlands",
+    "coords": [
+      4.9041,
+      52.3676
+    ],
+    "alias": "AMS"
+  },
+  {
+    "name": "Athens",
+    "country": "Greece",
+    "coords": [
+      23.7275,
+      37.9838
+    ],
+    "alias": "ATH"
+  },
+  {
+    "name": "Atlanta",
+    "country": "United States",
+    "coords": [
+      -84.4277,
+      33.6407
+    ],
+    "alias": "ATL"
+  },
+  {
+    "name": "Bali",
+    "country": "Indonesia",
+    "coords": [
+      115.1672,
+      -8.7482
+    ],
+    "alias": "DPS"
+  },
+  {
+    "name": "Baltimore",
+    "country": "United States",
+    "coords": [
+      -76.6684,
+      39.1774
+    ],
+    "alias": "BWI"
+  },
+  {
+    "name": "Bangkok",
+    "country": "Thailand",
+    "coords": [
+      100.5018,
+      13.7563
+    ],
+    "alias": "DMK"
+  },
+  {
+    "name": "Barcelona",
+    "country": "Spain",
+    "coords": [
+      2.1734,
+      41.3851
+    ],
+    "alias": "BCN"
+  },
+  {
+    "name": "Beauvais",
+    "country": "France",
+    "coords": [
+      2.1128,
+      49.4544
+    ],
+    "alias": "BVA"
+  },
+  {
+    "name": "Berlin",
+    "country": "Germany",
+    "coords": [
+      13.405,
+      52.52
+    ],
+    "alias": ""
+  },
+  {
+    "name": "Bishkek",
+    "country": "Kyrgyzstan",
+    "coords": [
+      74.4776,
+      43.0613
+    ],
+    "alias": "FRU"
+  },
+  {
+    "name": "Bogotá",
+    "country": "Colombia",
+    "coords": [
+      -74.0721,
+      4.711
+    ],
+    "alias": "BOG"
+  },
+  {
+    "name": "Boston",
+    "country": "United States",
+    "coords": [
+      -71.0589,
+      42.3601
+    ],
+    "alias": "BOS"
+  },
+  {
+    "name": "Bucharest",
+    "country": "RO",
+    "coords": [
+      26.085,
+      44.5711
+    ],
+    "alias": "OTP"
+  },
+  {
+    "name": "Budapest",
+    "country": "Hungary",
+    "coords": [
+      19.2618,
+      47.4394
+    ],
+    "alias": "BUD"
+  },
+  {
+    "name": "Buenos Aires",
+    "country": "Argentina",
+    "coords": [
+      -58.3816,
+      -34.6037
+    ],
+    "alias": "AEP EZE"
+  },
+  {
+    "name": "Cairo",
+    "country": "Egypt",
+    "coords": [
+      31.2357,
+      30.0444
+    ],
+    "alias": "CAI"
+  },
+  {
+    "name": "Calgary",
+    "country": "Canada",
+    "coords": [
+      -114.0076,
+      51.1215
+    ],
+    "alias": "YYC"
+  },
+  {
+    "name": "Cape Town",
+    "country": "South Africa",
+    "coords": [
+      18.4241,
+      -33.9249
+    ],
+    "alias": "CPT"
+  },
+  {
+    "name": "Carthage",
+    "country": "Tunisia",
+    "coords": [
+      10.3233,
+      36.8528
+    ],
+    "alias": ""
+  },
+  {
+    "name": "Casablanca",
+    "country": "Morocco",
+    "coords": [
+      -7.5898,
+      33.3675
+    ],
+    "alias": "CMN"
+  },
+  {
+    "name": "Castries",
+    "country": "Saint Lucia",
+    "coords": [
+      -60.9929,
+      14.0202
+    ],
+    "alias": "SLU"
+  },
+  {
+    "name": "Charlotte",
+    "country": "United States",
+    "coords": [
+      -80.9473,
+      35.2144
+    ],
+    "alias": "CLT"
+  },
+  {
+    "name": "Chicago",
+    "country": "United States",
+    "coords": [
+      -87.9048,
+      41.9786
+    ],
+    "alias": "ORD"
+  },
+  {
+    "name": "Chișinău",
+    "country": "Moldova",
+    "coords": [
+      28.931,
+      46.9277
+    ],
+    "alias": "RMO"
+  },
+  {
+    "name": "Cincinnati",
+    "country": "United States",
+    "coords": [
+      -84.6678,
+      39.0488
+    ],
+    "alias": "CVG"
+  },
+  {
+    "name": "Cleveland",
+    "country": "United States",
+    "coords": [
+      -81.8539,
+      41.4058
+    ],
+    "alias": "CLE"
+  },
+  {
+    "name": "Colombo",
+    "country": "Sri Lanka",
+    "coords": [
+      79.8842,
+      7.1758
+    ],
+    "alias": "CMB"
+  },
+  {
+    "name": "Dallas",
+    "country": "United States",
+    "coords": [
+      -97.0403,
+      32.8998
+    ],
+    "alias": "DFW"
+  },
+  {
+    "name": "Delhi",
+    "country": "India",
+    "coords": [
+      77.209,
+      28.6139
+    ],
+    "alias": ""
+  },
+  {
+    "name": "Denver",
+    "country": "United States",
+    "coords": [
+      -104.6737,
+      39.8561
+    ],
+    "alias": "DEN"
+  },
+  {
+    "name": "Detroit",
+    "country": "United States",
+    "coords": [
+      -83.3554,
+      42.2162
+    ],
+    "alias": "DTW"
+  },
+  {
+    "name": "Doha",
+    "country": "Qatar",
+    "coords": [
+      51.5651,
+      25.2611
+    ],
+    "alias": "DOH"
+  },
+  {
+    "name": "Dubai",
+    "country": "United Arab Emirates",
+    "coords": [
+      55.2708,
+      25.2048
+    ],
+    "alias": "DXB"
+  },
+  {
+    "name": "Dushanbe",
+    "country": "Tajikistan",
+    "coords": [
+      68.825,
+      38.5433
+    ],
+    "alias": "DYU"
+  },
+  {
+    "name": "Fort Lauderdale",
+    "country": "United States",
+    "coords": [
+      -80.1527,
+      26.0726
+    ],
+    "alias": "FLL"
+  },
+  {
+    "name": "Frankfurt",
+    "country": "Germany",
+    "coords": [
+      8.5622,
+      50.0379
+    ],
+    "alias": "FRA"
+  },
+  {
+    "name": "Giza",
+    "country": "Egypt",
+    "coords": [
+      31.2089,
+      30.0131
+    ],
+    "alias": ""
+  },
+  {
+    "name": "Hanoi",
+    "country": "Vietnam",
+    "coords": [
+      105.8072,
+      21.2211
+    ],
+    "alias": "HAN"
+  },
+  {
+    "name": "Harbin",
+    "country": "China",
+    "coords": [
+      126.25,
+      45.6234
+    ],
+    "alias": "HRB"
+  },
+  {
+    "name": "Ho Chi Minh City",
+    "country": "Vietnam",
+    "coords": [
+      106.652,
+      10.8188
+    ],
+    "alias": "SGN"
+  },
+  {
+    "name": "Honolulu",
+    "country": "United States",
+    "coords": [
+      -157.8583,
+      21.3069
+    ],
+    "alias": "HNL"
+  },
+  {
+    "name": "Houston",
+    "country": "United States",
+    "coords": [
+      -95.3698,
+      29.7604
+    ],
+    "alias": "IAH"
+  },
+  {
+    "name": "Istanbul",
+    "country": "Türkiye",
+    "coords": [
+      28.9784,
+      41.0082
+    ],
+    "alias": "SAW IST"
+  },
+  {
+    "name": "Jakarta",
+    "country": "Indonesia",
+    "coords": [
+      106.6558,
+      -6.1256
+    ],
+    "alias": "CGK"
+  },
+  {
+    "name": "Jeddah",
+    "country": "Saudi Arabia",
+    "coords": [
+      39.1925,
+      21.4858
+    ],
+    "alias": "JED"
+  },
+  {
+    "name": "Johannesburg",
+    "country": "South Africa",
+    "coords": [
+      28.246,
+      -26.1392
+    ],
+    "alias": "JNB"
+  },
+  {
+    "name": "Karachi",
+    "country": "Pakistan",
+    "coords": [
+      67.0011,
+      24.8607
+    ],
+    "alias": "KHI"
+  },
+  {
+    "name": "Kuala Lumpur",
+    "country": "Malaysia",
+    "coords": [
+      101.7099,
+      2.7456
+    ],
+    "alias": "KUL"
+  },
+  {
+    "name": "Kuwait City",
+    "country": "Kuwait",
+    "coords": [
+      47.9689,
+      29.2266
+    ],
+    "alias": "KWI"
+  },
+  {
+    "name": "La Marsa",
+    "country": "Tunisia",
+    "coords": [
+      10.3253,
+      36.8782
+    ],
+    "alias": ""
+  },
+  {
+    "name": "Labuan",
+    "country": "Malaysia",
+    "coords": [
+      115.25,
+      5.3007
+    ],
+    "alias": "LBU"
+  },
+  {
+    "name": "Las Vegas",
+    "country": "United States",
+    "coords": [
+      -115.1537,
+      36.084
+    ],
+    "alias": "LAS"
+  },
+  {
+    "name": "Lima",
+    "country": "Peru",
+    "coords": [
+      -77.0428,
+      -12.0464
+    ],
+    "alias": "LIM"
+  },
+  {
+    "name": "Lisbon",
+    "country": "Portugal",
+    "coords": [
+      -9.1393,
+      38.7223
+    ],
+    "alias": "LIS"
+  },
+  {
+    "name": "London",
+    "country": "United Kingdom",
+    "coords": [
+      -0.1276,
+      51.5072
+    ],
+    "alias": "LHR"
+  },
+  {
+    "name": "Los Angeles",
+    "country": "United States",
+    "coords": [
+      -118.2437,
+      34.0522
+    ],
+    "alias": "LAX"
+  },
+  {
+    "name": "Madinah",
+    "country": "Saudi Arabia",
+    "coords": [
+      39.6111,
+      24.4672
+    ],
+    "alias": ""
+  },
+  {
+    "name": "Makkah",
+    "country": "Saudi Arabia",
+    "coords": [
+      39.8579,
+      21.3891
+    ],
+    "alias": ""
+  },
+  {
+    "name": "Manama",
+    "country": "Bahrain",
+    "coords": [
+      50.586,
+      26.2285
+    ],
+    "alias": "BAH"
+  },
+  {
+    "name": "Manila",
+    "country": "Philippines",
+    "coords": [
+      121.0196,
+      14.5086
+    ],
+    "alias": "MNL"
+  },
+  {
+    "name": "Melbourne",
+    "country": "Australia",
+    "coords": [
+      144.9631,
+      -37.8136
+    ],
+    "alias": ""
+  },
+  {
+    "name": "Mexico City",
+    "country": "Mexico",
+    "coords": [
+      -99.1332,
+      19.4326
+    ],
+    "alias": "MEX"
+  },
+  {
+    "name": "Miami",
+    "country": "United States",
+    "coords": [
+      -80.287,
+      25.7959
+    ],
+    "alias": "MIA"
+  },
+  {
+    "name": "Minneapolis",
+    "country": "United States",
+    "coords": [
+      -93.2223,
+      44.8848
+    ],
+    "alias": "MSP"
+  },
+  {
+    "name": "Montevideo",
+    "country": "Uruguay",
+    "coords": [
+      -56.1645,
+      -34.9011
+    ],
+    "alias": ""
+  },
+  {
+    "name": "Muharraq",
+    "country": "Bahrain",
+    "coords": [
+      50.6119,
+      26.2572
+    ],
+    "alias": ""
+  },
+  {
+    "name": "Mumbai",
+    "country": "India",
+    "coords": [
+      72.8777,
+      19.076
+    ],
+    "alias": ""
+  },
+  {
+    "name": "Nashville",
+    "country": "United States",
+    "coords": [
+      -86.6782,
+      36.1245
+    ],
+    "alias": "BNA"
+  },
+  {
+    "name": "New York",
+    "country": "United States",
+    "coords": [
+      -74.006,
+      40.7128
+    ],
+    "alias": "JFK LGA"
+  },
+  {
+    "name": "Newark",
+    "country": "United States",
+    "coords": [
+      -74.1745,
+      40.6895
+    ],
+    "alias": "EWR"
+  },
+  {
+    "name": "Oaxaca",
+    "country": "Mexico",
+    "coords": [
+      -96.7266,
+      17.0732
+    ],
+    "alias": ""
+  },
+  {
+    "name": "Orlando",
+    "country": "United States",
+    "coords": [
+      -81.3081,
+      28.4312
+    ],
+    "alias": "MCO"
+  },
+  {
+    "name": "Osaka",
+    "country": "Japan",
+    "coords": [
+      135.244,
+      34.4347
+    ],
+    "alias": "KIX"
+  },
+  {
+    "name": "Oslo",
+    "country": "Norway",
+    "coords": [
+      10.7522,
+      59.9139
+    ],
+    "alias": "OSL"
+  },
+  {
+    "name": "Paris",
+    "country": "France",
+    "coords": [
+      2.3522,
+      48.8566
+    ],
+    "alias": "CDG ORY"
+  },
+  {
+    "name": "Phoenix",
+    "country": "United States",
+    "coords": [
+      -112.0116,
+      33.4342
+    ],
+    "alias": "PHX"
+  },
+  {
+    "name": "Phuket",
+    "country": "Thailand",
+    "coords": [
+      98.3169,
+      8.1132
+    ],
+    "alias": "HKT"
+  },
+  {
+    "name": "Port of Spain",
+    "country": "Trinidad and Tobago",
+    "coords": [
+      -61.3372,
+      10.5954
+    ],
+    "alias": "POS"
+  },
+  {
+    "name": "Prague",
+    "country": "Czechia",
+    "coords": [
+      14.4378,
+      50.0755
+    ],
+    "alias": ""
+  },
+  {
+    "name": "Reykjavik",
+    "country": "Iceland",
+    "coords": [
+      -21.9426,
+      64.1466
+    ],
+    "alias": "KEF"
+  },
+  {
+    "name": "Rome",
+    "country": "Italy",
+    "coords": [
+      12.4964,
+      41.9028
+    ],
+    "alias": "FCO"
+  },
+  {
+    "name": "Roseau",
+    "country": "Dominica",
+    "coords": [
+      -61.3,
+      15.547
+    ],
+    "alias": "DOM"
+  },
+  {
+    "name": "San Francisco",
+    "country": "United States",
+    "coords": [
+      -122.4194,
+      37.7749
+    ],
+    "alias": "SFO"
+  },
+  {
+    "name": "San Juan",
+    "country": "United States",
+    "coords": [
+      -66.0018,
+      18.4394
+    ],
+    "alias": "SJU"
+  },
+  {
+    "name": "Santiago",
+    "country": "Chile",
+    "coords": [
+      -70.6693,
+      -33.4489
+    ],
+    "alias": "SCL"
+  },
+  {
+    "name": "Scarborough",
+    "country": "Trinidad and Tobago",
+    "coords": [
+      -60.8322,
+      11.1497
+    ],
+    "alias": "TAB"
+  },
+  {
+    "name": "Seattle",
+    "country": "United States",
+    "coords": [
+      -122.3088,
+      47.4502
+    ],
+    "alias": "SEA"
+  },
+  {
+    "name": "Seoul",
+    "country": "South Korea",
+    "coords": [
+      126.4407,
+      37.4602
+    ],
+    "alias": "ICN"
+  },
+  {
+    "name": "Sidi Bou Said",
+    "country": "Tunisia",
+    "coords": [
+      10.3417,
+      36.8708
+    ],
+    "alias": ""
+  },
+  {
+    "name": "Singapore",
+    "country": "Singapore",
+    "coords": [
+      103.8198,
+      1.3521
+    ],
+    "alias": "SIN"
+  },
+  {
+    "name": "Sofia",
+    "country": "Bulgaria",
+    "coords": [
+      23.4114,
+      42.6967
+    ],
+    "alias": "SOF"
+  },
+  {
+    "name": "Sousse",
+    "country": "Tunisia",
+    "coords": [
+      10.6402,
+      35.8256
+    ],
+    "alias": ""
+  },
+  {
+    "name": "Stockholm",
+    "country": "Sweden",
+    "coords": [
+      18.0686,
+      59.3293
+    ],
+    "alias": "ARN"
+  },
+  {
+    "name": "Sydney",
+    "country": "Australia",
+    "coords": [
+      151.2093,
+      -33.8688
+    ],
+    "alias": ""
+  },
+  {
+    "name": "Taipei",
+    "country": "Taiwan",
+    "coords": [
+      121.2342,
+      25.0797
+    ],
+    "alias": "TPE"
+  },
+  {
+    "name": "Tashkent",
+    "country": "Uzbekistan",
+    "coords": [
+      69.2811,
+      41.2575
+    ],
+    "alias": "TAS"
+  },
+  {
+    "name": "Tokyo",
+    "country": "Japan",
+    "coords": [
+      139.6917,
+      35.6895
+    ],
+    "alias": "NRT"
+  },
+  {
+    "name": "Toronto",
+    "country": "Canada",
+    "coords": [
+      -79.3832,
+      43.6532
+    ],
+    "alias": "YYZ"
+  },
+  {
+    "name": "Tunis",
+    "country": "Tunisia",
+    "coords": [
+      10.1815,
+      36.8065
+    ],
+    "alias": "TUN"
+  },
+  {
+    "name": "Vancouver",
+    "country": "Canada",
+    "coords": [
+      -123.1207,
+      49.2827
+    ],
+    "alias": "YVR"
+  },
+  {
+    "name": "Venice",
+    "country": "Italy",
+    "coords": [
+      12.3155,
+      45.4408
+    ],
+    "alias": "VCE"
+  },
+  {
+    "name": "Vienna",
+    "country": "Austria",
+    "coords": [
+      16.3738,
+      48.2082
+    ],
+    "alias": "VIE"
+  },
+  {
+    "name": "Vieux Fort",
+    "country": "Saint Lucia",
+    "coords": [
+      -60.9526,
+      13.7332
+    ],
+    "alias": "UVF"
+  },
+  {
+    "name": "Warsaw",
+    "country": "Poland",
+    "coords": [
+      20.9671,
+      52.1657
+    ],
+    "alias": "WAW"
+  },
+  {
+    "name": "Washington",
+    "country": "United States",
+    "coords": [
+      -77.0377,
+      38.8521
+    ],
+    "alias": "DCA"
+  },
+  {
+    "name": "Zurich",
+    "country": "Switzerland",
+    "coords": [
+      8.5417,
+      47.3769
+    ],
+    "alias": ""
+  }
+]

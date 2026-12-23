@@ -1517,6 +1517,24 @@
     "notes": "An original, free-roaming 3D bike ride inspired by Bike NYC, rebuilt from scratch with a warm low-poly look. NYC building footprints and OpenStreetMap streets make a real slice of Manhattan, with three starting points, keyboard and touch controls, camera views, and golden-hour or blue-hour lighting. Everything runs as a static site; no account, backend or map API key."
   },
   {
+    "id": "travel-map",
+    "title": "Travel Map Studio",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-22T04:12:19.731Z",
+    "summary": "Turn a trip into a cinematic map animation. Edit stops, choose a look, and export a video entirely in your browser.",
+    "builtWith": [
+      "JavaScript",
+      "Canvas",
+      "D3.js",
+      "TopoJSON"
+    ],
+    "url": "/p/travel-map/",
+    "color": "#183528",
+    "glyph": "↗",
+    "notes": "A static, browser-only travel map animator inspired by mult.dev. Great-circle routes, a moving globe camera, three map styles, editable city stops, local drafts, JSON journey files and silent video/PNG export. Includes illustrative presets based on cities from my MENA and Mexico trips. No server, sign-in, API key or build step."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
