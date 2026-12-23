@@ -6,6 +6,7 @@ import {
 
 const REFRESH_MS = 10_000;
 const MAJOR = new Set(['NYK', 'GCT', 'JAM', 'ATL', 'HVL', 'BTA', 'RON', 'HUN', 'PJN', 'MTK', 'GPT', 'LBH', 'PWS', 'FRY', 'HEM', 'OBY', 'PD', 'WDD']);
+const SEARCH_HINTS = { trains: 'Train number or destination', stations: 'Find a station', alerts: 'Search alerts' };
 const VIEWS = {
   all: { at: [-73.02, 40.8], distance: 192 },
   city: { at: [-73.91, 40.745], distance: 24 },
@@ -473,6 +474,7 @@ function renderDetail() {
 
 function render() {
   for (const button of document.querySelectorAll('[data-tab]')) button.setAttribute('aria-pressed', button.dataset.tab === state.tab);
+  $('search').placeholder = SEARCH_HINTS[state.tab];
   const running = [...state.trains.values()].filter((t) => !t.canceled);
   const rated = running.filter((t) => t.status.level !== 'none');
   const late = rated.filter((t) => t.status.level !== 'ok').length;
@@ -500,7 +502,6 @@ $('panel').addEventListener('click', (e) => {
   if (tab) {
     state.tab = tab;
     state.query = $('search').value = '';
-    $('search').placeholder = { trains: 'Train number or destination', stations: 'Find a station', alerts: 'Search alerts' }[tab];
     Object.assign(state, { selected: null, station: null, board: null, follow: false });
     history.replaceState(null, '', location.pathname);
     openPanel();
