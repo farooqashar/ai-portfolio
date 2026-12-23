@@ -131,9 +131,6 @@ dialog::backdrop { background: #071c16a8; backdrop-filter: blur(7px); }
 dialog[open] { animation: dialog-in .35s cubic-bezier(.2,.8,.2,1); }
 .dialog-close { border: 1px solid #a8b6a23b; border-radius: 50%; width: 34px; height: 34px; display: grid; place-items: center; font-size: 25px; z-index: 3; }
 #recap-dialog { background: var(--night); color: #f5f5e9; border: 1px solid #718e6b; padding: 55px 55px 35px; max-width: 900px; min-height: min(640px,90dvh); --chapter-accent: #d2f878; }
-#recap-dialog[open] { display: flex; flex-direction: column; overflow: hidden; }
-#recap-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 8px; }
-#recap-dialog .recap-controls, #recap-dialog .recap-progress { flex-shrink: 0; }
 #recap-number { position: absolute; top: 25px; right: 20px; font-family: var(--serif); font-size: clamp(130px,25vw,300px); line-height: 1; letter-spacing: -.08em; color: var(--chapter-accent); opacity: .08; pointer-events: none; }
 #recap-content, .recap-controls, .recap-progress { position: relative; z-index: 1; }
 #recap-content h2 { font-size: clamp(52px,8vw,86px); color: var(--chapter-accent); letter-spacing: -.055em; }
@@ -141,7 +138,7 @@ dialog[open] { animation: dialog-in .35s cubic-bezier(.2,.8,.2,1); }
 .recap-topics { color: #b5c8b9; line-height: 1.8; }
 .recap-progress span { border-radius: 3px; background: #ffffff24; transition: background .4s; }
 .recap-progress span.done { background: var(--chapter-accent); }
-.recap-controls { border-top: 1px solid #ffffff2b; padding-top: 22px; gap: 14px; }
+.recap-controls { position: sticky; bottom: 0; background: var(--night); box-shadow: 0 16px 0 16px var(--night); border-top: 1px solid #ffffff2b; padding-top: 22px; gap: 14px; }
 .recap-controls .primary { background: var(--chapter-accent); color: var(--night); }
 .recap-controls .outline { color: #e2edda; border-color: #c9dbbe66; }
 .recap-controls .outline:hover { color: var(--night); }
@@ -249,6 +246,10 @@ html[data-motion="paused"] dialog { animation: none !important; }
   .masthead .brand-mark { font-size: 42px; }
   .story-grid { grid-template-columns: minmax(0,1fr); }
   .chapter-foot { flex-direction: column; gap: 2px; }
+}
+/* At extreme zoom, keep the entire chapter and controls in one scroll flow. */
+@media(max-height:300px) {
+  #recap-dialog .recap-controls { position: relative; box-shadow: none; }
 }
 @media(prefers-reduced-motion:reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
