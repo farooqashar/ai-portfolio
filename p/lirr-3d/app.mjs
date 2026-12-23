@@ -424,7 +424,7 @@ function renderList() {
     html = network.stations.filter((s) => s.name.toLowerCase().includes(q))
       .map((s) => `<li><button class="row" data-station="${s.code}" style="--c:#6ea8ff"><i></i><span>${esc(s.name)}</span><em class="muted">${s.code}</em></button></li>`).join('');
   } else {
-    const alerts = state.alerts.filter((a) => `${a.type} ${a.header}`.toLowerCase().includes(q));
+    const alerts = (state.alerts || []).filter((a) => `${a.type} ${a.header}`.toLowerCase().includes(q));
     html = alerts.map((a) => `<li class="alert"><b>${esc(a.type)}</b><p>${esc(a.header)}</p>${a.text ? `<details><summary>More</summary><p>${esc(a.text)}</p></details>` : ''}</li>`).join('')
       || `<li class="muted row">${state.alerts === null ? 'Alerts are unavailable right now.' : 'No active alerts.'}</li>`;
   }
