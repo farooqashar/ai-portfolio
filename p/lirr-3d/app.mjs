@@ -502,6 +502,7 @@ $('panel').addEventListener('click', (e) => {
     state.query = $('search').value = '';
     $('search').placeholder = { trains: 'Train number or destination', stations: 'Find a station', alerts: 'Search alerts' }[tab];
     Object.assign(state, { selected: null, station: null, board: null, follow: false });
+    history.replaceState(null, '', location.pathname);
     openPanel();
   } else if (train) selectTrain(train);
   else if (station) selectStation(station);
