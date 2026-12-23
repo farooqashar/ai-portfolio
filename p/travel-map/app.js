@@ -190,7 +190,9 @@ function draw() {
   const followCenter=state.follow?current:overview;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(reduced && scene.phase==="finale"){scene.reveal=1;scene.orbit=0;}
-  const center=d3.geoInterpolate(followCenter,overview)(scene.reveal);
+  // Orbit about the equator: a polar-biased centroid can hide an entire
+  // opposite hemisphere even after a full revolution (e.g. Sydney).
+  const center=d3.geoInterpolate(followCenter,[overview[0],0])(scene.reveal);
   center[0]+=360*scene.orbit;
   const flightScale=Math.min(w*.44,h*.50)*(state.follow?1.65:1);
   const globeScale=Math.min(w*.4,h*.33),scale=flightScale+(globeScale-flightScale)*scene.reveal;
