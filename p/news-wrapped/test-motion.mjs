@@ -6,7 +6,7 @@ import { runInNewContext } from 'node:vm';
 const source = readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8');
 
 // Exercise progressive enhancement with only the browser APIs each case provides.
-function browser({ legacyMedia = false } = {}) {
+function browser({ legacyMedia = false, intersections = false } = {}) {
   const root = { dataset: {}, style: { setProperty() {} }, scrollHeight: 100, clientHeight: 100 };
   const button = { addEventListener(type, listener) { this[type] = listener; }, setAttribute() {} };
   let change;
@@ -14,14 +14,22 @@ function browser({ legacyMedia = false } = {}) {
     matches: false,
     [legacyMedia ? 'addListener' : 'addEventListener'](...args) { change = args.at(-1); }
   };
-  const content = { textContent: '', style: { setProperty() {} } };
-  const elements = { '#motion-toggle': button, '#recap-number': content, '#recap-dialog': content, '#recap-content': content };
+  const content = { textContent: '', style: { setProperty() {} }, setAttribute() {} };
+  const elements = { '#motion-toggle': button, '#recap-number': content, '#recap-dialog': content, '#recap-content': content, '#stat-stories': content, '.stats-strip': content };
+  const observers = [], frames = [];
+  class Observer {
+    constructor(callback) { this.callback = callback; observers.push(this); }
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
   const motion = runInNewContext(source.replace('export function', 'function') + '\ncreateMotion();', {
     document: { documentElement: root, querySelector: selector => elements[selector], querySelectorAll: selector => selector.startsWith('.hero-copy') ? [content] : [] },
     matchMedia: () => preference, addEventListener() {}, scrollY: 0,
-    requestAnimationFrame: () => 1, cancelAnimationFrame() {}
+    IntersectionObserver: intersections ? Observer : undefined, performance: { now: () => 1000 },
+    requestAnimationFrame: callback => { frames.push(callback); return frames.length; }, cancelAnimationFrame() {}
   });
-  return { root, button, preference, content, motion, change: () => change() };
+  return { root, button, preference, content, motion, observers, frames, change: () => change() };
 }
 
 test('legacy media-query listeners still initialize and respond to reduced motion', () => {
@@ -64,4 +72,17 @@ test('recap chapters work without getAnimations, including while reduced motion 
   page.motion.chapter(3);
   assert.equal(page.content.textContent, '04');
   assert.equal(plays, 1, 'reduced-motion chapters do not animate');
+});
+
+test('counter stays bounded when the first frame timestamp predates the observer callback', () => {
+  const page = browser({ intersections: true });
+  page.motion.countStats({ '#stat-stories': 7401 });
+  page.observers.at(-1).callback([{ isIntersecting: true }]);
+  page.frames.shift()(990);
+  assert.equal(page.content.textContent, '0');
+  page.frames.shift()(1575);
+  const halfway = Number(page.content.textContent.replaceAll(',', ''));
+  assert.ok(halfway > 0 && halfway < 7401);
+  page.frames.shift()(2300);
+  assert.equal(page.content.textContent, '7,401');
 });

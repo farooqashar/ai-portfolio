@@ -79,7 +79,7 @@ export function createMotion() {
       if (!enabled()) return;
       const start = performance.now();
       const tick = now => {
-        const progress = Math.min((now - start) / 1150, 1);
+        const progress = Math.max(0, Math.min((now - start) / 1150, 1));
         const eased = 1 - (1 - progress) ** 3;
         stats.forEach(([element, value]) => { element.textContent = Math.round(value * eased).toLocaleString('en-US'); });
         if (progress < 1) countFrame = requestAnimationFrame(tick);
