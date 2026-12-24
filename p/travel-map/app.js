@@ -13,7 +13,7 @@ function status(text){$("status").textContent=text;}
 function stopCopy(s){return {name:s.name,country:s.country,coords:[...s.coords]};}
 function setPreset(key) {
   const p=presets[key];
-  state={version:1,preset:key,title:p.title,stops:p.names.map(n=>stopCopy(cities.find(c=>c.name===n))),theme:state?.theme??"midnight",format:state?.format??"wide",view:state?.view??"globe",transport:"plane",duration:20,follow:!matchMedia("(prefers-reduced-motion: reduce)").matches,labels:true};
+  state={version:1,preset:key,title:p.title,stops:p.names.map(n=>stopCopy(cities.find(c=>c.name===n))),theme:state?.theme??"midnight",format:state?.format??"wide",view:state?.view??"globe",transport:"plane",duration:20,speed:state?.speed??1,follow:!matchMedia("(prefers-reduced-motion: reduce)").matches,labels:true};
   progress=0;pause();sync();save();
 }
 function save() {
@@ -26,7 +26,7 @@ function changed(reset=false) {
 }
 function sync() {
   $("trip-title").value=state.title;$("preset").value=state.preset;
-  for(const key of ["transport","duration","format"]) $(key).value=state[key];
+  for(const key of ["transport","duration","speed","format"]) $(key).value=state[key];
   for(const key of ["follow","labels"]) $(key).checked=state[key];
   for(const key of ["style","view"])document.querySelectorAll("[data-"+key+"]").forEach(b=>{
     const active=b.dataset[key]===state[key==="style"?"theme":key];b.classList.toggle("active",active);b.setAttribute("aria-pressed",active);
@@ -68,13 +68,13 @@ function search() {
   list.hidden=false;$("place").setAttribute("aria-expanded","true");
 }
 function pause(){playing=false;cancelAnimationFrame(frame);updateUI();}
-function play(){if(state.stops.length<2){status("Add at least two stops to animate your journey.");return;}if(progress>=1)progress=0;playing=true;startTime=performance.now()-progress*playbackDuration(state.duration)*1000;updateUI();frame=requestAnimationFrame(tick);}
+function play(){if(state.stops.length<2){status("Add at least two stops to animate your journey.");return;}if(progress>=1)progress=0;playing=true;startTime=performance.now()-progress*playbackDuration(state.duration,state.speed)*1000;updateUI();frame=requestAnimationFrame(tick);}
 function updateUI(){
   $("play").textContent=playing?"Ⅱ":"▶";$("play").setAttribute("aria-label",playing?"Pause animation":"Play animation");
   $("timeline").value=Math.round(progress*1000);
-  const total=playbackDuration(state.duration),secs=Math.floor(progress*total);
-  $("export-help").textContent="Silent video · "+canvas.width+" × "+canvas.height+" · "+state.duration+"s route + 8s globe finale";
-  const clock=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
+  const total=playbackDuration(state.duration,state.speed),secs=Math.floor(progress*total);
+  $("export-help").textContent="Silent video · "+canvas.width+" × "+canvas.height+" · "+Number(total.toFixed(1))+"s at "+state.speed+"× + ending hold";
+  const clock=n=>Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
   $("time").textContent=clock(secs)+" / "+clock(total);
   const finale=sceneAt(state.stops,progress,state.duration).phase==="finale";
   $("scene-label").textContent=finale?"GLOBE FINALE":"LIVE PREVIEW";
@@ -82,7 +82,7 @@ function updateUI(){
 }
 function tick(now) {
   if(!playing)return;
-  progress=Math.min(1,(now-startTime)/(playbackDuration(state.duration)*1000));draw();updateUI();
+  progress=Math.min(1,(now-startTime)/(playbackDuration(state.duration,state.speed)*1000));draw();updateUI();
   if(progress>=1){
     playing=false;updateUI();
     if(recording){
@@ -90,7 +90,7 @@ function tick(now) {
       // producing the final frame so the downloaded video includes the hold.
       const hold=()=>{if(!recording)return;draw();frame=requestAnimationFrame(hold);};
       frame=requestAnimationFrame(hold);
-      recording.timer=setTimeout(()=>finishRecording(false),850);
+      recording.timer=setTimeout(()=>finishRecording(false),850/state.speed);
     }
     return;
   }
@@ -275,6 +275,10 @@ $("place").oninput=search;$("place").onkeydown=e=>{
 $("add-form").onsubmit=e=>{e.preventDefault();$("suggestions").querySelector("button")?.click();};
 document.addEventListener("click",e=>{if(!$("add-form").contains(e.target))hideSuggestions();});
 $("coordinate-form").onsubmit=e=>{e.preventDefault();const name=$("custom-name").value.trim();if(!name)return;addStop({name,country:"Custom place",coords:[Number($("custom-lon").value),Number($("custom-lat").value)]});e.target.reset();};
+$("speed").onchange=()=>{
+  const resume=playing;pause();state.speed=Number($("speed").value);changed();
+  if(resume)play();
+};
 for(const key of ["transport","duration","follow","labels"])$(key).onchange=()=>{
   pause();const previousDuration=state.duration;
   state[key]=key==="duration"?Number($(key).value):["follow","labels"].includes(key)?$(key).checked:$(key).value;

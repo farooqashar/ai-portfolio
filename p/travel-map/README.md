@@ -9,8 +9,10 @@ Static travel-map animation editor, inspired by mult.dev, not affiliated with it
 - Animate spherical great-circle paths with eased takeoff/landing, a rounded vector airplane, a bright trailing path and arrival pulses.
 - Show approximate per-leg miles in the itinerary, a live mileage counter and a mileage callout at each arrival.
 - Three map palettes, four transport symbols, city labels, 10–60 second route duration, landscape/portrait/square framing.
+- Video speed: 1×, 1.5×, 2×, 3× or 4× for both preview and downloaded video. It speeds up the route, globe finale and closing hold together. A 20-second route plus eight-second finale plays in 14 seconds at 2×, plus a short hold. Changing speed while playing keeps your position and continues playback.
 - Finish with an eight-second globe finale: zoom out and rotate once through all completed routes, including when the journey uses the flat map.
 - Automatic localStorage draft and JSON journey files for moving between browsers.
+- Speed is included in saved drafts and journey files; older journeys default to normal speed.
 - Canvas PNG or silent video using MediaRecorder (MP4 when supported, otherwise WebM). Recording takes the selected route duration, the eight-second globe finale and a short final hold. The timeline includes both scenes; scrubbing and export use the same deterministic animation. Backgrounding cancels export.
 
 Reduced-motion preferences suppress the finale's zoom/spin without overriding the user's saved Follow setting for the journey. Nothing autoplays.

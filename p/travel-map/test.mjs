@@ -1,14 +1,37 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {validateProject,distance,routeDistance,segmentAt,searchCities,sceneAt,playbackDuration,retimeProgress,formatMiles,smootherStep} from "./model.mjs";
-const sample={version:1,title:"A journey",stops:[{name:"New York",country:"United States",coords:[-74.006,40.7128]},{name:"London",country:"United Kingdom",coords:[-.1276,51.5072]}],theme:"midnight",format:"wide",transport:"plane",duration:20,view:"globe",follow:true,labels:true,preset:"blank"};
+import {SPEEDS,validateProject,distance,routeDistance,segmentAt,searchCities,sceneAt,playbackDuration,retimeProgress,formatMiles,smootherStep} from "./model.mjs";
+const sample={version:1,title:"A journey",stops:[{name:"New York",country:"United States",coords:[-74.006,40.7128]},{name:"London",country:"United Kingdom",coords:[-.1276,51.5072]}],theme:"midnight",format:"wide",transport:"plane",duration:20,speed:1,view:"globe",follow:true,labels:true,preset:"blank"};
 test("journey files round-trip without retaining untrusted extra properties",()=>{
   const clean=validateProject({...sample,script:"bad",stops:sample.stops.map(s=>({...s,html:"bad"}))});
   assert.deepEqual(clean,sample);assert.notEqual(clean.stops[0],sample.stops[0]);
 });
 test("invalid imported settings and coordinates cannot enter the renderer",()=>{
   for(const patch of [{version:2},{theme:"__proto__"},{format:"banana"},{duration:0},{transport:"rocket"},{follow:"true"},{stops:[{name:"Broken",country:"Test",coords:[Infinity,0]}]},{stops:[{name:"Outside Earth",country:"Test",coords:[181,0]}]},{stops:Array(61).fill(sample.stops[0])}])assert.throws(()=>validateProject({...sample,...patch}));
+});
+test("old journeys default to normal speed and only supported speeds survive import",()=>{
+  const {speed,...legacy}=sample;
+  assert.deepEqual(validateProject(legacy),sample);
+  for(const speed of SPEEDS){
+    const journey={...sample,speed};
+    assert.deepEqual(validateProject(JSON.parse(JSON.stringify(journey))),journey);
+  }
+  for(const speed of [null,0,-1,Infinity,NaN,"2",.5,5])assert.throws(()=>validateProject({...sample,speed}));
+});
+test("speed compresses the route and finale equally without losing their scene positions",()=>{
+  assert.equal(playbackDuration(20,2),14);
+  assert.equal(playbackDuration(10,4),4.5);
+  for(const duration of [10,20,30,60])for(const speed of SPEEDS){
+    const total=playbackDuration(duration,speed);
+    const midpoint=sceneAt(sample.stops,(duration/2/speed)/total,duration);
+    assert.equal(midpoint.phase,"route");
+    assert.ok(Math.abs(midpoint.routeProgress-.5)<1e-12);
+    const finale=sceneAt(sample.stops,((duration+4)/speed)/total,duration);
+    assert.equal(finale.phase,"finale");
+    const normal=sceneAt(sample.stops,(duration+4)/playbackDuration(duration),duration);
+    assert.ok(Math.abs(finale.orbit-normal.orbit)<1e-12);
+  }
 });
 test("great-circle distance takes the short path over the dateline",()=>{
   assert.ok(Math.abs(distance([179,0],[-179,0])-222.39)<1);assert.equal(distance([0,0],[0,0]),0);
