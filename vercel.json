@@ -1,3 +1,10 @@
 {
-  "trailingSlash": true
+  "trailingSlash": true,
+  "functions": {
+    "api/ask.js": {
+      "includeFiles": "projects.json",
+      "maxDuration": 30,
+      "supportsCancellation": true
+    }
+  }
 }
