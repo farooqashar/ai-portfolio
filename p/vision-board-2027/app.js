@@ -35,9 +35,9 @@ function announce(message) {
 function save() {
   if (savedTimer === undefined) return;
   clearTimeout(savedTimer);
-  savedTimer = undefined;
   try {
     localStorage.setItem(storageKey, serialize(board));
+    savedTimer = undefined;
   } catch {
     announce('This draft could not be saved in your browser. Download a PNG to keep it.');
   }
