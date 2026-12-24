@@ -135,14 +135,14 @@ function renderInspector() {
   $('piece-caption').value = card.caption;
   $('piece-category').value = card.category;
   $('piece-style').value = card.style;
-  $('tilt').value = card.rotation;
-  $('size').value = card.scale * 100;
   $('photo').value = '';
   $('remove-photo').hidden = !card.photo;
-  rangeLabels(card);
+  syncRanges(card);
 }
 
-function rangeLabels(card) {
+function syncRanges(card) {
+  $('tilt').value = card.rotation;
+  $('size').value = card.scale * 100;
   $('tilt-value').textContent = `${Math.round(card.rotation)}°`;
   $('size-value').textContent = `${Math.round(card.scale * 100)}%`;
 }
@@ -276,7 +276,7 @@ $('piece-style').addEventListener('change', (event) => {
 for (const [id, field, divisor] of [['tilt', 'rotation', 1], ['size', 'scale', 100]]) {
   $(id).addEventListener('input', (event) => {
     apply(updateCard(board, selected, { [field]: event.target.valueAsNumber / divisor }));
-    rangeLabels(board.cards.find((card) => card.id === selected));
+    syncRanges(board.cards.find((card) => card.id === selected));
   });
 }
 $('photo').addEventListener('change', (event) => {
