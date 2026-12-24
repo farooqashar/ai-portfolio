@@ -1552,6 +1552,23 @@
     "notes": "A static site with no server of its own: the browser reads MTA's TrainTime backend and public alerts feed directly and refreshes train positions every 10 seconds, carrying each train along its track between GPS fixes. TrainTime is not a documented public API, so it could change. Tracks and stations come from the LIRR's GTFS schedule data and the coastline from Census county outlines."
   },
   {
+    "id": "vision-board-2027",
+    "title": "2027 Vision Board Maker",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-24T04:30:24.895Z",
+    "summary": "Pin goals, photos, and mantras to a 2027 vision board, then download it as a phone wallpaper, poster, square, or desktop PNG.",
+    "builtWith": [
+      "JavaScript",
+      "Canvas",
+      "SVG"
+    ],
+    "url": "/p/vision-board-2027/",
+    "color": "#873D2E",
+    "glyph": "✦",
+    "notes": "A browser-only vision board studio with hand-built SVG illustrations, draggable cards, four paper themes, and high-resolution PNG export. Start with the illustrated demo or a blank board. Drafts and photos stay in your browser; there is no account or server."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
