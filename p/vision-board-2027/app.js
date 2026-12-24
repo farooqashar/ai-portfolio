@@ -164,10 +164,12 @@ function add(fields) {
 }
 
 function reset(withDemo) {
-  if (board.cards.length && !window.confirm('Replace this board? The current draft will be lost.')) return;
+  const target = newBoard(withDemo);
+  const content = (value) => JSON.stringify(value, (key, item) => key === 'id' ? undefined : item);
+  if (content(board) !== content(target) && !window.confirm('Replace this board? The current draft will be lost.')) return;
   generation++;
   selected = '';
-  apply(newBoard(withDemo));
+  apply(target);
   renderSetup();
   renderPieceList();
   renderInspector();
