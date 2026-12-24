@@ -268,7 +268,7 @@ $('layout').addEventListener('change', (event) => {
   renderInspector();
   announce(board.cards.length ? `${layouts[preset]} applied.` : 'Add a piece to use layouts.');
 });
-pieceList.addEventListener('change', (event) => select(event.target.value, true));
+pieceList.addEventListener('change', (event) => select(event.target.value));
 $('piece-style').addEventListener('change', (event) => {
   apply(updateCard(board, selected, { style: event.target.value }));
   renderInspector();
