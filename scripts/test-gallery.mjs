@@ -6,13 +6,15 @@ import vm from "node:vm";
 const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
-async function gallery(projects) {
+async function gallery(projects, hash = "") {
   const elements = new Map();
   const element = (id) => {
     if (!elements.has(id)) {
       elements.set(id, {
-        value: "", children: [],
+        value: "", children: [], dataset: {},
+        style: { setProperty() {} },
         addEventListener(event, handler) { this[event] = handler; },
+        showModal() { this.open = true; },
       });
     }
     return elements.get(id);
@@ -28,7 +30,7 @@ async function gallery(projects) {
       return { json: async () => projects };
     },
     window: { addEventListener() {} },
-    location: { hash: "" },
+    location: { hash },
     ResizeObserver: class { observe() {} },
     getComputedStyle: () => ({ gridTemplateColumns: "1fr" }),
   });
@@ -69,4 +71,25 @@ test("a gallery load failure still shows the existing error", async () => {
   assert.deepEqual(ids(), []);
   assert.equal(element("empty").hidden, false);
   assert.match(element("empty").textContent, /Projects couldn't load/);
+});
+
+test("local and external live projects open in a new tab", async () => {
+  for (const [kind, url, label] of [
+    ["Website", "/p/atlas/", "Visit site"],
+    ["Tool", "https://example.com/atlas", "Open it"],
+  ]) {
+    const { element } = await gallery([{ id: "atlas", title: "Atlas", kind, url }], "#atlas");
+    assert.equal(element("detail-actions").innerHTML,
+      `<a class="btn primary" href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+  }
+});
+
+test("projects without a live URL only offer the code link when available", async () => {
+  const project = { id: "atlas", title: "Atlas", kind: "Tool" };
+  const withoutLinks = await gallery([project], "#atlas");
+  assert.equal(withoutLinks.element("detail-actions").innerHTML, "");
+  const repo = "https://github.com/example/atlas";
+  const codeOnly = await gallery([{ ...project, repo }], "#atlas");
+  assert.equal(codeOnly.element("detail-actions").innerHTML,
+    `<a class="btn" href="${repo}" target="_blank" rel="noopener">View code</a>`);
 });
