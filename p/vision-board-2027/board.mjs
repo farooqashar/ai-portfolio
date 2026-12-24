@@ -143,7 +143,13 @@ export function duplicateCard(board, id) {
   const card = board.cards.find((item) => item.id === id);
   if (!card) return board;
   const { id: original, ...fields } = card;
-  return addCard(board, { ...fields, x: fields.x + 0.035, y: fields.y + 0.03 });
+  const dx = 0.035;
+  const dy = 0.03;
+  const next = addCard(board, { ...fields, x: card.x + dx, y: card.y + dy });
+  const copy = next.cards.at(-1);
+  return copy.x === card.x && copy.y === card.y
+    ? updateCard(next, copy.id, { x: card.x - dx, y: card.y - dy })
+    : next;
 }
 
 export function raiseCard(board, id) {

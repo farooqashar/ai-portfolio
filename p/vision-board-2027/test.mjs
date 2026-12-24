@@ -64,6 +64,16 @@ test('card helpers add, edit, duplicate, raise, and delete without mutating the 
   assert.deepEqual(removeCard(withGoal, 'missing'), withGoal);
 });
 
+test('duplicating a bottom-right card offsets the copy inward', () => {
+  const board = addCard(newBoard(false), { x: 1, y: 1, rotation: 15 });
+  const [original] = board.cards;
+  const [retained, copy] = duplicateCard(board, original.id).cards;
+  assert.deepEqual(retained, original);
+  assert.notEqual(copy.id, original.id);
+  assert.ok(copy.x < original.x);
+  assert.ok(copy.y < original.y);
+});
+
 test('draft storage round-trips edited and empty boards', () => {
   const board = { ...newBoard(), title: 'A new year', subtitle: '', theme: 'midnight', format: '1:1' };
   board.cards = arrange(board.cards, board.format, 'collage');
