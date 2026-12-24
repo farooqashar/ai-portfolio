@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Make a 2027 vision board from goals, photos and quotes, then take it with you as a phone wallpaper or print-ready PNG.">
+  <title>2027 Vision Board Maker · Future Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="back" href="/">← AI Portfolio</a>
+    <span class="wordmark"><span aria-hidden="true">✦</span> Future Studio</span>
+    <span class="edition">THE 2027 EDIT</span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span aria-hidden="true">◈</span> A LITTLE DIRECTION FOR THE YEAR AHEAD</p>
+        <h1 id="page-title">2027 Vision Board <em>Maker</em></h1>
+        <p class="tagline">Pin what matters, move things around, and make it yours.</p>
+      </div>
+      <button type="button" class="primary export" id="export"><span aria-hidden="true">↓</span> Download PNG</button>
+    </section>
+
+    <div class="studio">
+      <aside class="panel tools" aria-label="Board tools">
+        <div class="panel-title"><span>01 /</span><h2>Board setup</h2></div>
+        <div class="fields">
+          <label>Board title<input id="board-title" type="text"></label>
+          <label>Subtitle<input id="board-subtitle" type="text"></label>
+          <label>Format<select id="format"></select></label>
+          <div>
+            <label for="theme">Paper theme</label>
+            <div class="theme-field"><span id="theme-swatch" aria-hidden="true"></span><select id="theme"></select></div>
+          </div>
+          <div>
+            <label for="layout">Auto-arrange</label>
+            <select id="layout">
+              <option value="" selected disabled>Choose a layout…</option>
+            </select>
+          </div>
+        </div>
+        <div class="panel-title subhead"><span>02 /</span><h2>Add a piece</h2></div>
+        <div class="actions">
+          <button id="add-goal" type="button">+ Add Goal</button>
+          <button id="add-quote" type="button">+ Add Quote / Sticker</button>
+        </div>
+        <div class="reset-actions">
+          <button id="demo" type="button">Load Demo</button>
+          <button id="blank" type="button">Start Blank</button>
+        </div>
+      </aside>
+
+      <section class="workspace" aria-label="Board workspace">
+        <div class="workspace-bar">
+          <span><span aria-hidden="true">▦</span> YOUR BOARD</span>
+          <span id="dimensions"></span>
+        </div>
+        <div id="stage" class="stage">
+          <div id="sheet" class="sheet">
+            <canvas id="preview" aria-label="Vision board preview"></canvas>
+            <div id="pieces" class="pieces"></div>
+          </div>
+          <div id="empty" class="empty" hidden>
+            <span aria-hidden="true">✦</span>
+            <strong>A little space for what’s next.</strong>
+            <span>Add a goal or drop a photo to begin.</span>
+          </div>
+        </div>
+        <div class="workspace-footer">
+          <span id="count"></span>
+          <span>Drag pieces to move them · Drop an image to add it</span>
+        </div>
+      </section>
+
+      <aside class="panel inspector" aria-label="Piece editor">
+        <div class="panel-title"><span>03 /</span><h2>Edit piece</h2></div>
+        <label class="piece-picker">Select a piece<select id="piece-list"></select></label>
+        <div id="no-piece" class="no-piece">
+          <span aria-hidden="true">✳</span>
+          <p>Select a piece on the board to change its words, image, tilt, or style.</p>
+        </div>
+        <div id="piece-form" class="fields" hidden>
+          <label>Title<input id="piece-title" type="text"></label>
+          <label>Caption<textarea id="piece-caption" rows="2"></textarea></label>
+          <label>Category<input id="piece-category" type="text"></label>
+          <label>Card style<select id="piece-style"></select></label>
+          <div class="ranges">
+            <label>Tilt <output id="tilt-value" for="tilt"></output><input id="tilt" type="range" min="-35" max="35" step="1"></label>
+            <label>Size <output id="size-value" for="size"></output><input id="size" type="range" min="1" max="85" step="0.1"></label>
+          </div>
+          <div class="actions">
+            <label for="photo" class="file-label">Upload photo</label>
+            <input id="photo" class="visually-hidden" type="file" accept="image/*">
+            <button id="remove-photo" type="button" hidden>Remove photo</button>
+          </div>
+          <div class="piece-actions">
+            <button id="duplicate" type="button">Duplicate</button>
+            <button id="delete" type="button">Delete</button>
+          </div>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </aside>
+    </div>
+    <footer>Made here, kept here. Your draft and photos stay in this browser.</footer>
+  </main>
+
+  <dialog id="goal-dialog" aria-labelledby="goal-heading">
+    <form method="dialog" id="goal-form">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">MAKE IT YOURS</p><h2 id="goal-heading">Add a goal</h2></div>
+        <button id="close-goal" type="button" aria-label="Close goal dialog">×</button>
+      </div>
+      <label>Write your own<input id="custom-goal" type="text" placeholder="What are you working toward?" required autofocus></label>
+      <button type="submit" class="primary">Add to board</button>
+      <p class="eyebrow starter-label">OR PICK A 2027 STARTER</p>
+      <div class="starter-list" id="starters"></div>
+    </form>
+  </dialog>
+</body>
+</html>
