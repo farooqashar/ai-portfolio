@@ -65,7 +65,7 @@ if (src) {
   if (!hasWidget) {
     html = insert(
       "<!-- Feedback widget (github.com/farooqashar/feedback-relay) -->\n" +
-        `<script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · ${esc(title)}" defer></script>\n`
+        `<script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · ${esc(title)}" data-bottom="58" defer></script>\n`
     );
   }
   // Use the gallery's tab icon, unless the page already sets its own
