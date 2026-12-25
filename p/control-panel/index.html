@@ -21,7 +21,6 @@
     :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
     .name { margin: clamp(32px, 6vw, 60px) 0 0; font-weight: 600; color: var(--muted); }
     h1 { margin: 10px 0 0; font-size: clamp(2.3rem, 6.5vw, 4.4rem); line-height: .98; font-weight: 800; letter-spacing: -.02em; font-variation-settings: "opsz" 96, "wdth" 75; text-wrap: balance; }
-    h1:focus { outline: none; }
     .sum { margin: 16px 0 0; color: var(--muted); max-width: 62ch; }
     .practice { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 26px 0 0; padding: 12px 18px; border-radius: 14px; background: var(--note); }
     .practice p { margin: 0; flex: 1 1 300px; }
@@ -45,10 +44,11 @@
     details ul { margin: 6px 0 4px; padding-left: 18px; font-size: .95rem; }
     details li { margin: 5px 0; } details a { font-weight: 400; }
     .sites { display: grid; grid-template-columns: repeat(auto-fill, minmax(26px, 1fr)); gap: 6px; padding: 18px 20px; }
-    .sites a { aspect-ratio: 1; border-radius: 6px; background: var(--up); }
-    .sites a:hover { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink); }
-    .sites a.down { background: var(--down); border-radius: 50%; }
-    .sites a.blocked { background: transparent; border: 3px solid var(--muted); }
+    .sites > a { aspect-ratio: 1; border-radius: 6px; background: var(--up); }
+    .sites > a:hover, .sites > a.picked { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink); }
+    .sites > a.down { background: var(--down); border-radius: 50%; }
+    .sites > a.blocked { background: transparent; border: 3px solid var(--muted); }
+    .which a { display: inline-block; padding: 8px 0; color: var(--ink); font-weight: 600; }
     .which { grid-column: 1 / -1; margin: 6px 0 0; min-height: 3em; font-size: .92rem; color: var(--muted); }
     .under { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .tag { display: inline-block; margin-left: 6px; padding: 1px 9px; border-radius: 999px; background: var(--note); color: var(--ink); font-size: .8rem; font-weight: 600; vertical-align: 2px; letter-spacing: 0; }
@@ -96,7 +96,7 @@
       return `${plural(Math.round(min / 1440), "day")} ago`;
     }
 
-    let real, live, checks, state, run = 0;
+    let real, live, checks, state, picked = null, run = 0;
     const fresh = () => ({ gone: new Set(), busy: new Set(), shipped: [], outage: null, fixing: false, renewed: new Set(), touched: false });
 
     async function json(url, opts) {
@@ -121,6 +121,11 @@
 
     const isDown = (s) => s.state === "down" || s.id === state.outage;
     const openNow = () => real.open.filter((i) => !state.gone.has(i.id));
+    const siteText = (s) => `${s.name}: ${isDown(s) ? "down" : s.state === "blocked" ? "online, but blocks checks" : `up, answered in ${s.ms.toLocaleString("en-US")} ms`}`;
+    function pickedText() {
+      const s = checks.sites.find((x) => x.id === picked);
+      return s ? `${esc(siteText(s))}<br><a href="${esc(s.url)}">Open ${esc(s.name)}</a>` : "";
+    }
     const btn = (act, id, label, { go = false, busy = false, name = "" } = {}) =>
       `<button data-act="${act}" data-id="${esc(id)}"${go ? ' class="go"' : ""}${busy ? ' aria-disabled="true"' : ""}${name ? ` aria-label="${esc(`${label}: ${name}`)}"` : ""}>${label}</button>`;
 
@@ -163,9 +168,9 @@
       $("side").innerHTML = `
         <h2>Sites</h2>
         ${checks ? `<div class="card sites">${checks.sites.map((s) => {
-          const label = `${s.name}: ${isDown(s) ? "down" : s.state === "blocked" ? "online, but blocks checks" : `up, answered in ${s.ms.toLocaleString("en-US")} ms`}`;
-          return `<a class="${isDown(s) ? "down" : s.state}" href="${esc(s.url)}" aria-label="${esc(label)}" data-label="${esc(label)}"></a>`;
-        }).join("")}<p class="which" id="which" aria-hidden="true">Each square is one site. Checked ${ago(checks.updated)}.</p></div>
+          const label = siteText(s);
+          return `<a class="${isDown(s) ? "down" : s.state}${s.id === picked ? " picked" : ""}" data-site="${esc(s.id)}" href="${esc(s.url)}" aria-label="${esc(label)}" data-label="${esc(label)}"></a>`;
+        }).join("")}<p class="which" id="which">${pickedText() || `Each square is one site. Checked ${ago(checks.updated)}.`}</p></div>
         <p class="under">${state.outage ? "" : btn("break", "", "Fake an outage")}<a href="/p/status/">See the full status page</a></p>` : `<p class="empty">The site checks didn't load. <a href="/p/status/">Try the status page</a>.</p>`}
         <h2>Expiring<span class="tag">Sample dates</span></h2>
         ${dates.length ? `<ul class="card">${dates.map((s) => `<li class="row"><div>${esc(s.name)}<span class="meta${s.days <= 14 ? " soon" : ""}">In ${plural(s.days, "day")}</span></div>${btn("renew", s.id, "Renew", { name: s.name })}</li>`).join("")}</ul>` : '<p class="empty">Nothing is expiring.</p>'}`;
@@ -173,42 +178,52 @@
       for (const d of document.querySelectorAll("details")) d.open = opened.includes(d.dataset.repo);
     }
 
-    // Redrawing replaces the buttons, so put keyboard focus back where it was, or on the headline if that button is gone
-    function update(act, id, message) {
-      const had = act && document.activeElement?.dataset?.act === act && document.activeElement.dataset.id === id;
+    // Redrawing replaces everything in the columns, so put keyboard focus back on the same control.
+    // If that control is gone, use the next one like it, then the headline.
+    const keyOf = (el) => el.dataset.act ? `${el.dataset.act} ${el.dataset.id}` : el.tagName === "SUMMARY" ? `summary ${el.parentElement.dataset.repo}` : `${el.dataset.site || ""} ${el.href}`;
+    function update(message) {
+      const el = document.activeElement, had = $("cols").contains(el);
+      const key = had && keyOf(el), act = had && el.dataset.act, keyboard = had && el.matches(":focus-visible");
+      const alike = () => [...document.querySelectorAll(`#cols button[data-act="${act}"]`)];
+      const at = act ? alike().indexOf(el) : -1;
       render();
-      if (had) ([...document.querySelectorAll(`button[data-act="${act}"]`)].find((b) => b.dataset.id === id) || $("headline")).focus({ preventScroll: true });
+      if (had) {
+        const same = [...$("cols").querySelectorAll("a, button, summary")].find((x) => keyOf(x) === key);
+        const next = act ? alike()[at] || alike().at(-1) : null;
+        // A mouse user shouldn't be scrolled away from where they clicked
+        (same || next || $("headline")).focus({ preventScroll: Boolean(same) || !keyboard });
+      }
       if (message) $("say").textContent = message;
     }
     // Ignore a step that was still waiting when Start over was pressed
     const later = (ms, fn) => { const r = run; setTimeout(() => r === run && fn(), ms); };
 
-    function merge(act, key, items, title) {
+    function merge(key, items, title) {
       state.busy.add(key);
-      update(act, key, `Merging ${title}`);
+      update(`Merging ${title}`);
       later(900, () => {
         for (const i of items) state.gone.add(i.id);
         state.busy.delete(key);
         const entry = { repo: items[0].repo, title: items.length === 1 ? items[0].title : title, count: items.length, live: false };
         state.shipped.push(entry);
-        update(act, key, `Merged ${title}. Deploying.`);
-        later(2600, () => { entry.live = true; update(null, null, `${items[0].repo} deployed.`); });
+        update(`Merged ${title}. Deploying.`);
+        later(2600, () => { entry.live = true; update(`${items[0].repo} deployed.`); });
       });
     }
     const actions = {
-      merge(id) { const i = real.open.find((x) => x.id === id); merge("merge", id, [i], i.title); },
-      mergeRepo(repo) { const list = openNow().filter((i) => i.repo === repo && i.from === "deps"); merge("mergeRepo", repo, list, plural(list.length, "dependency update")); },
-      renew(id) { state.renewed.add(id); update("renew", id, "Renewed."); },
-      break(id) {
+      merge(id) { const i = real.open.find((x) => x.id === id); merge(id, [i], i.title); },
+      mergeRepo(repo) { const list = openNow().filter((i) => i.repo === repo && i.from === "deps"); merge(repo, list, plural(list.length, "dependency update")); },
+      renew(id) { state.renewed.add(id); update("Renewed."); },
+      break() {
         const up = checks.sites.filter((s) => s.state === "up" && s.group === "sites");
         state.outage = up[Math.floor(Math.random() * up.length)].id;
-        update("break", id, "A practice outage started.");
+        update("A practice outage started.");
         $("headline").scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       },
       restart(id) {
         state.fixing = true;
-        update("restart", id, "Restarting");
-        later(1800, () => { state.outage = null; state.fixing = false; update("restart", id, "Back up."); });
+        update("Restarting");
+        later(1800, () => { state.outage = null; state.fixing = false; update("Back up."); });
       },
     };
     document.addEventListener("click", (e) => {
@@ -217,10 +232,19 @@
       state.touched = true;
       actions[b.dataset.act](b.dataset.id);
     });
-    $("reset").addEventListener("click", () => { run++; state = fresh(); render(); $("headline").focus({ preventScroll: true }); $("say").textContent = "Back to the real data."; });
+    $("reset").addEventListener("click", () => { run++; state = fresh(); picked = null; render(); $("headline").focus({ preventScroll: true }); $("say").textContent = "Back to the real data."; });
     for (const type of ["mouseover", "focusin"]) document.addEventListener(type, (e) => {
-      const a = e.target.closest?.(".sites a");
-      if (a) $("which").textContent = a.dataset.label;
+      const a = e.target.closest?.("[data-site]");
+      if (a && !picked) $("which").textContent = a.dataset.label;
+    });
+    // Touchscreens have no hover, so the first tap on a square names the site and a second one opens it
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-site]");
+      const touch = e.pointerType === "touch" || (e.detail > 0 && matchMedia("(hover: none)").matches);
+      if (!a || !touch || a.dataset.site === picked) return;
+      e.preventDefault();
+      picked = a.dataset.site;
+      update(a.dataset.label);
     });
 
     const [panel, status] = await Promise.allSettled([loadPanel(), json(STATUS, { cache: "no-cache" })]);
