@@ -63,9 +63,16 @@ function bars(el, rows, max) {
     </div>`).join("");
 }
 
+function fitWidth(el, draw) {
+  let width = 0;
+  const redraw = () => { if (el.clientWidth !== width) draw((width = el.clientWidth)); };
+  redraw();
+  new ResizeObserver(redraw).observe(el);
+}
+
 /* ---------- ChatGPT growth ---------- */
-{
-  const W = $("wau").clientWidth, H = 300, first = monthIndex(D.CHATGPT_WAU[0][0]), last = monthIndex(D.CHATGPT_WAU.at(-1)[0]);
+fitWidth($("wau"), (W) => {
+  const H = 300, first = monthIndex(D.CHATGPT_WAU[0][0]), last = monthIndex(D.CHATGPT_WAU.at(-1)[0]);
   const x = linearScale(first, last, 50, W - 30), y = linearScale(0, 1300, H - 30, 15);
   const pts = D.CHATGPT_WAU.map(([m, v]) => [x(monthIndex(m)), y(v), m, v]);
   const line = pts.map(([a, b], i) => `${i ? "L" : "M"}${a},${b}`).join("");
@@ -77,10 +84,9 @@ function bars(el, rows, max) {
     ${grid}${years}<path d="${line}L${pts.at(-1)[0]},${y(0)}L${pts[0][0]},${y(0)}Z" fill="url(#fade)"/>
     <path d="${line}" class="line" style="stroke:#10c8a0"/>
     ${pts.map(([a, b, m, v]) => `<circle cx="${a}" cy="${b}" r="7" class="dot" fill="#10c8a0" tabindex="0" data-tip="${name(m)}: ${formatNumber(v)} million weekly users"/>`).join("")}`);
-  const show = (e) => { if (e.target.dataset.tip) $("wau-readout").textContent = e.target.dataset.tip; };
-  ["pointerover", "focusin", "click"].forEach((t) => $("wau").addEventListener(t, show));
-  $("wau-readout").textContent = "September 2026: 1,200 million weekly users";
-}
+});
+["pointerover", "focusin", "click"].forEach((t) => $("wau").addEventListener(t, (e) => { if (e.target.dataset.tip) $("wau-readout").textContent = e.target.dataset.tip; }));
+$("wau-readout").textContent = "September 2026: 1,200 million weekly users";
 
 /* ---------- adoption ---------- */
 $("waffle").innerHTML = Array.from({ length: 100 }, (_, i) => `<i${i < Math.round(D.DIFFUSION.world) ? ' class="on"' : ""}></i>`).join("");
@@ -110,18 +116,25 @@ toggle($("pew-toggle"), Object.keys(D.PEW).map((y) => [y, y]), (year) => {
   const months = D.SHARE_MONTHS.map(monthIndex);
   const names = D.SHARE_MONTHS.map((m) => new Date(`${m}-15`).toLocaleDateString("en-US", { month: "short" }));
   const full = names.map((n, i) => `${n} ’${D.SHARE_MONTHS[i].slice(2, 4)}`);
-  const W = $("share").clientWidth, H = 320, y = linearScale(0, 70, H - 30, 10);
-  const scale = linearScale(months[0], months.at(-1), 50, W - 30), x = (i) => scale(months[i]);
-  let next = Infinity;
-  const ticks = names.map((_, i) => i).reverse().filter((i) => next - x(i) >= 30 && (next = x(i), true));
-  const grid = [0, 20, 40, 60].map((v) => `<line x1="50" x2="${W - 30}" y1="${y(v)}" y2="${y(v)}" class="gridline"/>${text(42, y(v) + 4, `${v}%`, "end")}`).join("");
-  const series = D.SHARE.map((s) => `<g data-name="${s.name}">
-    <path class="line" style="stroke:${s.color}" d="${s.values.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join("")}"/>
-    ${s.values.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${s.color}"/>`).join("")}</g>`).join("");
-  const edge = (i) => (i <= 0 ? 0 : i >= months.length ? W : (x(i - 1) + x(i)) / 2);
-  const hits = full.map((m, i) => `<rect x="${edge(i)}" y="0" width="${edge(i + 1) - edge(i)}" height="${H}" fill="transparent" data-i="${i}" tabindex="0" aria-label="${m}"/>`).join("");
-  $("share").innerHTML = svg(W, H, "Traffic share of AI assistants: ChatGPT fell from 66% to 55.6% while Claude rose from 2% to 13.2%",
-    grid + ticks.map((i) => text(x(i), H - 8, i ? names[i] : full[i])).join("") + series + hits);
+  let picked = null;
+  const highlight = () => $("share").querySelectorAll("g").forEach((g) => g.classList.toggle("dim", picked !== null && g.dataset.name !== picked));
+
+  fitWidth($("share"), (W) => {
+    const H = 320, y = linearScale(0, 70, H - 30, 10);
+    const scale = linearScale(months[0], months.at(-1), 50, W - 30), x = (i) => scale(months[i]);
+    let next = Infinity;
+    const ticks = names.map((_, i) => i).reverse().filter((i) => next - x(i) >= 30 && (next = x(i), true));
+    const grid = [0, 20, 40, 60].map((v) => `<line x1="50" x2="${W - 30}" y1="${y(v)}" y2="${y(v)}" class="gridline"/>${text(42, y(v) + 4, `${v}%`, "end")}`).join("");
+    const series = D.SHARE.map((s) => `<g data-name="${s.name}">
+      <path class="line" style="stroke:${s.color}" d="${s.values.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join("")}"/>
+      ${s.values.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${s.color}"/>`).join("")}</g>`).join("");
+    const edge = (i) => (i <= 0 ? 0 : i >= months.length ? W : (x(i - 1) + x(i)) / 2);
+    const hits = full.map((m, i) => `<rect x="${edge(i)}" y="0" width="${edge(i + 1) - edge(i)}" height="${H}" fill="transparent" data-i="${i}" tabindex="0" aria-label="${m}"/>`).join("");
+    $("share").innerHTML = svg(W, H, "Traffic share of AI assistants: ChatGPT fell from 66% to 55.6% while Claude rose from 2% to 13.2%",
+      grid + ticks.map((i) => text(x(i), H - 8, i ? names[i] : full[i])).join("") + series + hits);
+    highlight();
+  });
+
   const read = (i) => { $("share-readout").textContent = `${full[i]}: ${D.SHARE.map((s) => `${s.name} ${s.values[i]}%`).join(" · ")}`; };
   ["pointerover", "focusin", "click"].forEach((t) => $("share").addEventListener(t, (e) => { if (e.target.dataset.i) read(+e.target.dataset.i); }));
   read(months.length - 1);
@@ -132,7 +145,8 @@ toggle($("pew-toggle"), Object.keys(D.PEW).map((y) => [y, y]), (year) => {
     if (!button) return;
     const on = button.getAttribute("aria-pressed") !== "true";
     $("share-legend").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(on && b === button)));
-    $("share").querySelectorAll("g").forEach((g) => g.classList.toggle("dim", on && g.dataset.name !== button.dataset.name));
+    picked = on ? button.dataset.name : null;
+    highlight();
   });
 }
 
