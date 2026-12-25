@@ -235,7 +235,11 @@
     $("reset").addEventListener("click", () => { run++; state = fresh(); picked = null; render(); $("headline").focus({ preventScroll: true }); $("say").textContent = "Back to the real data."; });
     for (const type of ["mouseover", "focusin"]) document.addEventListener(type, (e) => {
       const a = e.target.closest?.("[data-site]");
-      if (a && !picked) $("which").textContent = a.dataset.label;
+      if (!a || a.dataset.site === picked) return;
+      // Pointing at another square replaces a tapped one
+      document.querySelector(".picked")?.classList.remove("picked");
+      picked = null;
+      $("which").textContent = a.dataset.label;
     });
     // Touchscreens have no hover, so the first tap on a square names the site and a second one opens it
     document.addEventListener("click", (e) => {
