@@ -161,15 +161,22 @@ columns($("energy"), "Data centre electricity in TWh", [["2025", 485], ["2030 (p
 
 bars($("capex"), D.CAPEX.map(([c, lo, hi]) => [c, hi, lo === hi ? `~$${lo}B` : `$${lo}–${hi}B`]), 220);
 
-$("gartner").innerHTML = D.GARTNER.map(([name, a, b]) => `
+const isSmall = ([, , b]) => b < 100;
+const largest = (rows) => Math.max(...rows.flatMap(([, a, b]) => [a, b]));
+const bigMax = largest(D.GARTNER), smallMax = largest(D.GARTNER.filter(isSmall));
+$("gartner").innerHTML = D.GARTNER.map((row, i) => {
+  const [name, a, b] = row, max = isSmall(row) ? smallMax : bigMax;
+  const zoom = isSmall(row) && !isSmall(D.GARTNER[i - 1]) ? `<p class="note">Smaller categories, bars zoomed ${Math.round(bigMax / smallMax)}×</p>` : "";
+  return `${zoom}
   <div class="bar-row">
     <span class="bar-label">${name}</span>
     <span class="bar-pair">
-      <span class="bar-track"><span class="bar-fill y25" style="--w:${(a / 1484.4) * 100}%"></span></span>
-      <span class="bar-track"><span class="bar-fill" style="--w:${(b / 1484.4) * 100}%"></span></span>
+      <span class="bar-track"><span class="bar-fill y25" style="--w:${(a / max) * 100}%"></span></span>
+      <span class="bar-track"><span class="bar-fill" style="--w:${(b / max) * 100}%"></span></span>
     </span>
     <span class="bar-value"><small>${formatNumber(a, 1)}</small>${formatNumber(b, 1)}</span>
-  </div>`).join("");
+  </div>`;
+}).join("");
 
 bars($("vc"), D.VC.map((v) => [v.q, v.total, `$${v.total}B · AI ${v.label}`]), 300);
 
