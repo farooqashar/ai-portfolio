@@ -1591,7 +1591,7 @@
     "kind": "Website",
     "year": 2026,
     "addedAt": "2026-12-25T21:21:00.000Z",
-    "summary": "Which of my public projects are up right now, with 90 days of history for each one. Checked automatically about every 15 minutes.",
+    "summary": "Which of my public projects were up at the last daily check, with up to 90 days of history for each one.",
     "builtWith": [
       "Claude",
       "GitHub Actions"
@@ -1600,7 +1600,7 @@
     "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/status",
     "color": "#0F7B8A",
     "glyph": "✓",
-    "notes": "A GitHub Actions job opens every site in this gallery on a schedule and saves the results to a separate branch, and this static page reads them. A site only counts as down after three failed tries in a row. New projects are monitored automatically, because the list comes from the same file that builds the gallery."
+    "notes": "A GitHub Actions job opens every site in this gallery once a day and saves the results to a separate branch, and this static page reads them. A site only counts as down after three failed tries in a row. New projects are monitored automatically, because the list comes from the same file that builds the gallery."
   },
   {
     "id": "this-site",

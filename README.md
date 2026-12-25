@@ -113,7 +113,7 @@ The repo is a Vercel project with no framework and no build command, deploying f
 
 ## Status page
 
-[`/p/status/`](https://ai.asharfarooq.xyz/p/status/) shows which sites are up. `.github/workflows/status.yml` runs `p/status/check.mjs` about every 15 minutes, checks every `url` in `projects.json` (plus the main site) and saves the results to the `status-data` branch. That branch holds one commit that is replaced each time, and its own `vercel.json` stops Vercel from building it. Don't merge or delete it: it holds the history.
+[`/p/status/`](https://ai.asharfarooq.xyz/p/status/) shows which sites were up at the last check. `.github/workflows/status.yml` runs `p/status/check.mjs` once a day and after changes to `projects.json`. It checks every `url` in `projects.json` (plus the main site) and saves the results to the `status-data` branch. That branch holds one commit that is replaced each time, and its own `vercel.json` stops Vercel from building it. Don't merge or delete it: it holds the history. For a check right away, run **Status checks** from the Actions tab.
 
 GitHub pauses scheduled workflows in a public repo after 60 days without activity. If the page says checks are running late, re-enable **Status checks** in the Actions tab.
 

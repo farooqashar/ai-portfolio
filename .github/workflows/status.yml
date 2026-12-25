@@ -2,10 +2,10 @@ name: Status checks
 
 # Checks every site in projects.json for the status page (p/status/). Results go
 # to the status-data branch as a single commit, so main's history stays clean and
-# Vercel doesn't redeploy the site after every round.
+# Vercel doesn't redeploy the site after every check.
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "17 13 * * *" # 8:17 am in New York (9:17 in summer)
   workflow_dispatch:
   push:
     branches: [main]

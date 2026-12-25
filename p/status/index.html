@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Status of Ashar Farooq's sites</title>
-  <meta name="description" content="Which of Ashar Farooq's public projects are up right now, checked automatically.">
+  <meta name="description" content="Which of Ashar Farooq's public projects were up at the last daily check.">
   <link rel="icon" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +61,7 @@
   <a class="home-link" href="/">More things I made with AI</a>
   <script>
     const DATA = "https://raw.githubusercontent.com/farooqashar/ai-portfolio/status-data/status.json";
-    const DAYS = 90, LATE_MIN = 90;
+    const DAYS = 90, LATE_HOURS = 36;
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
     const date = (d, opts = {}) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", ...opts });
@@ -101,10 +101,9 @@
 
     function render({ updated, started, sites }) {
       const down = sites.filter((s) => s.state === "down");
-      const late = Date.now() - new Date(updated) > LATE_MIN * 6e4;
-      const [is, are] = late ? ["was", "were"] : ["is", "are"];
-      headline.textContent = !down.length ? `Everything ${is} up` : down.length === 1 ? `${down[0].name} ${is} down` : `${down.length} sites ${are} down`;
-      checked.textContent = `${plural(sites.length, "site")}, last checked ${ago(updated)}.`;
+      const late = Date.now() - new Date(updated) > LATE_HOURS * 36e5;
+      headline.textContent = !down.length ? "Everything was up" : down.length === 1 ? `${down[0].name} was down` : `${down.length} sites were down`;
+      checked.textContent = `${plural(sites.length, "site")}, checked ${ago(updated)}. Checks run once a day.`;
       const list = (id, title) => {
         // Anything that's down goes first
         const items = sites.filter((s) => s.group === id).sort((a, b) => (b.state === "down") - (a.state === "down"));
@@ -114,8 +113,8 @@
         ${late ? '<p class="late">New checks are running late, so this may be out of date.</p>' : ""}
         ${list("sites", "Sites")}
         ${list("pages", "Pages on this portfolio")}
-        <p class="key"><span><i style="background:var(--up)"></i>Up all day</span><span><i style="background:var(--part)"></i>Down for part of the day</span><span><i style="background:var(--down)"></i>Down all day</span><span><i style="background:var(--none)"></i>No checks</span></p>
-        <footer>GitHub Actions opens each site about every 15 minutes and marks it down only after three failed tries. It checks that a page loads, not that every feature on it works. Each bar is one day. Percentages count checks since ${date(started, { year: "numeric" })}, up to ${DAYS} days back.</footer>`;
+        <p class="key"><span><i style="background:var(--up)"></i>Up</span><span><i style="background:var(--part)"></i>Down in some checks that day</span><span><i style="background:var(--down)"></i>Down</span><span><i style="background:var(--none)"></i>No checks</span></p>
+        <footer>GitHub Actions opens each site once a day and marks it down only after three failed tries. An outage between checks won't show up here. It checks that a page loads, not that every feature on it works. Each bar is one day. Percentages count checks since ${date(started, { year: "numeric" })}, up to ${DAYS} days back.</footer>`;
     }
 
     async function load() {
@@ -134,7 +133,6 @@
       }
     }
     load();
-    setInterval(load, 5 * 6e4);
   </script>
   <!-- Feedback widget (github.com/farooqashar/feedback-relay) -->
   <script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · Status" defer></script>
