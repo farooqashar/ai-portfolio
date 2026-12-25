@@ -1569,6 +1569,23 @@
     "notes": "A browser-only vision board studio with hand-built SVG illustrations, draggable cards, four paper themes, and high-resolution PNG export. Start with the illustrated demo or a blank board. Drafts and photos stay in your browser; there is no account or server."
   },
   {
+    "id": "control-panel",
+    "title": "Control Panel",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-25T22:30:00.000Z",
+    "summary": "Open pull requests, recent merges and site checks across my public projects in one place, with practice buttons to merge, restart and renew.",
+    "builtWith": [
+      "Claude",
+      "GitHub API"
+    ],
+    "url": "/p/control-panel/",
+    "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/control-panel",
+    "color": "#8A3B12",
+    "glyph": "⌘",
+    "notes": "A front-end version of the private dashboard I'd want for running my projects. The pull requests load live from GitHub's public API and the site checks come from my status page. The buttons only change the page, so anyone can try them, and the expiry dates are made up. If GitHub doesn't answer, it shows a saved copy."
+  },
+  {
     "id": "open-source",
     "title": "Open Source Contributions",
     "kind": "Website",

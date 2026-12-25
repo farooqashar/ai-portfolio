@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control panel for Ashar Farooq's projects</title>
+  <meta name="description" content="Open pull requests, recent merges and site checks across Ashar Farooq's public projects, with buttons you can safely try.">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light dark; --fog:#E6E9EE; --paper:#fff; --ink:#15192B; --muted:#565D72; --focus:#3A2FE0; --act:#3A2FE0; --on:#fff; --line:#CDD2DB; --up:#1F8A5B; --warn:#8A5A00; --down:#C8322B; --note:#FBEFCB; }
+    @media (prefers-color-scheme: dark) { :root { --fog:#14172A; --paper:#1E2238; --ink:#EDEFF5; --muted:#A3A9BD; --focus:#9D96FF; --act:#9D96FF; --on:#14172A; --line:#333954; --up:#3FBF85; --warn:#E8B03A; --down:#FF6F66; --note:#3A3320; } }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--fog); color: var(--ink); font: 1.0625rem/1.5 "Bricolage Grotesque", system-ui, sans-serif; }
+    .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; padding-bottom: 130px; }
+    a { color: inherit; text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+    .name { margin: clamp(32px, 6vw, 60px) 0 0; font-weight: 600; color: var(--muted); }
+    h1 { margin: 10px 0 0; font-size: clamp(2.3rem, 6.5vw, 4.4rem); line-height: .98; font-weight: 800; letter-spacing: -.02em; font-variation-settings: "opsz" 96, "wdth" 75; text-wrap: balance; }
+    .sum { margin: 16px 0 0; color: var(--muted); max-width: 62ch; }
+    .practice { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 26px 0 0; padding: 12px 18px; border-radius: 14px; background: var(--note); }
+    .practice p { margin: 0; flex: 1 1 300px; }
+    .cols { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
+    h2 { margin: 40px 0 12px; font-size: 1.35rem; line-height: 1.2; font-weight: 800; }
+    .card { list-style: none; margin: 0; padding: 4px 20px; background: var(--paper); border-radius: 18px; }
+    .card > li { padding: 13px 0; }
+    .card > li + li { border-top: 1px solid var(--line); }
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; }
+    .row a { font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+    .row a:hover { text-decoration: underline; }
+    .meta { display: block; color: var(--muted); font-size: .9rem; line-height: 1.4; overflow-wrap: anywhere; }
+    .bad { color: var(--down); font-weight: 600; } .soon { color: var(--warn); font-weight: 600; } .good { color: var(--up); font-weight: 600; }
+    button { font: 600 .95rem/1 "Bricolage Grotesque", system-ui, sans-serif; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; white-space: nowrap; }
+    button:hover { background: var(--ink); color: var(--fog); }
+    button.go { background: var(--act); border-color: var(--act); color: var(--on); }
+    button.go:hover { filter: brightness(1.12); }
+    button[aria-disabled="true"] { opacity: .6; cursor: default; }
+    details { grid-column: 1 / -1; }
+    summary { cursor: pointer; width: fit-content; color: var(--muted); font-size: .9rem; padding: 4px 0; }
+    details ul { margin: 6px 0 4px; padding-left: 18px; font-size: .95rem; }
+    details li { margin: 5px 0; } details a { font-weight: 400; }
+    .sites { display: grid; grid-template-columns: repeat(auto-fill, minmax(26px, 1fr)); gap: 6px; padding: 18px 20px; }
+    .sites > a { aspect-ratio: 1; border-radius: 6px; background: var(--up); }
+    .sites > a:hover, .sites > a.picked { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink); }
+    .sites > a.down { background: var(--down); border-radius: 50%; }
+    .sites > a.blocked { background: transparent; border: 3px solid var(--muted); }
+    .which a { display: inline-block; padding: 8px 0; color: var(--ink); font-weight: 600; }
+    .which { grid-column: 1 / -1; margin: 6px 0 0; min-height: 3em; font-size: .92rem; color: var(--muted); }
+    .under { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .tag { display: inline-block; margin-left: 6px; padding: 1px 9px; border-radius: 999px; background: var(--note); color: var(--ink); font-size: .8rem; font-weight: 600; vertical-align: 2px; letter-spacing: 0; }
+    .empty { margin: 0; padding: 16px 20px; background: var(--paper); border-radius: 18px; color: var(--muted); }
+    footer { margin-top: 40px; color: var(--muted); font-size: .95rem; max-width: 68ch; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .home-link { position: fixed; right: 16px; bottom: 16px; z-index: 9999; padding: 8px 14px; border-radius: 999px; background: #15192B; color: #fff; font: 600 14px/1 system-ui, sans-serif; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+    @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 480px) { .card { padding: 2px 16px; } .sites { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="name">Control panel for Ashar Farooq's projects</p>
+    <h1 id="headline" tabindex="-1">Loading from GitHub</h1>
+    <p class="sum" id="sum"></p>
+    <div class="practice" id="practice" hidden>
+      <p><strong>The buttons are for practice.</strong> They change what you see here and nothing on GitHub or my sites.</p>
+      <button id="reset" hidden>Start over</button>
+    </div>
+    <div class="cols" id="cols" hidden>
+      <div id="queue"></div>
+      <div id="side"></div>
+    </div>
+    <footer id="foot" hidden></footer>
+    <noscript><p>This page needs JavaScript to load the projects.</p></noscript>
+    <p class="sr" id="say" role="status"></p>
+  </main>
+  <a class="home-link" href="/">More things I made with AI</a>
+  <script type="module">
+    import { byRepo, MERGED_URL, OPEN_URL, toPanel } from "./data.mjs";
+
+    const STATUS = "https://raw.githubusercontent.com/farooqashar/ai-portfolio/status-data/status.json";
+    // Made-up examples: the real dates sit behind account logins
+    const SAMPLES = [{ id: "trial", name: "Cloud free trial", days: 4 }, { id: "token", name: "Deploy token", days: 19 }, { id: "domain", name: "Domain name", days: 106 }];
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const plural = (n, one, many = `${one}s`) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
+    const day = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    function ago(iso) {
+      const min = Math.max(0, Math.round((Date.now() - new Date(iso)) / 6e4));
+      if (min < 1) return "just now";
+      if (min < 60) return `${plural(min, "minute")} ago`;
+      if (min < 2880) return `${plural(Math.round(min / 60), "hour")} ago`;
+      return `${plural(Math.round(min / 1440), "day")} ago`;
+    }
+
+    let real, live, checks, state, picked = null, run = 0;
+    const fresh = () => ({ gone: new Set(), busy: new Set(), shipped: [], outage: null, fixing: false, renewed: new Set(), touched: false });
+
+    async function json(url, opts) {
+      const res = await fetch(url, { signal: AbortSignal.timeout(8000), ...opts });
+      if (!res.ok) throw new Error(res.status);
+      return res.json();
+    }
+    async function loadPanel() {
+      // Reloading the page shouldn't use up a visitor's GitHub allowance
+      try {
+        const saved = JSON.parse(sessionStorage.getItem("control-panel"));
+        if (saved && Date.now() - new Date(saved.updated) < 3e5) return [saved, true];
+      } catch {}
+      try {
+        const panel = toPanel(...await Promise.all([json(OPEN_URL), json(MERGED_URL)]));
+        try { sessionStorage.setItem("control-panel", JSON.stringify(panel)); } catch {}
+        return [panel, true];
+      } catch {
+        return [await json("snapshot.json"), false];
+      }
+    }
+
+    const isDown = (s) => s.state === "down" || s.id === state.outage;
+    const openNow = () => real.open.filter((i) => !state.gone.has(i.id));
+    const siteText = (s) => `${s.name}: ${isDown(s) ? "down" : s.state === "blocked" ? "online, but blocks checks" : `up, answered in ${s.ms.toLocaleString("en-US")} ms`}`;
+    function pickedText() {
+      const s = checks.sites.find((x) => x.id === picked);
+      return s ? `${esc(siteText(s))}<br><a href="${esc(s.url)}">Open ${esc(s.name)}</a>` : "";
+    }
+    const btn = (act, id, label, { go = false, busy = false, name = "" } = {}) =>
+      `<button data-act="${act}" data-id="${esc(id)}"${go ? ' class="go"' : ""}${busy ? ' aria-disabled="true"' : ""}${name ? ` aria-label="${esc(`${label}: ${name}`)}"` : ""}>${label}</button>`;
+
+    const prRow = (i) => `<li class="row"><div><a href="${esc(i.url)}">${esc(i.title)}</a>
+      <span class="meta">${esc(i.repo)} #${i.number}. ${i.from === "agent" ? `Opened by ${esc(i.by.split("-")[0].replace(/^./, (c) => c.toUpperCase()))}, an AI agent,` : i.from === "me" ? "Opened by me" : `Opened by ${esc(i.by)}`} ${ago(i.opened)}.</span></div>
+      ${i.draft ? '<span class="meta">Draft</span>' : btn("merge", i.id, state.busy.has(i.id) ? "Merging" : "Merge", { go: true, busy: state.busy.has(i.id), name: i.title })}</li>`;
+    const depRow = ({ repo, list }) => `<li class="row"><div><a href="https://github.com/farooqashar/${esc(repo)}/pulls">${esc(repo)}</a>
+      <span class="meta">${plural(list.length, "update")}, ${list.length > 1 ? "the oldest " : ""}opened ${ago(list.map((i) => i.opened).sort()[0])}</span></div>
+      ${btn("mergeRepo", repo, state.busy.has(repo) ? "Merging" : list.length > 1 ? "Merge all" : "Merge", { busy: state.busy.has(repo), name: `updates in ${repo}` })}
+      <details data-repo="${esc(repo)}"><summary>Show what changes</summary><ul>${list.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a></li>`).join("")}</ul></details></li>`;
+
+    function render() {
+      const opened = [...document.querySelectorAll("details[open]")].map((d) => d.dataset.repo);
+      const open = openNow(), deps = open.filter((i) => i.from === "deps"), prs = open.filter((i) => i.from !== "deps");
+      const down = (checks?.sites || []).filter(isDown);
+      const dates = SAMPLES.filter((s) => !state.renewed.has(s.id));
+
+      $("headline").textContent = down.length ? (down.length === 1 ? `${down[0].name} is down` : `${down.length} sites are down`)
+        : prs.length ? `${plural(prs.length, "pull request")} to review` : deps.length ? `${plural(deps.length, "update")} to merge` : "Nothing needs me";
+      const parts = [];
+      if (down.length && prs.length) parts.push(`${plural(prs.length, "pull request is", "pull requests are")} waiting for review.`);
+      if (deps.length) parts.push(`${plural(deps.length, "dependency update is", "dependency updates are")} waiting.`);
+      if (checks && !down.length) parts.push(`${checks.sites.some((s) => s.state === "blocked") ? "No sites were down" : `All ${checks.sites.length} sites were up`} at the last daily check.`);
+      parts.push(`I've merged ${plural(real.mergedTotal + state.shipped.reduce((n, s) => n + s.count, 0), "pull request")} so far.`);
+      $("sum").textContent = parts.join(" ");
+      $("reset").hidden = !state.touched;
+
+      $("queue").innerHTML = `
+        ${down.length ? `<h2>Down</h2><ul class="card">${down.map((s) => `<li class="row"><div><a href="${esc(s.url)}">${esc(s.name)}</a>
+          <span class="meta bad">${s.id === state.outage ? (state.fixing ? "Restarting (practice outage)" : "No answer (practice outage, the real site is fine)") : "Didn't answer at the last check"}</span></div>
+          ${s.id === state.outage ? btn("restart", s.id, state.fixing ? "Restarting" : "Restart", { go: true, busy: state.fixing, name: s.name }) : ""}</li>`).join("")}</ul>` : ""}
+        <h2>Pull requests</h2>
+        ${prs.length ? `<ul class="card">${prs.map(prRow).join("")}</ul>` : '<p class="empty">All reviewed.</p>'}
+        <h2>Dependency updates</h2>
+        ${deps.length ? `<ul class="card">${byRepo(deps).map(depRow).join("")}</ul>` : '<p class="empty">Everything is up to date.</p>'}
+        <h2>Merged lately</h2>
+        <ul class="card">${[...state.shipped].reverse().map((s) => `<li><span class="meta">${esc(s.repo)}<span class="tag">Practice</span></span>${esc(s.title)}
+          <span class="meta ${s.live ? "good" : "soon"}">${s.live ? "Deployed" : "Deploying"}</span></li>`).join("")}${real.merged.slice(0, 6).map((i) => `<li class="row"><div><span class="meta">${esc(i.repo)} #${i.number}, ${ago(i.closed)}</span><a href="${esc(i.url)}">${esc(i.title)}</a></div></li>`).join("")}</ul>`;
+
+      $("side").innerHTML = `
+        <h2>Sites</h2>
+        ${checks ? `<div class="card sites">${checks.sites.map((s) => {
+          const label = siteText(s);
+          return `<a class="${isDown(s) ? "down" : s.state}${s.id === picked ? " picked" : ""}" data-site="${esc(s.id)}" href="${esc(s.url)}" aria-label="${esc(label)}" data-label="${esc(label)}"></a>`;
+        }).join("")}<p class="which" id="which">${pickedText() || `Each square is one site. Checked ${ago(checks.updated)}.`}</p></div>
+        <p class="under">${state.outage ? "" : btn("break", "", "Fake an outage")}<a href="/p/status/">See the full status page</a></p>` : `<p class="empty">The site checks didn't load. <a href="/p/status/">Try the status page</a>.</p>`}
+        <h2>Expiring<span class="tag">Sample dates</span></h2>
+        ${dates.length ? `<ul class="card">${dates.map((s) => `<li class="row"><div>${esc(s.name)}<span class="meta${s.days <= 14 ? " soon" : ""}">In ${plural(s.days, "day")}</span></div>${btn("renew", s.id, "Renew", { name: s.name })}</li>`).join("")}</ul>` : '<p class="empty">Nothing is expiring.</p>'}`;
+
+      for (const d of document.querySelectorAll("details")) d.open = opened.includes(d.dataset.repo);
+    }
+
+    // Redrawing replaces everything in the columns, so put keyboard focus back on the same control.
+    // If that control is gone, use the next one like it, then the headline.
+    const keyOf = (el) => el.dataset.act ? `${el.dataset.act} ${el.dataset.id}` : el.tagName === "SUMMARY" ? `summary ${el.parentElement.dataset.repo}` : `${el.dataset.site || ""} ${el.href}`;
+    function update(message) {
+      const el = document.activeElement, had = $("cols").contains(el);
+      const key = had && keyOf(el), act = had && el.dataset.act, keyboard = had && el.matches(":focus-visible");
+      const alike = () => [...document.querySelectorAll(`#cols button[data-act="${act}"]`)];
+      const at = act ? alike().indexOf(el) : -1;
+      render();
+      if (had) {
+        const same = [...$("cols").querySelectorAll("a, button, summary")].find((x) => keyOf(x) === key);
+        const next = act ? alike()[at] || alike().at(-1) : null;
+        // A mouse user shouldn't be scrolled away from where they clicked
+        (same || next || $("headline")).focus({ preventScroll: Boolean(same) || !keyboard });
+      }
+      if (message) $("say").textContent = message;
+    }
+    // Ignore a step that was still waiting when Start over was pressed
+    const later = (ms, fn) => { const r = run; setTimeout(() => r === run && fn(), ms); };
+
+    function merge(key, items, title) {
+      state.busy.add(key);
+      update(`Merging ${title}`);
+      later(900, () => {
+        for (const i of items) state.gone.add(i.id);
+        state.busy.delete(key);
+        const entry = { repo: items[0].repo, title: items.length === 1 ? items[0].title : title, count: items.length, live: false };
+        state.shipped.push(entry);
+        update(`Merged ${title}. Deploying.`);
+        later(2600, () => { entry.live = true; update(`${items[0].repo} deployed.`); });
+      });
+    }
+    const actions = {
+      merge(id) { const i = real.open.find((x) => x.id === id); merge(id, [i], i.title); },
+      mergeRepo(repo) { const list = openNow().filter((i) => i.repo === repo && i.from === "deps"); merge(repo, list, plural(list.length, "dependency update")); },
+      renew(id) { state.renewed.add(id); update("Renewed."); },
+      break() {
+        const up = checks.sites.filter((s) => s.state === "up" && s.group === "sites");
+        state.outage = up[Math.floor(Math.random() * up.length)].id;
+        update("A practice outage started.");
+        $("headline").scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      },
+      restart(id) {
+        state.fixing = true;
+        update("Restarting");
+        later(1800, () => { state.outage = null; state.fixing = false; update("Back up."); });
+      },
+    };
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-act]");
+      if (!b || b.getAttribute("aria-disabled") === "true") return;
+      state.touched = true;
+      actions[b.dataset.act](b.dataset.id);
+    });
+    $("reset").addEventListener("click", () => { run++; state = fresh(); picked = null; render(); $("headline").focus({ preventScroll: true }); $("say").textContent = "Back to the real data."; });
+    for (const type of ["mouseover", "focusin"]) document.addEventListener(type, (e) => {
+      const a = e.target.closest?.("[data-site]");
+      if (!a || a.dataset.site === picked) return;
+      // Pointing at another square replaces a tapped one
+      document.querySelector(".picked")?.classList.remove("picked");
+      picked = null;
+      $("which").textContent = a.dataset.label;
+    });
+    // Touchscreens have no hover, so the first tap on a square names the site and a second one opens it
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-site]");
+      const touch = e.pointerType === "touch" || (e.detail > 0 && matchMedia("(hover: none)").matches);
+      if (!a || !touch || a.dataset.site === picked) return;
+      e.preventDefault();
+      picked = a.dataset.site;
+      update(a.dataset.label);
+    });
+
+    const [panel, status] = await Promise.allSettled([loadPanel(), json(STATUS, { cache: "no-cache" })]);
+    if (panel.status === "rejected") {
+      $("headline").textContent = "Couldn't load the projects";
+      $("sum").textContent = "GitHub didn't answer. Try again in a minute.";
+    } else {
+      [real, live] = panel.value;
+      checks = status.status === "fulfilled" ? status.value : null;
+      state = fresh();
+      for (const id of ["practice", "cols", "foot"]) $(id).hidden = false;
+      $("foot").textContent = `${live ? `Pull requests came straight from GitHub ${ago(real.updated)}.` : `GitHub didn't answer, so the pull requests are a saved copy from ${day(real.updated)}.`} They cover my public repos only. Site checks run once a day. The expiring dates are made up, because the real ones sit behind my account logins.`;
+      render();
+    }
+  </script>
+  <!-- Feedback widget (github.com/farooqashar/feedback-relay) -->
+  <script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · Control panel" data-bottom="58" defer></script>
+</body>
+</html>
