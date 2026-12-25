@@ -7,6 +7,7 @@
 // yet is added with empty text and listed at the end, ready to be filled in.
 
 import fs from "node:fs";
+import { pathToFileURL } from "node:url";
 
 const USER = "farooqashar";
 const file = new URL("contributions.json", import.meta.url);
@@ -45,7 +46,7 @@ export function merge(data, items, today) {
   return { data: { updated: today, skipped, projects: kept }, added };
 }
 
-if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const items = [];
   for (let page = 1; ; page++) {
     const q = encodeURIComponent(`type:pr is:public author:${USER} -user:${USER}`);
@@ -54,6 +55,8 @@ if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).
     });
     if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
     const body = await res.json();
+    // A partial answer would drop saved pull requests
+    if (body.incomplete_results) throw new Error("GitHub returned an incomplete list. Try again in a minute.");
     items.push(...body.items);
     if (items.length >= body.total_count || !body.items.length) break;
   }

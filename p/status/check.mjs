@@ -7,6 +7,7 @@
 // projects.json, so a new project is monitored as soon as it is added there.
 
 import fs from "node:fs";
+import { pathToFileURL } from "node:url";
 
 const PORTFOLIO = "https://ai.asharfarooq.xyz";
 // Sites worth watching that aren't gallery entries
@@ -110,4 +111,4 @@ async function main() {
   fs.writeFileSync(out, JSON.stringify(record(prev, results, new Date())) + "\n");
 }
 
-if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) await main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

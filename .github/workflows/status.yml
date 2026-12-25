@@ -27,9 +27,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      # A page added in this push would look down until Vercel finishes deploying it
+      # A page that was just merged would look down until Vercel finishes deploying it
       - name: Wait for the deploy
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         run: sleep 90
       - name: Load the history
         run: |

@@ -114,7 +114,7 @@
         ${list("sites", "Sites")}
         ${list("pages", "Pages on this portfolio")}
         <p class="key"><span><i style="background:var(--up)"></i>Up</span><span><i style="background:var(--part)"></i>Down in some checks that day</span><span><i style="background:var(--down)"></i>Down</span><span><i style="background:var(--none)"></i>No checks</span></p>
-        <footer>GitHub Actions opens each site once a day and marks it down only after three failed tries. An outage between checks won't show up here. It checks that a page loads, not that every feature on it works. Each bar is one day. Percentages count checks since ${date(started, { year: "numeric" })}, up to ${DAYS} days back.</footer>`;
+        <footer>GitHub Actions opens each site once a day and marks it down only after three failed tries. An outage between checks won't show up here. It checks that a page loads, not that every feature on it works. Each bar is one day. Percentages count checks since ${date(started, { year: "numeric", timeZone: "UTC" })}, up to ${DAYS} days back.</footer>`;
     }
 
     async function load() {
