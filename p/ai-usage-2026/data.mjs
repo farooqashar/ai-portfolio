@@ -86,7 +86,7 @@ export const PEW = {
   2026: [44, 61, 55, 37, 19],
 };
 
-export const SHARE_MONTHS = ["Dec ’25", "May ’26", "Aug ’26", "Sep ’26", "Oct ’26", "Nov ’26"];
+export const SHARE_MONTHS = ["2025-12", "2026-05", "2026-08", "2026-09", "2026-10", "2026-11"];
 export const SHARE = [
   { name: "ChatGPT", color: "#10c8a0", values: [66.0, 53.3, 56.3, 57.0, 56.1, 55.6] },
   { name: "Gemini", color: "#5b8cff", values: [20.5, 27.6, 26.0, 25.3, 24.4, 23.6] },

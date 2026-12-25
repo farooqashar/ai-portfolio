@@ -31,6 +31,8 @@ test("series line up", () => {
   for (const s of D.SHARE) {
     assert.equal(s.values.length, D.SHARE_MONTHS.length, s.name);
   }
+  const shareMonths = D.SHARE_MONTHS.map(monthIndex);
+  assert.deepEqual(shareMonths, [...shareMonths].sort((a, b) => a - b));
   D.SHARE_MONTHS.forEach((m, i) => assert.ok(D.SHARE.reduce((t, s) => t + s.values[i], 0) <= 100.5, m));
   for (const [year, values] of Object.entries(D.PEW)) assert.equal(values.length, D.PEW_AGES.length, year);
   for (const points of [D.CHATGPT_WAU, ...D.RUN_RATE.map((s) => s.points)]) {

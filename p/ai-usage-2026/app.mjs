@@ -107,17 +107,24 @@ toggle($("pew-toggle"), Object.keys(D.PEW).map((y) => [y, y]), (year) => {
 
 /* ---------- traffic share ---------- */
 {
-  const W = $("share").clientWidth, H = 320, x = linearScale(0, D.SHARE_MONTHS.length - 1, 50, W - 30), y = linearScale(0, 70, H - 30, 10);
+  const months = D.SHARE_MONTHS.map(monthIndex);
+  const names = D.SHARE_MONTHS.map((m) => new Date(`${m}-15`).toLocaleDateString("en-US", { month: "short" }));
+  const full = names.map((n, i) => `${n} ’${D.SHARE_MONTHS[i].slice(2, 4)}`);
+  const W = $("share").clientWidth, H = 320, y = linearScale(0, 70, H - 30, 10);
+  const scale = linearScale(months[0], months.at(-1), 50, W - 30), x = (i) => scale(months[i]);
+  let next = Infinity;
+  const ticks = names.map((_, i) => i).reverse().filter((i) => next - x(i) >= 30 && (next = x(i), true));
   const grid = [0, 20, 40, 60].map((v) => `<line x1="50" x2="${W - 30}" y1="${y(v)}" y2="${y(v)}" class="gridline"/>${text(42, y(v) + 4, `${v}%`, "end")}`).join("");
   const series = D.SHARE.map((s) => `<g data-name="${s.name}">
     <path class="line" style="stroke:${s.color}" d="${s.values.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join("")}"/>
     ${s.values.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${s.color}"/>`).join("")}</g>`).join("");
-  const hits = D.SHARE_MONTHS.map((m, i) => `<rect x="${x(i) - (x(1) - x(0)) / 2}" y="0" width="${x(1) - x(0)}" height="${H}" fill="transparent" data-i="${i}" tabindex="0" aria-label="${m}"/>`).join("");
+  const edge = (i) => (i <= 0 ? 0 : i >= months.length ? W : (x(i - 1) + x(i)) / 2);
+  const hits = full.map((m, i) => `<rect x="${edge(i)}" y="0" width="${edge(i + 1) - edge(i)}" height="${H}" fill="transparent" data-i="${i}" tabindex="0" aria-label="${m}"/>`).join("");
   $("share").innerHTML = svg(W, H, "Traffic share of AI assistants: ChatGPT fell from 66% to 55.6% while Claude rose from 2% to 13.2%",
-    grid + D.SHARE_MONTHS.map((m, i) => text(x(i), H - 8, m)).join("") + series + hits);
-  const read = (i) => { $("share-readout").textContent = `${D.SHARE_MONTHS[i]}: ${D.SHARE.map((s) => `${s.name} ${s.values[i]}%`).join(" · ")}`; };
+    grid + ticks.map((i) => text(x(i), H - 8, i ? names[i] : full[i])).join("") + series + hits);
+  const read = (i) => { $("share-readout").textContent = `${full[i]}: ${D.SHARE.map((s) => `${s.name} ${s.values[i]}%`).join(" · ")}`; };
   ["pointerover", "focusin", "click"].forEach((t) => $("share").addEventListener(t, (e) => { if (e.target.dataset.i) read(+e.target.dataset.i); }));
-  read(D.SHARE_MONTHS.length - 1);
+  read(months.length - 1);
 
   $("share-legend").innerHTML = D.SHARE.map((s) => `<button type="button" aria-pressed="false" data-name="${s.name}"><i style="background:${s.color}"></i>${s.name}</button>`).join("");
   $("share-legend").addEventListener("click", (e) => {
