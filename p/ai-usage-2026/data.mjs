@@ -13,7 +13,8 @@ export const SOURCES = {
   stanford: ["Stanford HAI, 2026 AI Index takeaways (Apr 13)", "https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report"],
   sensor: ["Sensor Tower, State of AI 2026 (Jun 16)", "https://sensortower.com/press/sensor-tower-state-of-ai-2026-report-global-time-spent-on-generative-ai-apps-projected-to-more-than-double-year-over-year"],
   similarweb: ["Similarweb, gen AI traffic share, November 2026", "https://www.linkedin.com/posts/similarweb_gen-ai-website-traffic-share-update-november-activity-7536736244823650304-kzwS"],
-  nda: ["China National Data Administration figures, via Guangming Daily (Dec 8)", "http://theory.people.com.cn/n1/2026/1208/c40531-40847509.html"],
+  nda: ["China National Data Administration, on token volume to March (Apr 4, in Chinese)", "https://www.nda.gov.cn/sjj/swdt/mtsy/0404/20260404154023260604626_pc.html"],
+  chinadaily: ["China Daily, token calls by June (Oct 16)", "https://govt.chinadaily.com.cn/s/202610/16/WS6ad1cca0498e368550340bef/china-rolls-out-token-factories-to-drive-ai-economy_3.html"],
   gartner: ["Gartner, worldwide AI spending forecast (Sep 16)", "https://www.gartner.com/en/newsroom/press-releases/2026-09-16-gartner-forecasts-worldwide-ai-spending-to-grow-49-point-5-percent-in-2026"],
   bi: ["Business Insider, 2026 capex of five AI spenders (Oct 30)", "https://www.businessinsider.com/amazon-alphabet-meta-microsoft-spacex-capex-ai-spending-total-2026-10"],
   vantage: ["Vantage, AI capex tracker (Oct 30)", "https://vantage.fyi/newsroom/data/ai-capex"],
@@ -109,7 +110,7 @@ export const TOKEN_SERIES = {
     label: "China, all models (per day)",
     points: [["Early 2024", 0.1], ["End 2025", 100], ["Mar 2026", 140], ["Jun 2026", 500]],
     note: "5,000× since early 2024.",
-    src: ["nda"],
+    src: ["nda", "chinadaily"],
   },
   api: {
     label: "Model APIs (billions per minute)",

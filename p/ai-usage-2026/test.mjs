@@ -18,7 +18,7 @@ test("every cited source exists and every source is a linked, cited page", () =>
   for (const key of used) assert.ok(D.SOURCES[key], `unknown source "${key}"`);
   for (const [key, [title, url]] of Object.entries(D.SOURCES)) {
     assert.ok(title, key);
-    assert.match(url, key === "nda" ? /^http:\/\/theory\.people\.com\.cn\// : /^https:\/\//, key);
+    assert.match(url, /^https:\/\//, key);
     assert.ok(used.includes(key), `source "${key}" is never cited`);
   }
 });
