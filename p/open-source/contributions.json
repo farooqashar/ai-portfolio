@@ -5,7 +5,7 @@
     {
       "repo": "santai-inc/santai-cli",
       "group": "open-source",
-      "what": "Command-line tool for managing knowledge bases, from Santai, where I work.",
+      "what": "A command-line tool for managing knowledge bases, with a terminal UI, web dashboard and AI chat.",
       "did": "Closed a path traversal hole in the local server, stopped copies and merges from recursing into themselves, and fixed the order of tool calls in chat history.",
       "pulls": [
         {
