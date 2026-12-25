@@ -1620,6 +1620,24 @@
     "notes": "A GitHub Actions job opens every site in this gallery once a day and saves the results to a separate branch, and this static page reads them. A site only counts as down after three failed tries in a row. New projects are monitored automatically, because the list comes from the same file that builds the gallery."
   },
   {
+    "id": "ai-tech-vocabulary",
+    "title": "AI and tech in simple words",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-25T23:02:48.566Z",
+    "summary": "A plain-English dictionary of AI and tech words, from agentic workflows to platform as a service. Search it or browse by topic.",
+    "builtWith": [
+      "Claude",
+      "HTML",
+      "JavaScript"
+    ],
+    "url": "/p/ai-tech-vocabulary/",
+    "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/ai-tech-vocabulary",
+    "color": "#5B8E7D",
+    "glyph": "Aa",
+    "notes": "I asked AI to research the words people keep hearing and explain each one very simply. Definitions were checked against sources such as Anthropic's and Google's glossaries and NIST's cloud definitions. The words live in one JSON file, so adding one is a one-line change."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
