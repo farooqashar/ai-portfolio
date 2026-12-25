@@ -121,6 +121,10 @@ GitHub pauses scheduled workflows in a public repo after 60 days without activit
 
 `/p/open-source/` reads `p/open-source/contributions.json`. To add new pull requests, run `node p/open-source/update.mjs`, write the text for any new project it lists, and commit.
 
+## Control panel
+
+`/p/control-panel/` loads pull requests from GitHub's public search API in the visitor's browser and site checks from the `status-data` branch. Its buttons only change the page. If GitHub doesn't answer, it shows `p/control-panel/snapshot.json`; refresh that with `node p/control-panel/update.mjs`.
+
 ## Changelog
 
 Releases are cut monthly and listed on the repo's [Releases](https://github.com/farooqashar/ai-portfolio/releases) page. The site has no version number, so tags use the year and month: `v2026.11` is the release for November 2026. On the 1st of each month, `.github/workflows/monthly-release.yml` releases the previous month with notes generated from the PRs merged since the last release. Fixes are listed first, so a PR labelled `bug` appears under "Fixes" even when it also touches the site or gallery. It does nothing if no PRs were merged since the last release.

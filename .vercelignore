@@ -6,5 +6,6 @@ p/*/test*.mjs
 p/long-island-guesser/build-map.py
 p/nyc-neighborhood-guesser/build-neighborhoods.mjs
 p/open-source/update.mjs
+p/control-panel/update.mjs
 p/status/check.mjs
 .github

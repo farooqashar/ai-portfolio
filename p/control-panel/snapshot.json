@@ -1,0 +1,165 @@
+{
+ "updated": "2026-12-25T22:15:59.372Z",
+ "openTotal": 5,
+ "mergedTotal": 513,
+ "open": [
+  {
+   "id": "Discord-AI-General-Bot#63",
+   "repo": "Discord-AI-General-Bot",
+   "number": 63,
+   "title": "Add owner-only /request-feature command to file GitHub issues",
+   "from": "me",
+   "by": "farooqashar",
+   "draft": false,
+   "opened": "2026-12-25T22:03:33Z",
+   "closed": null,
+   "url": "https://github.com/farooqashar/Discord-AI-General-Bot/pull/63"
+  },
+  {
+   "id": "countries#3",
+   "repo": "countries",
+   "number": 3,
+   "title": "Bump postcss-selector-parser from 3.1.2 to 6.1.6 in the npm_and_yarn group across 1 directory",
+   "from": "deps",
+   "by": "dependabot",
+   "draft": false,
+   "opened": "2026-12-25T06:56:46Z",
+   "closed": null,
+   "url": "https://github.com/farooqashar/countries/pull/3"
+  },
+  {
+   "id": "nextjs-app#1",
+   "repo": "nextjs-app",
+   "number": 1,
+   "title": "Bump semver from 6.3.0 to 6.3.2 in the npm_and_yarn group across 1 directory",
+   "from": "deps",
+   "by": "dependabot",
+   "draft": false,
+   "opened": "2026-12-24T17:15:56Z",
+   "closed": null,
+   "url": "https://github.com/farooqashar/nextjs-app/pull/1"
+  },
+  {
+   "id": "decision-whiteboard#6",
+   "repo": "decision-whiteboard",
+   "number": 6,
+   "title": "Harden summarize Edge Function with origin allow-list, rate limits, input caps, and sanitized errors",
+   "from": "agent",
+   "by": "devin-ai-integration",
+   "draft": false,
+   "opened": "2026-12-21T01:48:40Z",
+   "closed": null,
+   "url": "https://github.com/farooqashar/decision-whiteboard/pull/6"
+  },
+  {
+   "id": "ai-portfolio#81",
+   "repo": "ai-portfolio",
+   "number": 81,
+   "title": "Add Ask AI chatbot backed by Anthropic Messages API",
+   "from": "agent",
+   "by": "devin-ai-integration",
+   "draft": false,
+   "opened": "2026-12-21T01:43:59Z",
+   "closed": null,
+   "url": "https://github.com/farooqashar/ai-portfolio/pull/81"
+  }
+ ],
+ "merged": [
+  {
+   "id": "ai-portfolio#98",
+   "repo": "ai-portfolio",
+   "number": 98,
+   "title": "Stop the Feedback button covering the home link",
+   "from": "me",
+   "by": "farooqashar",
+   "draft": false,
+   "opened": "2026-12-25T22:04:11Z",
+   "closed": "2026-12-25T22:07:26Z",
+   "url": "https://github.com/farooqashar/ai-portfolio/pull/98"
+  },
+  {
+   "id": "ai-portfolio#97",
+   "repo": "ai-portfolio",
+   "number": 97,
+   "title": "Add open source contributions and status pages",
+   "from": "me",
+   "by": "farooqashar",
+   "draft": false,
+   "opened": "2026-12-25T21:13:02Z",
+   "closed": "2026-12-25T21:59:59Z",
+   "url": "https://github.com/farooqashar/ai-portfolio/pull/97"
+  },
+  {
+   "id": "Discord-AI-General-Bot#62",
+   "repo": "Discord-AI-General-Bot",
+   "number": 62,
+   "title": "Add scheduled time option to /yearly-wrapped",
+   "from": "me",
+   "by": "farooqashar",
+   "draft": false,
+   "opened": "2026-12-25T21:38:13Z",
+   "closed": "2026-12-25T21:48:30Z",
+   "url": "https://github.com/farooqashar/Discord-AI-General-Bot/pull/62"
+  },
+  {
+   "id": "Discord-AI-General-Bot#61",
+   "repo": "Discord-AI-General-Bot",
+   "number": 61,
+   "title": "Add /yearly-wrapped command",
+   "from": "me",
+   "by": "farooqashar",
+   "draft": false,
+   "opened": "2026-12-25T21:26:29Z",
+   "closed": "2026-12-25T21:32:12Z",
+   "url": "https://github.com/farooqashar/Discord-AI-General-Bot/pull/61"
+  },
+  {
+   "id": "ashar-cli#36",
+   "repo": "ashar-cli",
+   "number": 36,
+   "title": "Prepare the first PyPI release (0.1.2)",
+   "from": "me",
+   "by": "farooqashar",
+   "draft": false,
+   "opened": "2026-12-25T20:51:46Z",
+   "closed": "2026-12-25T20:56:55Z",
+   "url": "https://github.com/farooqashar/ashar-cli/pull/36"
+  },
+  {
+   "id": "ashar-cli#35",
+   "repo": "ashar-cli",
+   "number": 35,
+   "title": "Keep links on one line and reject empty trip places",
+   "from": "me",
+   "by": "farooqashar",
+   "draft": false,
+   "opened": "2026-12-25T19:38:30Z",
+   "closed": "2026-12-25T20:39:18Z",
+   "url": "https://github.com/farooqashar/ashar-cli/pull/35"
+  },
+  {
+   "id": "portfolio#92",
+   "repo": "portfolio",
+   "number": 92,
+   "title": "Harden api/ask.js with shared rate limits, daily budget, and signed history",
+   "from": "agent",
+   "by": "devin-ai-integration",
+   "draft": false,
+   "opened": "2026-12-21T01:44:34Z",
+   "closed": "2026-12-25T03:15:30Z",
+   "url": "https://github.com/farooqashar/portfolio/pull/92"
+  },
+  {
+   "id": "decision-whiteboard#5",
+   "repo": "decision-whiteboard",
+   "number": 5,
+   "title": "Lock board and note access via RLS, board-scoped RPCs, and Realtime Broadcast",
+   "from": "agent",
+   "by": "devin-ai-integration",
+   "draft": false,
+   "opened": "2026-12-21T01:42:17Z",
+   "closed": "2026-12-25T02:50:00Z",
+   "url": "https://github.com/farooqashar/decision-whiteboard/pull/5"
+  }
+ ]
+}
