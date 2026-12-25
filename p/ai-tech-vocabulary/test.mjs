@@ -25,6 +25,11 @@ test("search finds words by name, short form and other names first", () => {
   assert.equal(first("ai"), "Artificial intelligence");
 });
 
+test("search finds hyphenated and spaced spellings", () => {
+  for (const q of ["front-end", "front end"]) assert.equal(search(terms, q)[0]?.term, "Frontend");
+  for (const q of ["back-end", "back end"]) assert.equal(search(terms, q)[0]?.term, "Backend");
+});
+
 test("search respects the topic and handles empty or unknown input", () => {
   assert.equal(search(terms, "").length, terms.length);
   assert.ok(search(terms, "", "cloud").every((t) => t.topic === "cloud"));

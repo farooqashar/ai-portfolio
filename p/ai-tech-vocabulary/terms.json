@@ -93,8 +93,8 @@
 
     { "term": "Server", "topic": "web", "means": "A computer or program that waits for requests and sends back what was asked for.", "example": "A waiter taking orders from many tables." },
     { "term": "Client", "topic": "web", "means": "The thing that asks the server, such as your browser or phone app.", "example": "The customer at the table." },
-    { "term": "Frontend", "topic": "web", "means": "The part of an app you see and touch.", "example": "Buttons, menus and pages." },
-    { "term": "Backend", "topic": "web", "means": "The part behind the scenes that stores data and does the work.", "example": "Checking your password when you log in." },
+    { "term": "Frontend", "also": ["front-end"], "topic": "web", "means": "The part of an app you see and touch.", "example": "Buttons, menus and pages." },
+    { "term": "Backend", "also": ["back-end"], "topic": "web", "means": "The part behind the scenes that stores data and does the work.", "example": "Checking your password when you log in." },
     { "term": "Full stack", "also": ["tech stack"], "topic": "web", "means": "Both frontend and backend. A \"tech stack\" is the set of tools used to build something.", "example": "A full-stack developer can build the screen and the database." },
     { "term": "Application programming interface", "short": "API", "topic": "web", "means": "A set of rules that lets one program ask another for something.", "example": "A weather app asking a weather service for today's forecast." },
     { "term": "API key", "topic": "web", "means": "A secret code that tells a service who is calling, and who to bill.", "example": "A house key: do not post it online." },
