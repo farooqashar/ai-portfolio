@@ -1,0 +1,182 @@
+{
+  "updated": "2026-12-25",
+  "skipped": 4,
+  "projects": [
+    {
+      "repo": "santai-inc/santai-cli",
+      "group": "open-source",
+      "what": "A command-line tool for managing knowledge bases, with a terminal UI, web dashboard and AI chat.",
+      "did": "Closed a path traversal hole in the local server, stopped copies and merges from recursing into themselves, and fixed the order of tool calls in chat history.",
+      "pulls": [
+        {
+          "number": 266,
+          "title": "fix(copy,merge): prevent recursive copy when destination is inside source",
+          "state": "merged",
+          "date": "2026-12-21"
+        },
+        {
+          "number": 265,
+          "title": "fix(server): constrain cherry-pick paths to prevent path traversal",
+          "state": "merged",
+          "date": "2026-12-21"
+        },
+        {
+          "number": 264,
+          "title": "fix(chat): preserve chronological tool-turn ordering in ChatSession",
+          "state": "merged",
+          "date": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "repo": "MIT-Future-of-Data-Initiative/otrace-service",
+      "group": "open-source",
+      "what": "A research sandbox from the MIT Future of Data Initiative for tracing how data is shared in open banking.",
+      "did": "Added a note to the docs about the 2025 redesign of the service.",
+      "pulls": [
+        {
+          "number": 4,
+          "title": "[Documentation] Adding an update note for current OTrace Work",
+          "state": "merged",
+          "date": "2025-03-20"
+        }
+      ]
+    },
+    {
+      "repo": "aroomvithavue/QuickChat",
+      "group": "team",
+      "what": "A web app for instant group chat rooms.",
+      "did": "Built the first main chat view and the Group Vibe feature: emoji on the sidebar that grow as more people in the room pick them. Reworked the home page after user testing.",
+      "pulls": [
+        {
+          "number": 86,
+          "title": "Linguistic and style changes from user testing",
+          "state": "merged",
+          "date": "2022-12-11"
+        },
+        {
+          "number": 82,
+          "title": "Adding more group vibes reactions -- frontend",
+          "state": "merged",
+          "date": "2022-12-11"
+        },
+        {
+          "number": 81,
+          "title": "Switching Group Vibe frontend to use uid instead of username",
+          "state": "merged",
+          "date": "2022-12-11"
+        },
+        {
+          "number": 42,
+          "title": "Add Group Vibe Frontend",
+          "state": "merged",
+          "date": "2022-12-04"
+        },
+        {
+          "number": 40,
+          "title": "Adding a Basic Layout of Main Message View",
+          "state": "merged",
+          "date": "2022-12-01"
+        }
+      ]
+    },
+    {
+      "repo": "kuyen-v0/kuyenv0",
+      "group": "team",
+      "what": "The website for an NFT art project.",
+      "did": "Built the look of the gallery: endless scrolling, filters, navigation, a loading page and code cleanup.",
+      "pulls": [
+        {
+          "number": 38,
+          "title": "changing icon dynamic",
+          "state": "merged",
+          "date": "2022-04-14"
+        },
+        {
+          "number": 12,
+          "title": "Formatting and Cleanup Code",
+          "state": "merged",
+          "date": "2022-03-23"
+        },
+        {
+          "number": 7,
+          "title": "Gallery Et Al Updates V1",
+          "state": "merged",
+          "date": "2022-03-10"
+        },
+        {
+          "number": 4,
+          "title": "Frontend aesthic v0",
+          "state": "merged",
+          "date": "2022-03-03"
+        },
+        {
+          "number": 1,
+          "title": "Endless scrolling and other V0 UI changes",
+          "state": "merged",
+          "date": "2022-02-23"
+        }
+      ]
+    },
+    {
+      "repo": "dhmit/sonification",
+      "group": "team",
+      "what": "A toolkit from MIT Programs in Digital Humanities that turns data into sound.",
+      "did": "Worked on the full-stack flow that takes text a visitor types, reads its sentiment and plays it back as sound.",
+      "pulls": [
+        {
+          "number": 5,
+          "title": "Full Stack Squad Sonification Pipeline",
+          "state": "merged",
+          "date": "2021-08-04"
+        }
+      ]
+    },
+    {
+      "repo": "dhmit/gender_analysis_web",
+      "group": "team",
+      "what": "A web version of MIT Programs in Digital Humanities’ toolkit for studying gendered language in texts.",
+      "did": "Added the database migration that loads the starting pronoun and gender data.",
+      "pulls": [
+        {
+          "number": 28,
+          "title": "Added Migration File for Providing Initial PronounSeries and Gender Data",
+          "state": "merged",
+          "date": "2021-07-01"
+        }
+      ]
+    },
+    {
+      "repo": "RodillasJavier/Issho",
+      "group": "open-source",
+      "what": "A community site for tracking and reviewing anime, built by Javier Rodillas.",
+      "did": "A GitHub link in the site footer, corrected setup steps in the README, a tidy-up of the docs, and the missing license file.",
+      "pulls": [
+        {
+          "number": 97,
+          "title": "docs: add the MIT LICENSE file",
+          "state": "open",
+          "date": "2026-12-25"
+        },
+        {
+          "number": 96,
+          "title": "Docs: Mark franchise component duplication as resolved",
+          "state": "open",
+          "date": "2026-12-25"
+        },
+        {
+          "number": 95,
+          "title": "Docs: Fix README setup steps",
+          "state": "open",
+          "date": "2026-12-25"
+        },
+        {
+          "number": 94,
+          "title": "Feat: Add a GitHub link to the site footer",
+          "state": "open",
+          "date": "2026-12-24"
+        }
+      ]
+    }
+  ]
+}

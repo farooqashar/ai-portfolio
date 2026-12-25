@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Status of Ashar Farooq's sites</title>
+  <meta name="description" content="Which of Ashar Farooq's public projects were up at the last daily check.">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light dark; --fog:#E6E9EE; --paper:#fff; --ink:#15192B; --muted:#565D72; --focus:#3A2FE0; --line:#CDD2DB; --none:#D9DDE5; --up:#1F8A5B; --part:#C98A00; --down:#C8322B; }
+    @media (prefers-color-scheme: dark) { :root { --fog:#14172A; --paper:#1E2238; --ink:#EDEFF5; --muted:#A3A9BD; --focus:#9D96FF; --line:#333954; --none:#363C57; --up:#3FBF85; --part:#E8B03A; --down:#FF6F66; } }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--fog); color: var(--ink); font: 1.0625rem/1.5 "Bricolage Grotesque", system-ui, sans-serif; }
+    .wrap { width: min(920px, 100% - 32px); margin-inline: auto; padding-bottom: 96px; }
+    a { color: inherit; text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+    .name { margin: clamp(36px, 7vw, 72px) 0 0; font-weight: 600; color: var(--muted); }
+    h1 { margin: 10px 0 0; font-size: clamp(2.4rem, 7.5vw, 4.8rem); line-height: .95; font-weight: 800; letter-spacing: -.02em; font-variation-settings: "opsz" 96, "wdth" 75; text-wrap: balance; }
+    .checked { margin: 18px 0 0; color: var(--muted); }
+    .late { margin: 16px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--paper); border: 2px solid var(--part); }
+    h2 { margin: 52px 0 12px; font-size: 1.4rem; line-height: 1.2; font-weight: 800; }
+    ul { list-style: none; margin: 0; padding: 4px 22px; background: var(--paper); border-radius: 18px; }
+    li { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 4.2em; gap: 4px 20px; align-items: center; padding: 13px 0; }
+    li + li { border-top: 1px solid var(--line); }
+    .site { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 0 10px; align-items: baseline; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--up); }
+    .down .dot { background: var(--down); border-radius: 2px; }
+    .blocked .dot { background: transparent; border: 2px solid var(--muted); }
+    .site a { font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+    .site a:hover { text-decoration: underline; }
+    .detail { grid-column: 2; color: var(--muted); font-size: .9rem; line-height: 1.35; }
+    .down .detail { color: var(--down); font-weight: 600; }
+    .days { display: flex; gap: 2px; height: 26px; }
+    .days i { flex: 1; min-width: 1px; border-radius: 2px; background: var(--none); }
+    .days .g { background: var(--up); } .days .p { background: var(--part); } .days .b { background: var(--down); }
+    .pct { text-align: right; font-variant-numeric: tabular-nums; }
+    .key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 20px 0 0; font-size: .92rem; color: var(--muted); }
+    .key span { display: inline-flex; align-items: center; gap: 7px; }
+    .key i { width: 12px; height: 12px; border-radius: 2px; }
+    footer { margin-top: 28px; color: var(--muted); font-size: .95rem; max-width: 64ch; }
+    .home-link { position: fixed; right: 16px; bottom: 16px; z-index: 9999; padding: 8px 14px; border-radius: 999px; background: #15192B; color: #fff; font: 600 14px/1 system-ui, sans-serif; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+    @media (max-width: 640px) {
+      ul { padding: 2px 16px; }
+      li { grid-template-columns: minmax(0, 1fr) auto; }
+      .days { grid-column: 1 / -1; grid-row: 2; height: 20px; gap: 1px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="name">Status of Ashar Farooq's sites</p>
+    <h1 id="headline">Loading the latest checks</h1>
+    <p class="checked" id="checked"></p>
+    <div id="content"></div>
+    <noscript><p>This page needs JavaScript to load the latest checks.</p></noscript>
+  </main>
+  <a class="home-link" href="/">More things I made with AI</a>
+  <script>
+    const DATA = "https://raw.githubusercontent.com/farooqashar/ai-portfolio/status-data/status.json";
+    const DAYS = 90, LATE_HOURS = 36;
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+    const date = (d, opts = {}) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", ...opts });
+    function ago(iso) {
+      const min = Math.max(0, Math.round((Date.now() - new Date(iso)) / 6e4));
+      if (min < 1) return "just now";
+      if (min < 60) return `${plural(min, "minute")} ago`;
+      if (min < 2880) return `${plural(Math.round(min / 60), "hour")} ago`;
+      return `${plural(Math.round(min / 1440), "day")} ago`;
+    }
+    // Never round a site with a failed check up to 100%
+    function percent(up, total) {
+      if (!total) return "–";
+      if (up === total) return "100%";
+      return `${Math.min(99.99, Math.floor((up / total) * 1e4) / 100)}%`;
+    }
+
+    function row(s, last) {
+      const byDay = new Map(s.days.map((d) => [d[0], d]));
+      let total = 0, up = 0, bars = "";
+      for (let i = DAYS - 1; i >= 0; i--) {
+        const key = new Date(last - i * 864e5).toISOString().slice(0, 10);
+        const d = byDay.get(key);
+        const label = date(key, { timeZone: "UTC" });
+        if (!d) { bars += `<i title="${label}: no checks"></i>`; continue; }
+        total += d[1]; up += d[2];
+        bars += `<i class="${d[2] === d[1] ? "g" : d[2] ? "p" : "b"}" title="${label}: up in ${d[2]} of ${plural(d[1], "check")}"></i>`;
+      }
+      const detail = s.state === "up" ? `Up, answered in ${s.ms.toLocaleString("en-US")} ms`
+        : s.state === "blocked" ? "Online, but it blocks automatic checks"
+        : `Down since ${ago(s.since)}${s.code ? `, error ${s.code}` : ", no answer"}`.replace("since just now", "just now").replace(/since (.+) ago/, "for $1");
+      return `<li class="${s.state}">
+        <div class="site"><span class="dot"></span><a href="${esc(s.url)}">${esc(s.name)}</a><span class="detail">${detail}</span></div>
+        <div class="days" role="img" aria-label="Up in ${up} of ${plural(total, "check")} over the last ${DAYS} days">${bars}</div>
+        <span class="pct">${percent(up, total)}</span></li>`;
+    }
+
+    function render({ updated, started, sites }) {
+      const down = sites.filter((s) => s.state === "down");
+      const late = Date.now() - new Date(updated) > LATE_HOURS * 36e5;
+      headline.textContent = !down.length ? "Everything was up" : down.length === 1 ? `${down[0].name} was down` : `${down.length} sites were down`;
+      checked.textContent = `${plural(sites.length, "site")}, checked ${ago(updated)}. Checks run once a day.`;
+      const list = (id, title) => {
+        // Anything that's down goes first
+        const items = sites.filter((s) => s.group === id).sort((a, b) => (b.state === "down") - (a.state === "down"));
+        return items.length ? `<h2>${title}</h2><ul>${items.map((s) => row(s, new Date(updated))).join("")}</ul>` : "";
+      };
+      content.innerHTML = `
+        ${late ? '<p class="late">New checks are running late, so this may be out of date.</p>' : ""}
+        ${list("sites", "Sites")}
+        ${list("pages", "Pages on this portfolio")}
+        <p class="key"><span><i style="background:var(--up)"></i>Up</span><span><i style="background:var(--part)"></i>Down in some checks that day</span><span><i style="background:var(--down)"></i>Down</span><span><i style="background:var(--none)"></i>No checks</span></p>
+        <footer>GitHub Actions opens each site once a day and marks it down only after three failed tries. An outage between checks won't show up here. It checks that a page loads, not that every feature on it works. Each bar is one day. Percentages count checks since ${date(started, { year: "numeric", timeZone: "UTC" })}, up to ${DAYS} days back.</footer>`;
+    }
+
+    async function load() {
+      try {
+        const res = await fetch(DATA, { cache: "no-cache" });
+        if (res.status === 404) {
+          headline.textContent = "The first check hasn't run yet";
+          return;
+        }
+        if (!res.ok) throw new Error(res.status);
+        render(await res.json());
+      } catch {
+        if (content.innerHTML) return; // keep showing the last good result
+        headline.textContent = "Couldn't load the status";
+        checked.textContent = "The results are stored on GitHub, which didn't answer. Try again in a minute.";
+      }
+    }
+    load();
+  </script>
+  <!-- Feedback widget (github.com/farooqashar/feedback-relay) -->
+  <script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · Status" defer></script>
+</body>
+</html>
