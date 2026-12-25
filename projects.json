@@ -1635,7 +1635,7 @@
     "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/ai-tech-vocabulary",
     "color": "#5B8E7D",
     "glyph": "Aa",
-    "notes": "I asked AI to research the words people keep hearing and explain each one very simply. Definitions were checked against sources such as Anthropic's and Google's glossaries and NIST's cloud definitions. The words live in one JSON file, so adding one is a one-line change."
+    "notes": "I asked AI to research the words people keep hearing and explain each one very simply. Key definitions were checked against sources such as Anthropic's and Google's glossaries and NIST's cloud definitions. The words live in one JSON file, so adding one is a one-line change."
   },
   {
     "id": "this-site",
