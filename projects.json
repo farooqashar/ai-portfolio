@@ -1620,6 +1620,24 @@
     "notes": "A GitHub Actions job opens every site in this gallery once a day and saves the results to a separate branch, and this static page reads them. A site only counts as down after three failed tries in a row. New projects are monitored automatically, because the list comes from the same file that builds the gallery."
   },
   {
+    "id": "ai-usage-2026",
+    "title": "2026 AI Usage Overall",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-25T22:48:12.092Z",
+    "summary": "The whole year in AI on one page: users, tokens, money, chips, power, work and the biggest moments of 2026, with interactive charts and a source for every number.",
+    "builtWith": [
+      "Claude",
+      "SVG",
+      "Vercel"
+    ],
+    "url": "/p/ai-usage-2026/",
+    "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/ai-usage-2026",
+    "color": "#5B8E7D",
+    "glyph": "∑",
+    "notes": "Claude researched the year on the web, checked the headline figures against company reports and surveys where it could, and built the page with hand-drawn SVG charts and no libraries. Every number cites a source, and the data lives in one file."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
