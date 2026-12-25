@@ -30,6 +30,11 @@ test("search finds hyphenated and spaced spellings", () => {
   for (const q of ["back-end", "back end"]) assert.equal(search(terms, q)[0]?.term, "Backend");
 });
 
+test("search puts names starting with the query before later-word matches", () => {
+  const found = search(terms, "context").map((t) => t.term);
+  assert.deepEqual(found.slice(0, 3), ["Context engineering", "Context window", "Model Context Protocol"]);
+});
+
 test("search respects the topic and handles empty or unknown input", () => {
   assert.equal(search(terms, "").length, terms.length);
   assert.ok(search(terms, "", "cloud").every((t) => t.topic === "cloud"));

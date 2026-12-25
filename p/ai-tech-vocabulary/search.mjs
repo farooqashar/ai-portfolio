@@ -2,15 +2,16 @@ export const slug = (t) => (t.short || t.term).toLowerCase().replace(/[^a-z0-9]+
 
 const clean = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-// Lower is better: exact name, start of a name, inside a name, then the explanation
+// Lower is better: exact name, start of a name, start of a later word, inside a word, then the explanation
 function rank(t, q) {
   const names = [t.short, t.term, ...(t.also || [])].filter(Boolean).map(clean);
   if (names.includes(q)) return 0;
-  if (names.some((n) => ` ${n}`.includes(` ${q}`))) return 1;
+  if (names.some((n) => n.startsWith(q))) return 1;
+  if (names.some((n) => n.includes(` ${q}`))) return 2;
   // Very short queries like "ai" would otherwise match inside words such as "explain"
   if (q.length < 3) return Infinity;
-  if (names.some((n) => n.includes(q))) return 2;
-  return clean(`${t.means} ${t.example}`).includes(q) ? 3 : Infinity;
+  if (names.some((n) => n.includes(q))) return 3;
+  return clean(`${t.means} ${t.example}`).includes(q) ? 4 : Infinity;
 }
 
 export function search(terms, query, topic = "all") {
