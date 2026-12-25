@@ -111,6 +111,16 @@ Open http://localhost:8000. Opening `index.html` directly won't work, because th
 
 The repo is a Vercel project with no framework and no build command, deploying from `main` to `ai.asharfarooq.xyz`. The domain's DNS is managed outside Vercel, with a CNAME record for `ai` pointing at Vercel.
 
+## Status page
+
+[`/p/status/`](https://ai.asharfarooq.xyz/p/status/) shows which sites are up. `.github/workflows/status.yml` runs `p/status/check.mjs` about every 15 minutes, checks every `url` in `projects.json` (plus the main site) and saves the results to the `status-data` branch. That branch holds one commit that is replaced each time, and its own `vercel.json` stops Vercel from building it. Don't merge or delete it: it holds the history.
+
+GitHub pauses scheduled workflows in a public repo after 60 days without activity. If the page says checks are running late, re-enable **Status checks** in the Actions tab.
+
+## Open source page
+
+`/p/open-source/` reads `p/open-source/contributions.json`. To add new pull requests, run `node p/open-source/update.mjs`, write the text for any new project it lists, and commit.
+
 ## Changelog
 
 Releases are cut monthly and listed on the repo's [Releases](https://github.com/farooqashar/ai-portfolio/releases) page. The site has no version number, so tags use the year and month: `v2026.11` is the release for November 2026. On the 1st of each month, `.github/workflows/monthly-release.yml` releases the previous month with notes generated from the PRs merged since the last release. Fixes are listed first, so a PR labelled `bug` appears under "Fixes" even when it also touches the site or gallery. It does nothing if no PRs were merged since the last release.

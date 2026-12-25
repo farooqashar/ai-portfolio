@@ -1,0 +1,57 @@
+name: Status checks
+
+# Checks every site in projects.json for the status page (p/status/). Results go
+# to the status-data branch as a single commit, so main's history stays clean and
+# Vercel doesn't redeploy the site after every round.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["p/status/**", "projects.json", ".github/workflows/status.yml"]
+  # On a pull request the checks run, but nothing is saved.
+  pull_request:
+    paths: ["p/status/**", ".github/workflows/status.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: status-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Load the history
+        run: |
+          set -euo pipefail
+          # Exit code 2 means the branch doesn't exist yet. Any other failure stops
+          # here, so a network error can't wipe the history.
+          code=0
+          git ls-remote --exit-code --heads origin status-data > /dev/null || code=$?
+          if [ "$code" -eq 0 ]; then
+            git fetch --depth 1 origin status-data
+            git show FETCH_HEAD:status.json > "$RUNNER_TEMP/prev.json"
+          elif [ "$code" -ne 2 ]; then
+            exit "$code"
+          fi
+      - name: Check the sites
+        run: node p/status/check.mjs --prev "$RUNNER_TEMP/prev.json" --out "$RUNNER_TEMP/status.json"
+      - name: Save the results
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          # Tells Vercel not to build this branch
+          echo '{ "git": { "deploymentEnabled": false } }' > "$RUNNER_TEMP/vercel.json"
+          data="$(git hash-object -w "$RUNNER_TEMP/status.json")"
+          vercel="$(git hash-object -w "$RUNNER_TEMP/vercel.json")"
+          tree="$(printf '100644 blob %s\tstatus.json\n100644 blob %s\tvercel.json\n' "$data" "$vercel" | git mktree)"
+          export GIT_AUTHOR_NAME="github-actions[bot]" GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          commit="$(git commit-tree "$tree" -m "Status $(date -u +%Y-%m-%dT%H:%MZ)")"
+          git push --force origin "$commit:refs/heads/status-data"

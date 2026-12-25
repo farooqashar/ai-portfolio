@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open source contributions by Ashar Farooq</title>
+  <meta name="description" content="Pull requests Ashar Farooq has made to other people's public projects on GitHub since 2021.">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light dark; --fog:#E6E9EE; --paper:#fff; --ink:#15192B; --muted:#565D72; --ultra:#3A2FE0; --line:#CDD2DB; }
+    @media (prefers-color-scheme: dark) { :root { --fog:#14172A; --paper:#1E2238; --ink:#EDEFF5; --muted:#A3A9BD; --ultra:#9D96FF; --line:#333954; } }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--fog); color: var(--ink); font: 1.0625rem/1.5 "Bricolage Grotesque", system-ui, sans-serif; }
+    .wrap { width: min(920px, 100% - 32px); margin-inline: auto; padding-bottom: 96px; }
+    a { color: inherit; text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--ultra); outline-offset: 3px; border-radius: 4px; }
+    h1 { margin: clamp(40px, 8vw, 88px) 0 0; font-size: clamp(2.6rem, 8vw, 5.4rem); line-height: .92; font-weight: 800; letter-spacing: -.02em; font-variation-settings: "opsz" 96, "wdth" 75; text-wrap: balance; }
+    .lede { max-width: 36em; margin: 24px 0 0; font-size: 1.2rem; color: var(--muted); }
+    .scroll { overflow-x: auto; margin: 40px 0 0; padding-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; }
+    caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
+    th, td { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: middle; }
+    thead th { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+    tbody th { white-space: nowrap; padding-right: 20px; }
+    .marks { display: flex; flex-wrap: wrap; gap: 4px; min-width: 32px; }
+    .mark { width: 13px; height: 13px; border-radius: 3px; background: var(--ultra); border: 2px solid var(--ultra); flex: none; }
+    .mark.open { background: transparent; }
+    .key { display: flex; gap: 22px; margin: 12px 0 0; font-size: .9rem; color: var(--muted); }
+    .key span { display: inline-flex; align-items: center; gap: 7px; }
+    h2 { margin: 64px 0 0; font-size: 1.6rem; line-height: 1.15; font-weight: 800; }
+    h2 + p { margin: 6px 0 0; color: var(--muted); }
+    article { background: var(--paper); border-radius: 18px; padding: 22px 24px 12px; margin-top: 18px; scroll-margin-top: 20px; }
+    h3 { margin: 0; font-size: 1.25rem; line-height: 1.25; overflow-wrap: anywhere; }
+    article p { margin: 6px 0 0; max-width: 62ch; }
+    .what { color: var(--muted); }
+    ul { list-style: none; margin: 14px 0 0; padding: 0; }
+    li { display: grid; grid-template-columns: 1fr auto; gap: 2px 18px; padding: 10px 0; border-top: 1px solid var(--line); }
+    li a { overflow-wrap: anywhere; }
+    .when { color: var(--muted); font-size: .92rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    footer { margin-top: 48px; color: var(--muted); font-size: .95rem; max-width: 62ch; }
+    .home-link { position: fixed; right: 16px; bottom: 16px; z-index: 9999; padding: 8px 14px; border-radius: 999px; background: #15192B; color: #fff; font: 600 14px/1 system-ui, sans-serif; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+    .brief { display: none; }
+    @media (max-width: 560px) { .full { display: none; } .brief { display: inline; } tbody th { font-size: .95rem; padding-right: 10px; } .marks { min-width: 23px; max-width: 23px; gap: 3px; } .marks .mark { width: 10px; height: 10px; } article { padding: 18px 18px 8px; } li { grid-template-columns: 1fr; } th, td { padding-right: 4px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Open source contributions</h1>
+    <p class="lede" id="lede">Pull requests I've made to other people's public projects on GitHub.</p>
+    <div id="content"></div>
+    <noscript><p>This page needs JavaScript. You can also see <a href="https://github.com/search?q=author%3Afarooqashar+-user%3Afarooqashar&type=pullrequests">the same list on GitHub</a>.</p></noscript>
+    <footer id="foot"></footer>
+  </main>
+  <a class="home-link" href="/">More things I made with AI</a>
+  <script>
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const day = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    const count = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+    const slug = (repo) => repo.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const short = (repo) => repo.split("/")[1];
+
+    function project(p) {
+      return `<article id="${slug(p.repo)}">
+        <h3><a href="https://github.com/${esc(p.repo)}">${esc(p.repo)}</a></h3>
+        <p class="what">${esc(p.what)}</p>
+        <p>${esc(p.did)}</p>
+        <ul>${p.pulls.map((r) => `<li>
+          <a href="https://github.com/${esc(p.repo)}/pull/${r.number}">${esc(r.title)}</a>
+          <span class="when">${r.state === "merged" ? "Merged" : "Open since"} ${day(r.date)}</span></li>`).join("")}</ul>
+      </article>`;
+    }
+
+    function render({ updated, skipped, projects }) {
+      const pulls = projects.flatMap((p) => p.pulls);
+      const merged = pulls.filter((r) => r.state === "merged");
+      const open = pulls.length - merged.length;
+      const mergedProjects = projects.filter((p) => p.pulls.some((r) => r.state === "merged")).length;
+      const years = [];
+      const from = Math.min(...pulls.map((r) => +r.date.slice(0, 4)));
+      for (let y = from; y <= +updated.slice(0, 4); y++) years.push(y);
+
+      lede.textContent = `${count(merged.length, "pull request")} merged into ${count(mergedProjects, "public project")} since ${from}` +
+        (open ? `, and ${open} more waiting for review.` : ".");
+
+      const cell = (p, y) => {
+        const rows = p.pulls.filter((r) => +r.date.slice(0, 4) === y);
+        if (!rows.length) return "<td></td>";
+        const m = rows.filter((r) => r.state === "merged").length, o = rows.length - m;
+        const label = [m && `${m} merged`, o && `${o} open`].filter(Boolean).join(", ");
+        return `<td><div class="marks" role="img" aria-label="${label}">${rows.map((r) => `<span class="mark ${r.state}"></span>`).join("")}</div></td>`;
+      };
+      const group = (id, title, text) => {
+        const list = projects.filter((p) => p.group === id);
+        return list.length ? `<h2>${title}</h2><p>${text}</p>${list.map(project).join("")}` : "";
+      };
+
+      content.innerHTML = `
+        <div class="scroll"><table>
+          <caption>Pull requests by project and year</caption>
+          <thead><tr><th scope="col">Project</th>${years.map((y) => `<th scope="col" aria-label="${y}"><span class="full">${y}</span><span class="brief">’${String(y).slice(2)}</span></th>`).join("")}</tr></thead>
+          <tbody>${projects.map((p) => `<tr><th scope="row"><a href="#${slug(p.repo)}">${esc(short(p.repo))}</a></th>${years.map((y) => cell(p, y)).join("")}</tr>`).join("")}</tbody>
+        </table></div>
+        <p class="key"><span><i class="mark"></i>Merged</span>${open ? '<span><i class="mark open"></i>Open</span>' : ""}</p>
+        ${group("open-source", "Open source projects", "Released for anyone to use and change.")}
+        ${group("team", "Team and research projects", "Public code I worked on with a team at the time.")}`;
+      foot.textContent = `From GitHub on ${day(updated)}. Leaves out ${count(skipped, "pull request")} that only undid a change or closed without merging.`;
+    }
+
+    fetch("contributions.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(render).catch(() => {
+      content.innerHTML = '<p>The list didn\'t load. You can see <a href="https://github.com/search?q=author%3Afarooqashar+-user%3Afarooqashar&type=pullrequests">the same pull requests on GitHub</a>.</p>';
+    });
+  </script>
+  <!-- Feedback widget (github.com/farooqashar/feedback-relay) -->
+  <script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · Open source contributions" defer></script>
+</body>
+</html>

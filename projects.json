@@ -1569,6 +1569,40 @@
     "notes": "A browser-only vision board studio with hand-built SVG illustrations, draggable cards, four paper themes, and high-resolution PNG export. Start with the illustrated demo or a blank board. Drafts and photos stay in your browser; there is no account or server."
   },
   {
+    "id": "open-source",
+    "title": "Open Source Contributions",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-25T21:20:00.000Z",
+    "summary": "Every pull request I've had merged into someone else's public project since 2021, what each one changed, and what's still waiting for review.",
+    "builtWith": [
+      "Claude",
+      "GitHub API"
+    ],
+    "url": "/p/open-source/",
+    "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/open-source",
+    "color": "#1F6F54",
+    "glyph": "⑂",
+    "notes": "Claude pulled my pull requests from GitHub's public API, read what each one did and wrote a plain-language summary per project. The page is static: it reads one JSON file, and a small script refreshes that file when I want to add new work. Reverts and pull requests that closed without merging are left out."
+  },
+  {
+    "id": "status",
+    "title": "Status",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-25T21:21:00.000Z",
+    "summary": "Which of my public projects are up right now, with 90 days of history for each one. Checked automatically about every 15 minutes.",
+    "builtWith": [
+      "Claude",
+      "GitHub Actions"
+    ],
+    "url": "/p/status/",
+    "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/status",
+    "color": "#0F7B8A",
+    "glyph": "✓",
+    "notes": "A GitHub Actions job opens every site in this gallery on a schedule and saves the results to a separate branch, and this static page reads them. A site only counts as down after three failed tries in a row. New projects are monitored automatically, because the list comes from the same file that builds the gallery."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
