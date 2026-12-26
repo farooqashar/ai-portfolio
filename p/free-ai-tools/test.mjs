@@ -77,6 +77,15 @@ test('search matches across apostrophes, quotation marks and hyphens', () => {
   assert.deepEqual(findTools(tools, '“—”', []), tools);
 });
 
+test('search keeps C++ and C# distinct from each other and unrelated tools', () => {
+  const cpp = { name: 'C++ helper', category: 'coding' };
+  const csharp = { name: 'C# helper', category: 'coding' };
+  const unrelated = { name: 'Writing assistant', category: 'writing' };
+  const entries = [cpp, csharp, unrelated];
+  assert.deepEqual(findTools(entries, 'C++', []), [cpp]);
+  assert.deepEqual(findTools(entries, 'C#', []), [csharp]);
+});
+
 test('query and filters narrow results together', () => {
   assert.deepEqual(
     findTools(tools, 'Ollama', ['local', 'openSource', 'starred']).map(({ name }) => name),

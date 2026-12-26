@@ -13,12 +13,13 @@ const labels = new Map(categories.map(({ id, label }) => [id, label]));
 function normalize(value) {
   return value.toLowerCase().normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
-    .replace(/['‘’ʼ]/gu, '')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ');
+    .replace(/[‘’ʼ]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/\p{Dash_Punctuation}+/gu, ' ');
 }
 
 export function findTools(tools, query, enabled) {
-  const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
+  const terms = normalize(query).split(/[\s"]+/).filter(Boolean);
   return tools.filter((tool) => {
     if (!enabled.every((key) => tool[key] === true)) return false;
     if (!terms.length) return true;
