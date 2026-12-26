@@ -1620,6 +1620,24 @@
     "notes": "A GitHub Actions job opens every site in this gallery once a day and saves the results to a separate branch, and this static page reads them. A site only counts as down after three failed tries in a row. New projects are monitored automatically, because the list comes from the same file that builds the gallery."
   },
   {
+    "id": "free-ai-tools",
+    "title": "Free AI Tools Directory",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-26T00:25:00.000Z",
+    "summary": "Find free AI tools for chat, code, images, research and more, with clear notes on usage limits and which ones run on your laptop.",
+    "builtWith": [
+      "Devin",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "url": "/p/free-ai-tools/",
+    "color": "#675023",
+    "glyph": "✦",
+    "notes": "A one-time directory of 150 tools, inspired by FMHY’s dense lists and category navigation. Search and filter the snapshot in your browser; there’s no backend or automated freshness check."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",

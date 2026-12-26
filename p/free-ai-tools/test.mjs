@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { categories, tools } from './data.js';
+import { filters, findTools } from './search.js';
+
+test('snapshot has unique tools with usable links and all required data', () => {
+  assert.ok(tools.length >= 145);
+  const names = new Set();
+  const urls = new Set();
+  for (const tool of tools) {
+    for (const field of ['name', 'url', 'description', 'free', 'category']) {
+      assert.equal(typeof tool[field], 'string', field);
+      assert.ok(tool[field].trim(), field);
+    }
+    for (const { key } of filters) assert.equal(typeof tool[key], 'boolean', key);
+    assert.ok(categories.some(({ id }) => id === tool.category), tool.name);
+    const url = new URL(tool.url);
+    assert.equal(url.protocol, 'https:');
+    assert.ok(url.hostname.includes('.'));
+    assert.equal(url.username + url.password, '');
+    const name = tool.name.toLowerCase().trim();
+    const link = url.href.replace(/\/$/, '');
+    assert.ok(!names.has(name), tool.name);
+    assert.ok(!urls.has(link), tool.url);
+    names.add(name);
+    urls.add(link);
+  }
+});
+
+test('each category is populated and has one to three top picks', () => {
+  assert.equal(categories.length, 10);
+  assert.equal(new Set(categories.map(({ id }) => id)).size, categories.length);
+  for (const { id } of categories) {
+    const category = tools.filter((tool) => tool.category === id);
+    assert.ok(category.length, id);
+    const stars = category.filter((tool) => tool.starred).length;
+    assert.ok(stars >= 1 && stars <= 3, id);
+  }
+});
+
+test('search matches names, descriptions, free notes, categories and tags', () => {
+  const has = (query, name) => findTools(tools, query, []).some((tool) => tool.name === name);
+  assert.ok(has('WHISPER.CPP', 'whisper.cpp'));
+  assert.ok(has('lightweight native', 'whisper.cpp'));
+  assert.ok(has('daily usage limits', 'Duck.ai'));
+  assert.ok(has('Research Search Docs', 'Perplexity'));
+  assert.equal(has('Leonardo.Ai typography', 'Leonardo.Ai'), false);
+  assert.ok(has('runs on your laptop', 'Ollama'));
+  assert.ok(has('open source comfyuI node', 'ComfyUI'));
+});
+
+test('query and filters narrow results together', () => {
+  assert.deepEqual(
+    findTools(tools, 'Ollama', ['local', 'openSource', 'starred']).map(({ name }) => name),
+    ['Ollama'],
+  );
+  assert.deepEqual(findTools(tools, 'ChatGPT', ['local', 'openSource']), []);
+});
+
+test('blank query returns every tool; an unmatched query returns none', () => {
+  assert.deepEqual(findTools(tools, '   ', []), tools);
+  assert.deepEqual(findTools([], 'whisper', []), []);
+  assert.deepEqual(findTools(tools, 'xyzzy not a tool', []), []);
+});

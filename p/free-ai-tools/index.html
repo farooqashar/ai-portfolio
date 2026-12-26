@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical directory of free AI tools, with clear notes on quotas, licenses, and what runs locally.">
+  <meta name="color-scheme" content="dark light">
+  <title>Free AI Tools Directory</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#directory">Skip to tools</a>
+  <header class="topbar" id="top">
+    <div class="wrap topbar-inner">
+      <a class="wordmark" href="#top"><span class="brand-icon" aria-hidden="true">✦</span> Free AI Tools</a>
+      <div class="top-actions">
+        <a href="/" class="portfolio-link"><span aria-hidden="true">↖</span> AI Portfolio</a>
+        <button id="theme" class="theme" type="button" aria-label="Light theme" aria-pressed="false" title="Toggle light theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14a9 9 0 0 1-10.9-10.8A9 9 0 1 0 20.8 14Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span aria-hidden="true"></span> THE FIELD GUIDE TO FREE AI</p>
+      <h1 id="page-title">Free AI Tools <span>Directory</span></h1>
+      <p class="lede">Find AI tools you can actually use for free. See what each one does, where the limits are, and what you can run yourself.</p>
+      <div class="snapshot">
+        <span id="total"></span>
+        <span class="snapshot-date">Last checked: <time datetime="2026-12-26">December 26, 2026</time></span>
+      </div>
+      <div class="intro-art" aria-hidden="true">
+        <svg viewBox="0 0 290 190" fill="none">
+          <circle cx="157" cy="97" r="73"/><circle cx="157" cy="97" r="47"/><circle cx="157" cy="97" r="91" stroke-dasharray="2 6"/>
+          <path d="M23 97h253M157 3v184M91 31l132 132M91 163 223 31" opacity=".35"/>
+          <path class="art-star" d="M157 48c4 29 19 44 48 49-29 4-44 19-48 48-5-29-20-44-49-48 29-5 44-20 49-49Z"/>
+          <path d="M62 54v18m-9-9h18m156 60v20m-10-10h20m-17-91v12m-6-6h12M96 128v12m-6-6h12"/>
+          <circle cx="84" cy="97" r="3" class="art-star"/><circle cx="157" cy="24" r="3" class="art-star"/>
+        </svg>
+      </div>
+    </section>
+    <div class="layout">
+      <aside class="sidebar">
+        <button type="button" id="category-toggle" aria-expanded="false" aria-controls="category-nav">Browse categories <span aria-hidden="true">⌄</span></button>
+        <nav id="category-nav" aria-label="Tool categories">
+          <p class="eyebrow nav-title">BROWSE CATEGORIES</p>
+          <div id="category-links"></div>
+        </nav>
+        <p class="sidebar-note"><span aria-hidden="true">★</span> Top picks are good places to start.</p>
+      </aside>
+      <main id="directory" tabindex="-1">
+        <section class="controls" aria-label="Search and filter tools">
+          <label for="query" class="sr-only">Search tools</label>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+            <input id="query" type="search" placeholder="Search tools, categories, or what’s free…" autocomplete="off" spellcheck="false" aria-keyshortcuts="/ Control+K Meta+K">
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+          <div class="control-row">
+            <div id="filters" class="filters" role="group" aria-label="Filter by access"></div>
+            <button id="reset" type="button" hidden>Reset</button>
+          </div>
+        </section>
+        <div class="results-bar"><p id="result-count" role="status"></p><span>WHAT’S FREE</span></div>
+        <noscript><p class="empty">This directory needs JavaScript to show and filter the tool list.</p></noscript>
+        <div id="results"></div>
+      </main>
+    </div>
+    <footer class="footer">
+      <p>A one-time snapshot, not a live feed. Free plans and licensing can change. Local tools use your hardware and may require separate model downloads.</p>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+</body>
+</html>
