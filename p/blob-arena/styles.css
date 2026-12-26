@@ -782,19 +782,22 @@ kbd {
     display: none;
   }
   .hud-bottom-left {
-    top: 64px;
-    bottom: auto;
+    bottom: 8px;
+    left: 12px;
   }
   .stat-pill {
     padding: 6px 10px;
     gap: 10px;
   }
+  .touch-actions {
+    gap: 8px;
+  }
   .touch-btn {
-    width: 52px;
-    height: 52px;
+    width: 46px;
+    height: 46px;
   }
   .hud-bottom-right {
-    bottom: 16px;
-    right: 92px;
+    bottom: 8px;
+    right: 12px;
   }
 }
