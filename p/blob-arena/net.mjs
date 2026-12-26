@@ -252,7 +252,7 @@ export class RoomNetwork {
           if (this._bcHeartbeat) clearInterval(this._bcHeartbeat);
           this._bcHeartbeat = setInterval(() => {
             if (this.mode === "guest" && this._via === "bc" && this._bc) {
-              if (Date.now() - this._lastHostSnapAt > 3500) {
+              if (Date.now() - this._lastHostSnapAt > 15000) {
                 this.cb.onHostLost?.(norm);
                 return;
               }
