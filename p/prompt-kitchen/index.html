@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Kitchen — Fill-In AI Prompt Recipes</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="description" content="84 fill-in prompt recipes across 7 use cases, sourced from OpenAI, Anthropic, Google, and community guides, plus a client-side Prompt Fixer checklist.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="brand-eyebrow">Static Prompt Library</div>
+        <h1>Prompt Kitchen</h1>
+        <p class="hero-sub">
+          Well-sourced prompt recipes you fill in like ingredients — copy the finished prompt, launch it straight into ChatGPT or Claude, or test your own prompt in the Prompt Fixer.
+        </p>
+      </div>
+      <div class="mode-tabs" role="tablist" aria-label="Prompt Kitchen views">
+        <button id="tab-recipes" class="mode-tab" role="tab" aria-selected="true" aria-controls="panel-recipes" type="button">
+          Recipes <span id="total-count" class="count-pill">84</span>
+        </button>
+        <button id="tab-fixer" class="mode-tab" role="tab" aria-selected="false" aria-controls="panel-fixer" type="button">
+          Prompt Fixer
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="panel-recipes" role="tabpanel" aria-labelledby="tab-recipes">
+        <div class="controls">
+          <div class="search-row">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="search-input" type="search" placeholder="Search recipes, slots, techniques, or sources (e.g. SQL, STAR, few-shot)..." autocomplete="off" aria-label="Search prompt recipes">
+              <span class="search-kbd" aria-hidden="true">/</span>
+            </div>
+            <button id="fav-filter-btn" class="btn" type="button" aria-pressed="false">
+              ★ Favorites <span id="fav-count" class="count-pill">0</span>
+            </button>
+          </div>
+          <div id="cat-bar" class="cat-bar" role="group" aria-label="Filter by use case"></div>
+        </div>
+
+        <div class="results-bar">
+          <div id="results-status" aria-live="polite">Loading recipes...</div>
+          <button id="reset-filters-btn" class="btn small" type="button" hidden>Clear filters</button>
+        </div>
+
+        <ul id="recipe-grid" class="recipe-grid"></ul>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <h3>No matching recipes</h3>
+          <p id="empty-message">Try a broader search or switch back to all categories.</p>
+          <button id="empty-reset-btn" class="btn small" type="button">Show all recipes</button>
+        </div>
+      </section>
+
+      <section id="panel-fixer" class="fixer-view" role="tabpanel" aria-labelledby="tab-fixer" hidden>
+        <div class="fixer-card">
+          <h2>Prompt Fixer</h2>
+          <p class="sub">Paste any prompt to check what's missing across four essentials: Goal, Context, Format, and Examples. Runs 100% locally in your browser — no AI call.</p>
+          <div class="wb-mini-actions" style="margin-bottom: 10px; flex-wrap: wrap;">
+            <button id="fixer-sample-weak" class="btn small" type="button">Try weak prompt</button>
+            <button id="fixer-sample-strong" class="btn small" type="button">Try strong prompt</button>
+            <button id="fixer-clear" class="btn small" type="button">Clear</button>
+          </div>
+          <textarea id="fixer-input" class="fixer-textarea" placeholder="Paste your prompt here... e.g. 'Write a summary of my project update'"></textarea>
+          <div class="fixer-meta">
+            <span id="fixer-stats">0 words · 0 chars</span>
+            <span>Client-side heuristic check</span>
+          </div>
+          <div class="launch-bar">
+            <button id="fixer-copy" class="btn primary" type="button">Copy prompt</button>
+            <button id="fixer-chatgpt" class="btn" type="button">Open in ChatGPT ↗</button>
+            <button id="fixer-claude" class="btn" type="button">Open in Claude ↗</button>
+            <button id="fixer-gemini" class="btn" type="button">Copy for Gemini ↗</button>
+          </div>
+        </div>
+
+        <div class="fixer-card">
+          <div class="score-head">
+            <h2 style="margin: 0; font-size: 1.2rem;">Readiness Checklist</h2>
+            <span id="fixer-score" class="score-badge">0 / 4</span>
+          </div>
+          <div class="score-bar" aria-hidden="true">
+            <div id="fixer-bar-fill" class="score-bar-fill" style="width: 0%;"></div>
+          </div>
+          <p id="fixer-verdict" class="sub" style="margin-bottom: 4px;">Paste a prompt to inspect it.</p>
+          <ul id="fixer-checklist" class="check-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>100% static · Favorites saved in your browser · No account or API calls</span>
+      <span>Sourced from OpenAI, Anthropic, Google, DAIR.AI, Learn Prompting, Midjourney &amp; community guides · <a href="/p/ai-tech-vocabulary/">AI &amp; tech vocabulary →</a></span>
+    </footer>
+  </div>
+
+  <dialog id="workbench" class="workbench" aria-labelledby="wb-title">
+    <div class="wb-shell">
+      <div class="wb-head">
+        <div>
+          <span id="wb-category" class="cat-badge"></span>
+          <h2 id="wb-title"></h2>
+          <p id="wb-summary"></p>
+        </div>
+        <div class="wb-head-actions">
+          <button id="wb-fav" class="btn small" type="button" aria-pressed="false">☆ Save</button>
+          <button id="wb-share" class="btn small" type="button" title="Copy direct link to this recipe">Link</button>
+          <button id="wb-close" class="btn small" type="button" aria-label="Close recipe">✕</button>
+        </div>
+      </div>
+
+      <div class="wb-body">
+        <div class="wb-columns">
+          <div class="wb-panel">
+            <div class="wb-panel-head">
+              <h3>Ingredients (Fill-In Slots)</h3>
+              <div class="wb-mini-actions">
+                <button id="wb-fill-sample" class="btn small" type="button">Fill sample</button>
+                <button id="wb-clear-slots" class="btn small" type="button">Clear</button>
+              </div>
+            </div>
+            <form id="wb-slot-form" class="slot-form"></form>
+          </div>
+
+          <div class="wb-panel">
+            <div class="wb-panel-head">
+              <h3>Finished Prompt</h3>
+              <span id="wb-slot-status" class="count-pill"></span>
+            </div>
+            <div id="wb-preview" class="prompt-preview" tabindex="0" aria-label="Finished prompt preview"></div>
+            <div class="launch-bar">
+              <button id="wb-copy" class="btn primary" type="button">Copy prompt</button>
+              <button id="wb-chatgpt" class="btn" type="button">Open in ChatGPT ↗</button>
+              <button id="wb-claude" class="btn" type="button">Open in Claude ↗</button>
+              <button id="wb-gemini" class="btn" type="button">Copy for Gemini ↗</button>
+            </div>
+            <p class="launch-note">ChatGPT &amp; Claude prefill your prompt automatically. Gemini doesn't support URL prefill, so clicking it copies the prompt and opens Gemini.</p>
+          </div>
+        </div>
+
+        <div class="why-box">
+          <h3>Why it works · <span id="wb-technique"></span></h3>
+          <p id="wb-why"></p>
+          <div class="why-meta">
+            <div id="wb-vocab" class="vocab-links"></div>
+            <div>Source: <a id="wb-source" href="#" target="_blank" rel="noopener noreferrer"></a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <a class="home-link" href="/">More things I made with AI</a>
+  <!-- Feedback widget (github.com/farooqashar/feedback-relay) -->
+  <script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · Prompt Kitchen" data-bottom="58" defer></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
