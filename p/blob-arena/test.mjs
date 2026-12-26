@@ -37,6 +37,14 @@ test("mass scaling and name sanitization behave cleanly", () => {
   assert.equal(sanitizeName("  Ashar\u0007  "), "Ashar");
   assert.equal(sanitizeName("   ", "Blob"), "Blob");
   assert.equal(sanitizeName("abcdefghijklmnopqrstuv").length, 16);
+
+  const engine = new ArenaEngine({ botCount: 0, foodCount: 0, prismFoodCount: 0, virusCount: 0, random: seededRandom(7) });
+  const p = engine.addPlayer({ id: "p1", name: "Guard", skin: "cyan" });
+  engine.setInput("p1", 0.5, -0.25);
+  engine.setInput("p1", Infinity, 0);
+  engine.setInput("p1", NaN, 1);
+  assert.equal(p.input.dx, 0.5);
+  assert.equal(p.input.dy, -0.25);
 });
 
 test("eating food increases mass and respawns pellets", () => {

@@ -258,11 +258,12 @@ export class ArenaEngine {
   setInput(id, dx, dy) {
     const p = this.players.get(id);
     if (!p || !p.alive) return;
+    if (!Number.isFinite(dx) || !Number.isFinite(dy)) return;
     const len = hypot(dx, dy);
     if (len > 1) {
       p.input.dx = dx / len;
       p.input.dy = dy / len;
-    } else if (Number.isFinite(dx) && Number.isFinite(dy)) {
+    } else {
       p.input.dx = dx;
       p.input.dy = dy;
     }
