@@ -1771,6 +1771,25 @@
     "notes": "Built on OpenClaw, an open-source agent, with Claude as the model. It runs as its own user without admin rights on a 2 GB server, opens no ports of its own, and answers only me, even in shared channels. The whole setup is scripted, so I can rebuild it on a new server. It's different from Ashistant, my Discord bot: Ashistant answers fixed slash commands for everyone on my server and needs no machine of its own, while this one holds a conversation, remembers things and can work on a real computer."
   },
   {
+    "id": "website-lab",
+    "title": "Website Lab",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-26T15:50:13.000Z",
+    "summary": "A gallery of 100 different takes on my personal website, from a newspaper to a terminal. Browse the concepts and try the versions that are live.",
+    "builtWith": [
+      "Devin",
+      "React",
+      "Vite",
+      "GitHub Pages"
+    ],
+    "url": "https://farooqashar.github.io/website-lab/",
+    "repo": "https://github.com/farooqashar/website-lab",
+    "color": "#344D73",
+    "glyph": "W",
+    "notes": "I asked Devin to explore how the same personal site content could work in very different formats. The lab is one static React app, with a separate link for each design so they can be shared and compared."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
