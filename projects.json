@@ -1620,6 +1620,26 @@
     "notes": "A GitHub Actions job opens every site in this gallery once a day and saves the results to a separate branch, and this static page reads them. A site only counts as down after three failed tries in a row. New projects are monitored automatically, because the list comes from the same file that builds the gallery."
   },
   {
+    "id": "agent-army",
+    "title": "200 agents, 109 blank pages",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-26T00:38:55.492Z",
+    "summary": "I sent 200 AI agents to plan trips at once. All of them said \"done,\" and 109 had turned in nothing. Replay the run and read every pitch.",
+    "builtWith": [
+      "Claude",
+      "Microsoft Foundry",
+      "gpt-oss-120b",
+      "Python",
+      "Oracle Cloud"
+    ],
+    "url": "/p/agent-army/",
+    "color": "#FFCE00",
+    "glyph": "2",
+    "notes": "I deployed gpt-oss-120b on eight rented MI300 chips in Azure and ran a Claude-written script from my Oracle server: 200 travel agents, 64 at a time, plus a judge. The first run reported 200 of 200 finished, but 109 pitches were blank, so Claude raised the length limit and made the script check the work. The second run got all 200 in 45 seconds. The page replays the real finish times, and its fact checks are covered by tests.",
+    "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/agent-army"
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
