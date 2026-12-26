@@ -1657,6 +1657,25 @@
     "notes": "Plain HTML, CSS and ES modules with no build step or API calls. Eighty-four curated recipes (12 each across writing, coding, research, studying, career, planning and images) are credited to official prompting guides from OpenAI, Anthropic and Google plus well-known community collections. Each recipe has fill-in slots, live preview, a short 'why it works' note linked to the AI & tech vocabulary page, and direct launch links for ChatGPT and Claude (with copy fallback for Gemini). Favorites stay in localStorage, and the Prompt Fixer checks any pasted prompt for goal, context, format and examples locally in the browser."
   },
   {
+    "id": "blob-arena",
+    "title": "Blob Arena",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-25T23:54:00.000Z",
+    "summary": "A multiplayer agar.io-style arena game where you eat glowing pellets and smaller rivals to grow. Play solo against smart bots or invite friends with a shared room link — no accounts required.",
+    "builtWith": [
+      "HTML5 Canvas",
+      "WebRTC",
+      "PeerJS",
+      "Web Audio API"
+    ],
+    "url": "/p/blob-arena/",
+    "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/blob-arena",
+    "color": "#0891B2",
+    "glyph": "◉",
+    "notes": "Built as a static ES-module game with a 60Hz simulation engine, organic squishy-blob rendering, synthesized Web Audio sound effects, and smart bots with distinct playstyles. Friends join straight from a ?room= invite link over WebRTC DataChannels (PeerJS) with BroadcastChannel fallback for same-browser play and automatic host promotion."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
