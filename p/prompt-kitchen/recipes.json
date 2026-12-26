@@ -1,0 +1,3470 @@
+[
+  {
+    "id": "executive-summary-distiller",
+    "title": "Executive Summary Distiller",
+    "category": "writing",
+    "summary": "Compress a long doc or memo into a tight decision-ready brief for busy leaders.",
+    "technique": "Role + Output Format",
+    "template": "You are an executive communications editor. Distill the {document_type} below for {audience}.\n\nReturn:\n1. A 2-sentence bottom line up front (BLUF).\n2. Exactly 3 key takeaways (1 line each).\n3. Open risks or decisions needed, if any.\n\nKeep the whole summary under {word_limit} words and avoid filler or corporate buzzwords.\n\nSource text:\n\"\"\"\n{source_text}\n\"\"\"",
+    "slots": [
+      {
+        "key": "document_type",
+        "label": "Document type",
+        "placeholder": "Q3 engineering postmortem"
+      },
+      {
+        "key": "audience",
+        "label": "Target audience",
+        "placeholder": "VP of Product and engineering leads"
+      },
+      {
+        "key": "word_limit",
+        "label": "Word limit",
+        "placeholder": "150"
+      },
+      {
+        "key": "source_text",
+        "label": "Text to summarize",
+        "placeholder": "Paste your memo, doc, or notes here...",
+        "multiline": true
+      }
+    ],
+    "why": "Delimiting the source text with triple quotes separates instructions from data, while an explicit numbered schema and word cap prevent rambling summaries.",
+    "vocab": [
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      },
+      {
+        "label": "Context window",
+        "slug": "context-window"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    }
+  },
+  {
+    "id": "tone-and-voice-calibrator",
+    "title": "Tone & Voice Calibrator",
+    "category": "writing",
+    "summary": "Rewrite a rough draft to match a target voice using a short writing sample as an anchor.",
+    "technique": "Few-shot prompting",
+    "template": "Rewrite the draft below for {audience} in a {tone} voice.\n\nMatch the rhythm, sentence length, and vocabulary of this style sample:\n<style_sample>\n{style_sample}\n</style_sample>\n\nRules:\n- Keep all factual claims from the original draft.\n- Do not add new claims or fluff.\n\nDraft:\n<draft>\n{draft}\n</draft>",
+    "slots": [
+      {
+        "key": "audience",
+        "label": "Audience",
+        "placeholder": "early-stage founders"
+      },
+      {
+        "key": "tone",
+        "label": "Target tone",
+        "placeholder": "warm, direct, and conversational"
+      },
+      {
+        "key": "style_sample",
+        "label": "Style sample (2–4 sentences)",
+        "placeholder": "Paste a short paragraph that sounds like the voice you want...",
+        "multiline": true
+      },
+      {
+        "key": "draft",
+        "label": "Draft to rewrite",
+        "placeholder": "Paste your rough draft here...",
+        "multiline": true
+      }
+    ],
+    "why": "Showing a short style sample locks in cadence far better than adjectives alone, and XML tags cleanly separate the reference voice from the draft being edited.",
+    "vocab": [
+      {
+        "label": "Few-shot prompting",
+        "slug": "few-shot-prompting"
+      },
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      }
+    ],
+    "source": {
+      "name": "Anthropic Prompt Engineering Overview",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+    }
+  },
+  {
+    "id": "cold-outreach-email",
+    "title": "Sharp Cold Outreach Email",
+    "category": "writing",
+    "summary": "Draft a short, human outreach email with a clear hook and low-friction ask.",
+    "technique": "Constraint-driven drafting",
+    "template": "Write a cold email to {recipient_role} about {topic}.\n\nContext about why I am reaching out:\n{hook}\n\nMy ask: {call_to_action}\n\nConstraints:\n- Subject line under 6 words, lowercase-friendly, no clickbait.\n- Body under 90 words, 3 short paragraphs max.\n- No 'I hope this email finds you well' or 'I wanted to reach out'.\n- End with a low-pressure yes/no question.",
+    "slots": [
+      {
+        "key": "recipient_role",
+        "label": "Recipient & role",
+        "placeholder": "Staff engineer leading payments at Stripe"
+      },
+      {
+        "key": "topic",
+        "label": "Topic",
+        "placeholder": "an open-source webhook testing tool I built"
+      },
+      {
+        "key": "hook",
+        "label": "Specific hook / relevance",
+        "placeholder": "Read their blog post on idempotency keys and noticed they mentioned local replay pain."
+      },
+      {
+        "key": "call_to_action",
+        "label": "Call to action",
+        "placeholder": "Ask if they'd glance at a 2-minute demo link"
+      }
+    ],
+    "why": "Negative constraints ('no clickbait', 'no filler openers') steer the model away from generic marketing clichés, while a strict word budget forces clarity.",
+    "vocab": [
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      },
+      {
+        "label": "Prompt",
+        "slug": "prompt"
+      }
+    ],
+    "source": {
+      "name": "Google Workspace Prompting Guide 101",
+      "url": "https://workspace.google.com/resources/ai/"
+    }
+  },
+  {
+    "id": "ruthless-line-editor",
+    "title": "Ruthless Line Editor",
+    "category": "writing",
+    "summary": "Tighten prose by cutting bloat, weak verbs, and passive voice while explaining each edit.",
+    "technique": "Structured Critique",
+    "template": "Act as a senior copy editor for {publication_style}. Edit the passage below to make it sharper, clearer, and roughly {cut_percent}% shorter without losing meaning.\n\nOutput two sections:\n1. **Edited version** — ready to publish.\n2. **Edit log** — a Markdown table with columns: Original phrase | Revised phrase | Why it's stronger.\n\nPassage:\n\"\"\"\n{passage}\n\"\"\"",
+    "slots": [
+      {
+        "key": "publication_style",
+        "label": "Publication style",
+        "placeholder": "The Economist / Stripe Press"
+      },
+      {
+        "key": "cut_percent",
+        "label": "Target cut (%)",
+        "placeholder": "25"
+      },
+      {
+        "key": "passage",
+        "label": "Passage to edit",
+        "placeholder": "Paste the paragraph or essay section to tighten...",
+        "multiline": true
+      }
+    ],
+    "why": "Asking for an edit log forces the model to justify every change, making it easier to accept only the improvements you agree with.",
+    "vocab": [
+      {
+        "label": "Human in the loop",
+        "slug": "hitl"
+      },
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      }
+    ],
+    "source": {
+      "name": "Anthropic Prompt Library",
+      "url": "https://docs.anthropic.com/en/prompt-library/library"
+    }
+  },
+  {
+    "id": "difficult-message-diplomat",
+    "title": "Difficult Message Diplomat",
+    "category": "writing",
+    "summary": "Turn a frustrated or blunt draft into a calm, firm, constructive message.",
+    "technique": "Multi-variant Drafting",
+    "template": "I need to send a difficult message to {recipient} about {situation}.\n\nWhat I actually want to say (raw notes):\n{raw_thoughts}\n\nGoal: {desired_outcome}\n\nGive me 3 versions:\n1. **Warm & collaborative** — preserves the relationship first.\n2. **Direct & neutral** — factual, brief, zero defensiveness.\n3. **Firm boundary** — polite but unmistakable.\n\nKeep each version under 120 words.",
+    "slots": [
+      {
+        "key": "recipient",
+        "label": "Recipient",
+        "placeholder": "a client who keeps expanding scope"
+      },
+      {
+        "key": "situation",
+        "label": "Situation",
+        "placeholder": "three extra features requested after sign-off"
+      },
+      {
+        "key": "raw_thoughts",
+        "label": "Your raw thoughts",
+        "placeholder": "We already agreed on v1 scope and I can't ship these extras by Friday without pushing the date or billing extra.",
+        "multiline": true
+      },
+      {
+        "key": "desired_outcome",
+        "label": "Desired outcome",
+        "placeholder": "Move new requests to phase 2 and keep Friday's launch"
+      }
+    ],
+    "why": "Generating three calibrated options along a tone spectrum lets you pick the exact firmness level instead of iterating five times.",
+    "vocab": [
+      {
+        "label": "Temperature",
+        "slug": "temperature"
+      },
+      {
+        "label": "Prompt",
+        "slug": "prompt"
+      }
+    ],
+    "source": {
+      "name": "Google Gemini Prompt Design Strategies",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
+  },
+  {
+    "id": "blog-post-outline-architect",
+    "title": "Essay & Blog Outline Architect",
+    "category": "writing",
+    "summary": "Build a non-generic outline with a clear thesis, tension, concrete examples, and section beats.",
+    "technique": "Chain of thought",
+    "template": "Help me outline an article titled or about: {topic}.\nTarget reader: {audience}.\nCore thesis or contrarian angle: {thesis}.\n\nBefore writing the outline, briefly list 3 clichés most articles on this topic repeat so we avoid them.\n\nThen produce a section-by-section outline with:\n- Working heading\n- Main point (1 sentence)\n- One concrete example, story, or data point to include\n- Transition hook into the next section",
+    "slots": [
+      {
+        "key": "topic",
+        "label": "Article topic",
+        "placeholder": "Why small static web tools beat bloated SaaS"
+      },
+      {
+        "key": "audience",
+        "label": "Target reader",
+        "placeholder": "indie developers and technical product managers"
+      },
+      {
+        "key": "thesis",
+        "label": "Core thesis / angle",
+        "placeholder": "Zero-backend HTML pages ship faster, never break from API bills, and stay useful for years."
+      }
+    ],
+    "why": "Explicitly surfacing common clichés first acts as a reasoning step that steers the outline away from predictable, generic listicle structure.",
+    "vocab": [
+      {
+        "label": "Chain of thought",
+        "slug": "chain-of-thought"
+      },
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      }
+    ],
+    "source": {
+      "name": "DAIR.AI Prompt Engineering Guide",
+      "url": "https://www.promptingguide.ai/"
+    }
+  },
+  {
+    "id": "technical-doc-plain-english",
+    "title": "Plain-English Technical Explainer",
+    "category": "writing",
+    "summary": "Translate dense technical specs or docs into clear, jargon-free documentation.",
+    "technique": "Audience Grounding",
+    "template": "Rewrite the technical explanation below so that {audience} can understand it on the first read.\n\nRequirements:\n- Replace jargon with plain words, or define any unavoidable term in 1 short clause.\n- Use one everyday analogy.\n- Keep all technical facts accurate — do not oversimplify to the point of being wrong.\n- Format as: One-line summary, How it works (3–4 short bullets), and Everyday analogy.\n\nTechnical text:\n\"\"\"\n{technical_text}\n\"\"\"",
+    "slots": [
+      {
+        "key": "audience",
+        "label": "Target reader",
+        "placeholder": "a smart non-engineer or new junior developer"
+      },
+      {
+        "key": "technical_text",
+        "label": "Technical text",
+        "placeholder": "Paste the RFC, docs paragraph, or spec here...",
+        "multiline": true
+      }
+    ],
+    "why": "Pairing an accessibility goal ('plain words + analogy') with an accuracy guardrail ('do not oversimplify') prevents the model from drifting into vague hand-waving.",
+    "vocab": [
+      {
+        "label": "Grounding",
+        "slug": "grounding"
+      },
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    }
+  },
+  {
+    "id": "changelog-release-notes",
+    "title": "User-Friendly Release Notes",
+    "category": "writing",
+    "summary": "Turn raw commit logs or PR titles into scannable, benefit-focused release notes.",
+    "technique": "Structured Transformation",
+    "template": "Turn the raw engineering changes below for {product_name} into customer-facing release notes.\n\nGroup items under only the headings that apply: **New**, **Improved**, **Fixed**.\nRules:\n- Lead each bullet with what the user can now do, not internal file names or PR numbers.\n- Skip purely internal refactors unless they affect speed or reliability.\n- Keep each bullet to one crisp sentence.\n\nRaw changes:\n{changes}",
+    "slots": [
+      {
+        "key": "product_name",
+        "label": "Product name",
+        "placeholder": "Prompt Kitchen"
+      },
+      {
+        "key": "changes",
+        "label": "Commits or PR list",
+        "placeholder": "Paste git log or PR titles here...",
+        "multiline": true
+      }
+    ],
+    "why": "Specifying inclusion/exclusion rules ('skip internal refactors') and perspective ('what the user can now do') turns messy git logs into clean product copy in one pass.",
+    "vocab": [
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      },
+      {
+        "label": "Context engineering",
+        "slug": "context-engineering"
+      }
+    ],
+    "source": {
+      "name": "Anthropic Prompt Library",
+      "url": "https://docs.anthropic.com/en/prompt-library/library"
+    }
+  },
+  {
+    "id": "argument-steelman-checker",
+    "title": "Op-Ed & Memo Red-Teamer",
+    "category": "writing",
+    "summary": "Stress-test a persuasive draft by finding its weakest claims and strongest counterarguments.",
+    "technique": "Adversarial Roleplay",
+    "template": "Read my draft below as a skeptical but fair {critic_persona}. Your job is to strengthen my argument before I publish it.\n\nProvide:\n1. The 3 weakest claims or unsupported leaps (quote the exact phrase).\n2. The single strongest counterargument a smart opponent would make.\n3. Specific suggestions for evidence, caveats, or rewrites that would make the piece harder to dismiss.\n\nDraft:\n\"\"\"\n{draft}\n\"\"\"",
+    "slots": [
+      {
+        "key": "critic_persona",
+        "label": "Skeptical reader persona",
+        "placeholder": "experienced CFO / peer reviewer / skeptical engineer"
+      },
+      {
+        "key": "draft",
+        "label": "Your draft",
+        "placeholder": "Paste your memo, proposal, or essay draft...",
+        "multiline": true
+      }
+    ],
+    "why": "Asking for a 'skeptical but fair' critic and requiring exact quotes avoids generic flattery and anchors feedback in specific sentences you can actually fix.",
+    "vocab": [
+      {
+        "label": "System prompt",
+        "slug": "system-prompt"
+      },
+      {
+        "label": "Human in the loop",
+        "slug": "hitl"
+      }
+    ],
+    "source": {
+      "name": "Learn Prompting",
+      "url": "https://learnprompting.org/docs/introduction"
+    }
+  },
+  {
+    "id": "headline-hook-workshop",
+    "title": "Headline & Hook Workshop",
+    "category": "writing",
+    "summary": "Generate 10 distinct title and opening-hook angles without clickbait.",
+    "technique": "Structured Brainstorming",
+    "template": "Generate 10 headline + opening-sentence pairs for a {format} about {topic}.\nTarget audience: {audience}.\n\nGive me 2 options in each of these 5 angles:\n1. Concrete benefit\n2. Curiosity / surprising observation\n3. Contrarian take\n4. Direct how-to\n5. Story / specific moment\n\nRules: No cheesy clickbait ('You won't believe', 'Ultimate guide'). Keep every headline under 10 words.",
+    "slots": [
+      {
+        "key": "format",
+        "label": "Content format",
+        "placeholder": "blog post / newsletter / talk"
+      },
+      {
+        "key": "topic",
+        "label": "Topic",
+        "placeholder": "building a personal AI portfolio with static sites"
+      },
+      {
+        "key": "audience",
+        "label": "Audience",
+        "placeholder": "software engineers and builders"
+      }
+    ],
+    "why": "Bucketing brainstorms into distinct angles forces genuine variety instead of ten minor rephrasings of the same headline.",
+    "vocab": [
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      },
+      {
+        "label": "Temperature",
+        "slug": "temperature"
+      }
+    ],
+    "source": {
+      "name": "Google Workspace Prompting Guide 101",
+      "url": "https://workspace.google.com/resources/ai/"
+    }
+  },
+  {
+    "id": "meeting-notes-to-followup",
+    "title": "Meeting Notes to Follow-Up Email",
+    "category": "writing",
+    "summary": "Convert messy scratchpad notes into a clean recap with owners and deadlines.",
+    "technique": "Information Extraction",
+    "template": "Turn these rough meeting notes from {meeting_name} into a concise follow-up email to {attendees}.\n\nStructure:\n- **Decisions made** (bullets)\n- **Action items** (Markdown table: Owner | Task | Due date — mark '[TBD]' if missing, never invent dates)\n- **Open questions** (only if any remain)\n\nRough notes:\n\"\"\"\n{notes}\n\"\"\"",
+    "slots": [
+      {
+        "key": "meeting_name",
+        "label": "Meeting name",
+        "placeholder": "Q4 Launch Sync"
+      },
+      {
+        "key": "attendees",
+        "label": "Recipients",
+        "placeholder": "the product and design team"
+      },
+      {
+        "key": "notes",
+        "label": "Raw meeting notes",
+        "placeholder": "Paste rough bullets or transcript excerpt...",
+        "multiline": true
+      }
+    ],
+    "why": "Instructing the model to mark missing owners or dates as '[TBD]' instead of guessing is a classic anti-hallucination guardrail for extraction tasks.",
+    "vocab": [
+      {
+        "label": "Hallucination",
+        "slug": "hallucination"
+      },
+      {
+        "label": "Grounding",
+        "slug": "grounding"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    }
+  },
+  {
+    "id": "social-thread-adapter",
+    "title": "Long-Form to Short Post Adapter",
+    "category": "writing",
+    "summary": "Distill an essay or project write-up into a crisp LinkedIn or X post without cringe.",
+    "technique": "Format Adaptation",
+    "template": "Adapt the source write-up below into a {platform} post.\n\nVoice: {voice}.\nRequirements:\n- Open with a concrete observation or result (no 'Excited to announce!').\n- Highlight 2–3 specific takeaways or numbers from the text.\n- End with one natural question or link placeholder [LINK].\n- No hashtags unless truly essential (max 2), and no emojis unless requested.\n\nSource write-up:\n\"\"\"\n{source_text}\n\"\"\"",
+    "slots": [
+      {
+        "key": "platform",
+        "label": "Platform",
+        "placeholder": "LinkedIn / X / Bluesky"
+      },
+      {
+        "key": "voice",
+        "label": "Voice",
+        "placeholder": "builder sharing lessons learned, understated and specific"
+      },
+      {
+        "key": "source_text",
+        "label": "Source write-up",
+        "placeholder": "Paste your blog post, README, or notes...",
+        "multiline": true
+      }
+    ],
+    "why": "Explicitly banning platform clichés and anchoring on specific numbers from the source prevents generic AI-sounding social posts.",
+    "vocab": [
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      },
+      {
+        "label": "Grounding",
+        "slug": "grounding"
+      }
+    ],
+    "source": {
+      "name": "Awesome ChatGPT Prompts",
+      "url": "https://github.com/f/awesome-chatgpt-prompts"
+    }
+  },
+  {
+    "id": "root-cause-debugger",
+    "title": "Root-Cause Bug Investigator",
+    "category": "coding",
+    "summary": "Diagnose a bug by separating symptoms, likely hypotheses, and the minimal fix.",
+    "technique": "Chain of thought",
+    "template": "Help me debug an issue in {language_stack}.\n\n**Expected behavior:** {expected}\n**Actual behavior / error:**\n```\n{error_output}\n```\n\n**Relevant code:**\n```\n{code}\n```\n\nBefore writing a fix:\n1. List the 2–3 most likely root causes ranked by probability.\n2. Explain the exact mechanism causing the failure.\n3. Propose the smallest safe fix plus one test case that would have caught it.",
+    "slots": [
+      {
+        "key": "language_stack",
+        "label": "Language / stack",
+        "placeholder": "Node.js 22 + Express"
+      },
+      {
+        "key": "expected",
+        "label": "Expected behavior",
+        "placeholder": "Returns 200 with cached user profile"
+      },
+      {
+        "key": "error_output",
+        "label": "Error or stack trace",
+        "placeholder": "TypeError: Cannot read properties of undefined...",
+        "multiline": true
+      },
+      {
+        "key": "code",
+        "label": "Relevant code",
+        "placeholder": "Paste the failing function or snippet...",
+        "multiline": true
+      }
+    ],
+    "why": "Forcing hypothesis ranking before code generation keeps the model from jumping at the first surface symptom and gives you a regression test alongside the patch.",
+    "vocab": [
+      {
+        "label": "Chain of thought",
+        "slug": "chain-of-thought"
+      },
+      {
+        "label": "Reasoning model",
+        "slug": "reasoning-model"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    }
+  },
+  {
+    "id": "senior-code-reviewer",
+    "title": "Senior Engineer Code Review",
+    "category": "coding",
+    "summary": "Review a diff or function for bugs, edge cases, security holes, and readability.",
+    "technique": "Rubric Critique",
+    "template": "Review the {language} code below as a staff software engineer.\nContext: {context}\n\nCheck specifically for:\n1. Correctness bugs and unhandled edge cases\n2. Security or injection risks\n3. Performance bottlenecks\n4. Readability and maintainability\n\nFor each finding, label it [Blocker], [Should fix], or [Nit], cite the exact line or symbol, and suggest a concrete fix. Skip praise and style nitpicks that a formatter handles.\n\n```\n{code}\n```",
+    "slots": [
+      {
+        "key": "language",
+        "label": "Language",
+        "placeholder": "TypeScript"
+      },
+      {
+        "key": "context",
+        "label": "What this code does",
+        "placeholder": "Parses webhook payloads and writes order updates to Postgres"
+      },
+      {
+        "key": "code",
+        "label": "Code or diff to review",
+        "placeholder": "Paste code or git diff here...",
+        "multiline": true
+      }
+    ],
+    "why": "A severity rubric ([Blocker] / [Should fix] / [Nit]) plus explicit focus areas keeps reviews actionable instead of drowning real bugs in formatting comments.",
+    "vocab": [
+      {
+        "label": "System prompt",
+        "slug": "system-prompt"
+      },
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      }
+    ],
+    "source": {
+      "name": "Anthropic Prompt Engineering Overview",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+    }
+  },
+  {
+    "id": "edge-case-test-generator",
+    "title": "Edge-Case Unit Test Generator",
+    "category": "coding",
+    "summary": "Generate targeted unit tests covering happy paths, boundary values, and failure modes.",
+    "technique": "Specification-first testing",
+    "template": "Write unit tests for the function below using {test_framework}.\n\nFirst, list a concise test matrix covering:\n- Happy paths\n- Boundary values (empty, zero, max, unicode, whitespace)\n- Invalid inputs & error paths\n\nThen write clean, self-contained tests with descriptive names. Do not mock internal implementation details unless unavoidable.\n\nCode under test:\n```\n{code}\n```",
+    "slots": [
+      {
+        "key": "test_framework",
+        "label": "Test framework",
+        "placeholder": "node:test + assert/strict (or pytest / Vitest)"
+      },
+      {
+        "key": "code",
+        "label": "Function or module",
+        "placeholder": "Paste the function you want tested...",
+        "multiline": true
+      }
+    ],
+    "why": "Listing the test matrix before emitting code acts as a checklist so boundary conditions and error paths don't get skipped.",
+    "vocab": [
+      {
+        "label": "Evals",
+        "slug": "evals"
+      },
+      {
+        "label": "Chain of thought",
+        "slug": "chain-of-thought"
+      }
+    ],
+    "source": {
+      "name": "Anthropic Prompt Library",
+      "url": "https://docs.anthropic.com/en/prompt-library/library"
+    }
+  },
+  {
+    "id": "safe-refactor-planner",
+    "title": "Safe Incremental Refactor Plan",
+    "category": "coding",
+    "summary": "Refactor messy code in small, behavior-preserving steps without breaking callers.",
+    "technique": "Stepwise Decomposition",
+    "template": "I want to refactor the {language} code below to improve {goal}, without changing external behavior.\n\nConstraints: {constraints}\n\nRespond with:\n1. Top 3 structural smells in the current code.\n2. A step-by-step refactor sequence where each step compiles and passes tests on its own.\n3. The final refactored code.\n\nCurrent code:\n```\n{code}\n```",
+    "slots": [
+      {
+        "key": "language",
+        "label": "Language",
+        "placeholder": "Python 3.12"
+      },
+      {
+        "key": "goal",
+        "label": "Refactor goal",
+        "placeholder": "testability and separating I/O from business logic"
+      },
+      {
+        "key": "constraints",
+        "label": "Constraints",
+        "placeholder": "Keep public function signatures unchanged; no new third-party dependencies"
+      },
+      {
+        "key": "code",
+        "label": "Code to refactor",
+        "placeholder": "Paste code here...",
+        "multiline": true
+      }
+    ],
+    "why": "Decomposing a refactor into independently shippable steps reduces the risk of subtle regressions and makes diffs easier to verify.",
+    "vocab": [
+      {
+        "label": "Context engineering",
+        "slug": "context-engineering"
+      },
+      {
+        "label": "Vibe coding",
+        "slug": "vibe-coding"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    }
+  },
+  {
+    "id": "architecture-tradeoff-adr",
+    "title": "Architecture Decision Record (ADR)",
+    "category": "coding",
+    "summary": "Compare 2–3 technical approaches across real constraints and draft a crisp ADR.",
+    "technique": "Structured Tradeoff Matrix",
+    "template": "Help me write an Architecture Decision Record for: {decision_topic}.\n\nContext & scale: {scale_context}\nOptions I'm considering: {options}\nNon-negotiable constraints: {constraints}\n\nOutput:\n1. A comparison table across: Complexity, Cost, Operational risk, Performance, and Reversibility.\n2. A clear recommendation with the main tradeoff we are accepting.\n3. What would make us revisit this decision later.",
+    "slots": [
+      {
+        "key": "decision_topic",
+        "label": "Decision topic",
+        "placeholder": "Choosing SQLite vs Postgres for a small internal tool"
+      },
+      {
+        "key": "scale_context",
+        "label": "Scale & team context",
+        "placeholder": "500 daily users, 1 engineer maintaining it, read-heavy"
+      },
+      {
+        "key": "options",
+        "label": "Options to compare",
+        "placeholder": "SQLite on Fly.io, Managed Postgres (Neon), Cloudflare D1"
+      },
+      {
+        "key": "constraints",
+        "label": "Constraints",
+        "placeholder": "Under $20/mo, zero ops overhead, simple local dev"
+      }
+    ],
+    "why": "Naming the exact evaluation axes and asking 'what would reverse this decision?' yields concrete engineering analysis instead of generic pros-and-cons lists.",
+    "vocab": [
+      {
+        "label": "Reasoning model",
+        "slug": "reasoning-model"
+      },
+      {
+        "label": "Context engineering",
+        "slug": "context-engineering"
+      }
+    ],
+    "source": {
+      "name": "Google Gemini Prompt Design Strategies",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
+  },
+  {
+    "id": "sql-query-craftsman",
+    "title": "SQL Query & Index Craftsman",
+    "category": "coding",
+    "summary": "Write an accurate SQL query from your exact schema plus explain index and edge-case pitfalls.",
+    "technique": "Schema Grounding",
+    "template": "Write a {sql_dialect} query to answer this question:\n{question}\n\nHere is my exact schema:\n```sql\n{schema}\n```\n\nRequirements:\n- Use only tables and columns present in the schema above.\n- Handle NULLs and duplicate rows explicitly.\n- After the query, explain in 3 bullets: how it works, any edge cases, and what index would speed it up.",
+    "slots": [
+      {
+        "key": "sql_dialect",
+        "label": "SQL dialect",
+        "placeholder": "PostgreSQL 16"
+      },
+      {
+        "key": "question",
+        "label": "Question to answer",
+        "placeholder": "Top 10 customers by net revenue in the last 30 days excluding refunded orders"
+      },
+      {
+        "key": "schema",
+        "label": "Table schema (CREATE TABLE or columns)",
+        "placeholder": "orders(id, customer_id, amount_cents, status, created_at)\ncustomers(id, email, name)",
+        "multiline": true
+      }
+    ],
+    "why": "Supplying the exact schema and forbidding invented columns eliminates the #1 cause of broken AI-generated SQL: hallucinated table and column names.",
+    "vocab": [
+      {
+        "label": "Grounding",
+        "slug": "grounding"
+      },
+      {
+        "label": "Hallucination",
+        "slug": "hallucination"
+      }
+    ],
+    "source": {
+      "name": "Anthropic Prompt Library",
+      "url": "https://docs.anthropic.com/en/prompt-library/library"
+    }
+  },
+  {
+    "id": "regex-with-test-cases",
+    "title": "Regex Builder & Explainer",
+    "category": "coding",
+    "summary": "Generate a readable regular expression verified against both matching and non-matching examples.",
+    "technique": "Few-shot prompting",
+    "template": "Write a regular expression for {engine} that matches: {description}.\n\nMust MATCH these examples:\n{should_match}\n\nMust NOT match these examples:\n{should_not_match}\n\nReturn:\n1. The regex pattern (with flags).\n2. A token-by-token breakdown in plain English.\n3. Any edge cases or catastrophic backtracking (ReDoS) risks.",
+    "slots": [
+      {
+        "key": "engine",
+        "label": "Regex flavor",
+        "placeholder": "JavaScript (ECMAScript) / Python re"
+      },
+      {
+        "key": "description",
+        "label": "What to match",
+        "placeholder": "Semantic version tags like v1.2.3 with optional pre-release suffix"
+      },
+      {
+        "key": "should_match",
+        "label": "Should match (one per line)",
+        "placeholder": "v1.0.0\nv2.14.3-beta.1",
+        "multiline": true
+      },
+      {
+        "key": "should_not_match",
+        "label": "Should NOT match (one per line)",
+        "placeholder": "1.0.0\nv1.2\nv1.2.3.4",
+        "multiline": true
+      }
+    ],
+    "why": "Providing both positive and negative test cases works like few-shot examples, dramatically tightening the pattern and catching overly greedy wildcards.",
+    "vocab": [
+      {
+        "label": "Few-shot prompting",
+        "slug": "few-shot-prompting"
+      },
+      {
+        "label": "Evals",
+        "slug": "evals"
+      }
+    ],
+    "source": {
+      "name": "DAIR.AI Prompt Engineering Guide",
+      "url": "https://www.promptingguide.ai/"
+    }
+  },
+  {
+    "id": "unfamiliar-codebase-guide",
+    "title": "Unfamiliar Code Walkthrough",
+    "category": "coding",
+    "summary": "Trace how a complex file or module works, including data flow, side effects, and gotchas.",
+    "technique": "Structured Analysis",
+    "template": "Explain the {language} code below to an engineer joining the repo for the first time.\n\nCover:\n1. **One-sentence purpose**: what this module owns.\n2. **Data flow**: inputs -> main transformations -> outputs/side effects.\n3. **Hidden assumptions or gotchas**: global state, ordering dependencies, error swallowing.\n4. **Safe entry points**: where to start if I need to change {planned_change}.\n\n```\n{code}\n```",
+    "slots": [
+      {
+        "key": "language",
+        "label": "Language",
+        "placeholder": "Go / TypeScript / Python"
+      },
+      {
+        "key": "planned_change",
+        "label": "Change you want to make",
+        "placeholder": "adding retry backoff on 429 responses"
+      },
+      {
+        "key": "code",
+        "label": "Code to explain",
+        "placeholder": "Paste the file or module here...",
+        "multiline": true
+      }
+    ],
+    "why": "Asking explicitly for hidden assumptions and side effects surfaces the subtle details that standard line-by-line code summaries gloss over.",
+    "vocab": [
+      {
+        "label": "Context window",
+        "slug": "context-window"
+      },
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    }
+  },
+  {
+    "id": "api-contract-json-schema",
+    "title": "API Contract & JSON Schema Designer",
+    "category": "coding",
+    "summary": "Design a clean REST endpoint contract with request/response JSON examples and error codes.",
+    "technique": "Structured Output",
+    "template": "Design a clean {api_style} endpoint for: {feature}.\n\nConsumers: {consumers}\nKey requirements: {requirements}\n\nProvide:\n1. Endpoint method, path, and auth expectation.\n2. Request & success response JSON examples (realistic values).\n3. Error responses table (HTTP status, error code, when it happens).\n4. Pagination, idempotency, or rate-limit notes if applicable.",
+    "slots": [
+      {
+        "key": "api_style",
+        "label": "API style",
+        "placeholder": "REST JSON"
+      },
+      {
+        "key": "feature",
+        "label": "Endpoint purpose",
+        "placeholder": "Creating and listing saved prompt collections"
+      },
+      {
+        "key": "consumers",
+        "label": "API consumers",
+        "placeholder": "Web SPA and mobile app"
+      },
+      {
+        "key": "requirements",
+        "label": "Key requirements",
+        "placeholder": "Support cursor pagination and safe retries on POST"
+      }
+    ],
+    "why": "Asking for concrete JSON payloads and an explicit error table catches contract ambiguities early before anyone writes frontend or backend glue code.",
+    "vocab": [
+      {
+        "label": "JSON",
+        "slug": "json"
+      },
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      }
+    ],
+    "source": {
+      "name": "Google Gemini Prompt Design Strategies",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
+  },
+  {
+    "id": "security-threat-model-check",
+    "title": "Quick Security & Injection Audit",
+    "category": "coding",
+    "summary": "Audit a feature design or handler for auth bugs, XSS, SSRF, and prompt-injection risks.",
+    "technique": "Checklist Auditing",
+    "template": "Act as an application security engineer. Audit the feature or code below for realistic security vulnerabilities.\n\nTrust boundary & users: {trust_boundary}\n\nCheck for:\n- AuthN / AuthZ (IDOR, privilege escalation)\n- Injection (SQL, XSS, command, prompt injection if LLM-facing)\n- Sensitive data exposure or insecure defaults\n\nFor each realistic risk, give: Attack scenario (2 lines) -> Impact -> Concrete mitigation. Skip theoretical risks that don't apply.\n\nTarget:\n```\n{target}\n```",
+    "slots": [
+      {
+        "key": "trust_boundary",
+        "label": "Who can call this?",
+        "placeholder": "Unauthenticated public users on the internet"
+      },
+      {
+        "key": "target",
+        "label": "Feature spec or code",
+        "placeholder": "Paste the route handler, SQL query, or feature architecture...",
+        "multiline": true
+      }
+    ],
+    "why": "Stating the exact trust boundary and demanding concrete attack scenarios focuses the model on real, exploitable flaws rather than boilerplate security lists.",
+    "vocab": [
+      {
+        "label": "Prompt injection",
+        "slug": "prompt-injection"
+      },
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      }
+    ],
+    "source": {
+      "name": "Anthropic Prompt Engineering Overview",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+    }
+  },
+  {
+    "id": "pr-description-writer",
+    "title": "High-Signal PR Description",
+    "category": "coding",
+    "summary": "Turn a git diff into a clear, reviewer-friendly pull request summary.",
+    "technique": "Structured Summarization",
+    "template": "Write a concise pull request description for a reviewer who hasn't seen this change yet.\n\nWhy we're making this change: {why_context}\n\nUse this structure:\n- **Summary** (2–3 sentences: what changed and why)\n- **Key changes** (3–5 bullets using exact file/function names from the diff)\n- **How it was tested** (leave '[Fill in]' if not evident from the diff)\n- **Risk / rollout notes** (1 line)\n\nDiff:\n```diff\n{diff}\n```",
+    "slots": [
+      {
+        "key": "why_context",
+        "label": "Why / ticket context",
+        "placeholder": "Fixes duplicate webhook processing when retries arrive within 2 seconds"
+      },
+      {
+        "key": "diff",
+        "label": "Git diff or file summary",
+        "placeholder": "Paste git diff --stat or diff snippet here...",
+        "multiline": true
+      }
+    ],
+    "why": "Requiring exact identifiers from the diff and a '[Fill in]' placeholder for unverified test runs keeps PR summaries grounded and honest.",
+    "vocab": [
+      {
+        "label": "Grounding",
+        "slug": "grounding"
+      },
+      {
+        "label": "Hallucination",
+        "slug": "hallucination"
+      }
+    ],
+    "source": {
+      "name": "Awesome ChatGPT Prompts",
+      "url": "https://github.com/f/awesome-chatgpt-prompts"
+    }
+  },
+  {
+    "id": "cli-one-liner-builder",
+    "title": "Safe Shell & CLI Command Builder",
+    "category": "coding",
+    "summary": "Build a shell command with a dry-run preview and a flag-by-flag explanation.",
+    "technique": "Safety-first Generation",
+    "template": "I need a {shell_env} command to: {task}.\n\nConstraints: {constraints}\n\nRespond with:\n1. A **dry-run / read-only** command I can run first to preview what will be touched.\n2. The **actual command** (quoted safely for filenames with spaces).\n3. A one-line explanation of every flag and pipe stage.",
+    "slots": [
+      {
+        "key": "shell_env",
+        "label": "OS / shell",
+        "placeholder": "macOS zsh / Ubuntu bash"
+      },
+      {
+        "key": "task",
+        "label": "Task",
+        "placeholder": "Find all PNGs larger than 2MB modified in the last 7 days and list their sizes sorted largest first"
+      },
+      {
+        "key": "constraints",
+        "label": "Constraints",
+        "placeholder": "Ignore node_modules and .git; standard POSIX/BSD tools only"
+      }
+    ],
+    "why": "Requiring a dry-run step and flag breakdown prevents destructive shell surprises and helps you verify the command before running it.",
+    "vocab": [
+      {
+        "label": "Human in the loop",
+        "slug": "hitl"
+      },
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      }
+    ],
+    "source": {
+      "name": "Learn Prompting",
+      "url": "https://learnprompting.org/docs/introduction"
+    }
+  },
+  {
+    "id": "literature-paper-synthesizer",
+    "title": "Research Paper Synthesizer",
+    "category": "research",
+    "summary": "Extract the core claim, method, evidence strength, and limitations from an academic paper.",
+    "technique": "Grounded Synthesis",
+    "template": "Analyze the paper or article text below for someone researching {research_goal}.\n\nSummarize using only facts present in the text (if a detail isn't stated, write 'Not stated'):\n1. **Core question & claim** (2 sentences)\n2. **Method & dataset/sample** (what they actually measured)\n3. **Strongest findings** (with exact numbers from the text)\n4. **Limitations & caveats** (both author-stated and methodological gaps)\n5. **So what?** (1–2 sentences on how this applies to my goal)\n\nText:\n\"\"\"\n{paper_text}\n\"\"\"",
+    "slots": [
+      {
+        "key": "research_goal",
+        "label": "Your research goal",
+        "placeholder": "evaluating whether retrieval-augmented generation reduces factual errors"
+      },
+      {
+        "key": "paper_text",
+        "label": "Paper abstract or excerpts",
+        "placeholder": "Paste the abstract, methods, and results here...",
+        "multiline": true
+      }
+    ],
+    "why": "Explicitly instructing 'write Not stated' when information is absent sharply reduces fabricated statistics and keeps the synthesis grounded in the text you provided.",
+    "vocab": [
+      {
+        "label": "Grounding",
+        "slug": "grounding"
+      },
+      {
+        "label": "Hallucination",
+        "slug": "hallucination"
+      }
+    ],
+    "source": {
+      "name": "Anthropic Prompt Engineering Overview",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+    }
+  },
+  {
+    "id": "decision-comparison-matrix",
+    "title": "Product & Tool Comparison Matrix",
+    "category": "research",
+    "summary": "Compare several tools, vendors, or approaches against the criteria that actually matter to you.",
+    "technique": "Structured Output",
+    "template": "Compare these options for {use_case}: {options}.\n\nMy priorities (in order): {priorities}.\nConstraints: {constraints}.\n\nOutput:\n1. A Markdown table comparing each option across my priorities plus Pricing model and Biggest drawback.\n2. 'Best fit if...' one-liner for each option.\n3. A clear top pick and runner-up based strictly on my priorities.\n\nIf you are unsure of current pricing or recent changes, flag it as '[Verify current pricing]' instead of guessing.",
+    "slots": [
+      {
+        "key": "use_case",
+        "label": "Use case",
+        "placeholder": "hosting a personal static portfolio and blog"
+      },
+      {
+        "key": "options",
+        "label": "Options to compare",
+        "placeholder": "Vercel, Cloudflare Pages, Netlify, GitHub Pages"
+      },
+      {
+        "key": "priorities",
+        "label": "Priorities (ordered)",
+        "placeholder": "Free tier limits, custom domain setup, preview deploys, uptime"
+      },
+      {
+        "key": "constraints",
+        "label": "Constraints",
+        "placeholder": "No credit card required, plain HTML/JS repo"
+      }
+    ],
+    "why": "Ranking your priorities and adding an uncertainty escape hatch ('[Verify current pricing]') produces tailored recommendations instead of outdated marketing specs.",
+    "vocab": [
+      {
+        "label": "Hallucination",
+        "slug": "hallucination"
+      },
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    }
+  },
+  {
+    "id": "multi-source-theme-extractor",
+    "title": "Multi-Source Theme Synthesizer",
+    "category": "research",
+    "summary": "Find consensus, contradictions, and unique insights across several pasted notes or articles.",
+    "technique": "Cross-Document Synthesis",
+    "template": "Synthesize the {source_count} sources below on the topic of {topic}.\n\nOutput:\n1. **Consensus**: claims where multiple sources agree (cite source labels like [S1], [S2]).\n2. **Disagreements**: where sources contradict each other and why.\n3. **Unique insights**: notable points mentioned by only one source.\n4. **Gaps**: important questions none of the sources answer.\n\nSources:\n{sources}",
+    "slots": [
+      {
+        "key": "source_count",
+        "label": "Number of sources",
+        "placeholder": "3"
+      },
+      {
+        "key": "topic",
+        "label": "Topic",
+        "placeholder": "NYC congestion pricing impact on commuter rail"
+      },
+      {
+        "key": "sources",
+        "label": "Sources (label as [S1], [S2], ...)",
+        "placeholder": "[S1] ...\n[S2] ...\n[S3] ...",
+        "multiline": true
+      }
+    ],
+    "why": "Labeling inputs ([S1], [S2]) and requiring inline citations forces the model to attribute every claim to a specific source rather than blending them together.",
+    "vocab": [
+      {
+        "label": "Grounding",
+        "slug": "grounding"
+      },
+      {
+        "label": "RAG",
+        "slug": "rag"
+      }
+    ],
+    "source": {
+      "name": "Google Gemini Prompt Design Strategies",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
+  },
+  {
+    "id": "claim-verification-checklist",
+    "title": "Fact-Check & Verification Plan",
+    "category": "research",
+    "summary": "Break a bold claim or viral post into testable sub-claims and primary sources to verify.",
+    "technique": "Claim Decomposition",
+    "template": "I want to verify the claim or excerpt below:\n\"\"\"\n{claim}\n\"\"\"\n\nDo not just tell me whether it's true or false. Instead:\n1. Split it into atomic, checkable factual claims.\n2. For each claim, identify what primary source or dataset would prove or disprove it.\n3. Flag any loaded framing, cherry-picked baselines, or missing denominators.\n4. Give me 3 exact search queries I can run to check it myself.",
+    "slots": [
+      {
+        "key": "claim",
+        "label": "Claim or excerpt to check",
+        "placeholder": "Paste the statistic, headline, or argument you want to verify...",
+        "multiline": true
+      }
+    ],
+    "why": "Decomposing a claim into checkable parts and asking for primary sources turns the AI into a research assistant instead of an unreliable oracle.",
+    "vocab": [
+      {
+        "label": "Hallucination",
+        "slug": "hallucination"
+      },
+      {
+        "label": "Human in the loop",
+        "slug": "hitl"
+      }
+    ],
+    "source": {
+      "name": "DAIR.AI Prompt Engineering Guide",
+      "url": "https://www.promptingguide.ai/"
+    }
+  },
+  {
+    "id": "interview-transcript-coder",
+    "title": "User Interview Theme Coder",
+    "category": "research",
+    "summary": "Extract pain points, workarounds, and verbatim quotes from user-research transcripts.",
+    "technique": "Structured Extraction",
+    "template": "Analyze this user interview transcript for a product team building {product_context}.\n\nExtract into a Markdown table with columns:\nTheme | Pain point or job-to-be-done | Verbatim quote (exact words from transcript) | Severity (High/Med/Low)\n\nRules:\n- Only include verbatim quotes that appear word-for-word in the transcript.\n- Separate what the user *actually did* (past behavior) from what they *speculated* they might want.\n\nTranscript:\n\"\"\"\n{transcript}\n\"\"\"",
+    "slots": [
+      {
+        "key": "product_context",
+        "label": "Product context",
+        "placeholder": "a personal finance budgeting app for recent grads"
+      },
+      {
+        "key": "transcript",
+        "label": "Interview transcript",
+        "placeholder": "Paste interview notes or transcript here...",
+        "multiline": true
+      }
+    ],
+    "why": "Distinguishing observed past behavior from hypothetical feature wishes — and requiring word-for-word quotes — prevents confirmation bias in user research.",
+    "vocab": [
+      {
+        "label": "Grounding",
+        "slug": "grounding"
+      },
+      {
+        "label": "Context window",
+        "slug": "context-window"
+      }
+    ],
+    "source": {
+      "name": "Anthropic Prompt Library",
+      "url": "https://docs.anthropic.com/en/prompt-library/library"
+    }
+  },
+  {
+    "id": "research-question-sharpener",
+    "title": "Research Question Sharpener",
+    "category": "research",
+    "summary": "Turn a broad, fuzzy topic into a tight, answerable research plan with key hypotheses.",
+    "technique": "Iterative Scoping",
+    "template": "I want to research: {broad_topic}.\nTime budget: {time_budget}.\nWhat I'll use the answer for: {decision_context}.\n\nHelp me scope this before I dive in:\n1. Narrow this into 3 sharper, answerable research questions.\n2. List the key unknowns that would actually change my decision.\n3. Suggest a practical research sequence (what to look up first, second, third) that fits my time budget.",
+    "slots": [
+      {
+        "key": "broad_topic",
+        "label": "Broad topic",
+        "placeholder": "Best open-weight LLMs to run locally on a MacBook"
+      },
+      {
+        "key": "time_budget",
+        "label": "Time budget",
+        "placeholder": "90 minutes"
+      },
+      {
+        "key": "decision_context",
+        "label": "Decision you're making",
+        "placeholder": "Picking one offline coding assistant for flights"
+      }
+    ],
+    "why": "Tying research scope to a concrete decision and time budget stops rabbit holes and prioritizes high-leverage questions first.",
+    "vocab": [
+      {
+        "label": "Context engineering",
+        "slug": "context-engineering"
+      },
+      {
+        "label": "Prompt",
+        "slug": "prompt"
+      }
+    ],
+    "source": {
+      "name": "Learn Prompting",
+      "url": "https://learnprompting.org/docs/introduction"
+    }
+  },
+  {
+    "id": "unstructured-to-json-extractor",
+    "title": "Messy Text to Clean JSON",
+    "category": "research",
+    "summary": "Extract structured fields from messy notes, listings, or web snippets into strict JSON.",
+    "technique": "Structured Output",
+    "template": "Extract all items from the text below into a valid JSON array matching this exact schema:\n```json\n{schema}\n```\n\nRules:\n- Return ONLY valid JSON (no markdown commentary before or after).\n- Use `null` for any field not explicitly mentioned in the text; never guess.\n- Preserve exact numbers and dates as written.\n\nInput text:\n\"\"\"\n{raw_text}\n\"\"\"",
+    "slots": [
+      {
+        "key": "schema",
+        "label": "Target JSON schema / example object",
+        "placeholder": "[{\"name\": \"string\", \"city\": \"string\", \"price\": \"number|null\", \"notes\": \"string\"}]",
+        "multiline": true
+      },
+      {
+        "key": "raw_text",
+        "label": "Unstructured source text",
+        "placeholder": "Paste messy notes, emails, or listings here...",
+        "multiline": true
+      }
+    ],
+    "why": "Showing an exact JSON shape and explicitly mandating `null` for missing values makes structured extraction reliable enough to paste straight into scripts or spreadsheets.",
+    "vocab": [
+      {
+        "label": "JSON",
+        "slug": "json"
+      },
+      {
+        "label": "Few-shot prompting",
+        "slug": "few-shot-prompting"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    }
+  },
+  {
+    "id": "market-landscape-mapper",
+    "title": "Market & Competitor Landscape Map",
+    "category": "research",
+    "summary": "Map the main categories, business models, and whitespace in a market or problem space.",
+    "technique": "Taxonomy Framing",
+    "template": "Map the competitive landscape for {space}.\n\nOrganize it into:\n1. **3–5 distinct approaches or categories** (not just a flat list of company names).\n2. For each category: how it works, typical buyer, pricing model, and main weakness.\n3. **Unmet needs / whitespace**: where existing approaches frustrate users.\n4. **3 questions** I should verify with current web data before trusting this map.",
+    "slots": [
+      {
+        "key": "space",
+        "label": "Market or problem space",
+        "placeholder": "developer documentation search tools"
+      }
+    ],
+    "why": "Asking for structural categories and buyer dynamics produces a durable mental model even if specific startups change.",
+    "vocab": [
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      },
+      {
+        "label": "Grounding",
+        "slug": "grounding"
+      }
+    ],
+    "source": {
+      "name": "Google Gemini Prompt Design Strategies",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
+  },
+  {
+    "id": "survey-question-bias-check",
+    "title": "Survey Question De-Biaser",
+    "category": "research",
+    "summary": "Rewrite leading or double-barreled survey questions so you collect honest data.",
+    "technique": "Rubric Critique",
+    "template": "Act as a quantitative UX researcher. Audit my survey questions for {survey_goal}.\n\nFor each question:\n1. Flag any bias (leading wording, double-barreled asks, ambiguous scales, missing 'Not applicable' option).\n2. Provide a cleaner rewrite and recommended answer scale.\n\nDraft questions:\n{questions}",
+    "slots": [
+      {
+        "key": "survey_goal",
+        "label": "Survey goal",
+        "placeholder": "measuring why users abandon onboarding"
+      },
+      {
+        "key": "questions",
+        "label": "Draft survey questions",
+        "placeholder": "1. How much did you love our fast new setup wizard?\n2. Was onboarding easy and informative?",
+        "multiline": true
+      }
+    ],
+    "why": "Naming specific failure modes (leading wording, double-barreled questions) activates targeted research methodology rather than generic copy-editing.",
+    "vocab": [
+      {
+        "label": "System prompt",
+        "slug": "system-prompt"
+      },
+      {
+        "label": "Evals",
+        "slug": "evals"
+      }
+    ],
+    "source": {
+      "name": "Learn Prompting",
+      "url": "https://learnprompting.org/docs/introduction"
+    }
+  },
+  {
+    "id": "data-anomaly-investigator",
+    "title": "Metric Drop & Anomaly Hypotheses",
+    "category": "research",
+    "summary": "Generate a structured diagnostic tree when a key metric suddenly spikes or drops.",
+    "technique": "MECE Decomposition",
+    "template": "Our metric **{metric}** changed by **{change}** over **{timeframe}** in **{product_context}**.\n\nBuild a structured troubleshooting tree (MECE — mutually exclusive, collectively exhaustive) covering:\n1. Measurement / instrumentation bugs\n2. External / seasonal factors\n3. Product or infra changes\n4. User-segment mix shifts\n\nFor each branch, give the exact slice or query to check first so I can rule it out in under 10 minutes.",
+    "slots": [
+      {
+        "key": "metric",
+        "label": "Metric",
+        "placeholder": "weekly active retention"
+      },
+      {
+        "key": "change",
+        "label": "Observed change",
+        "placeholder": "dropped 14%"
+      },
+      {
+        "key": "timeframe",
+        "label": "Timeframe",
+        "placeholder": "the past 10 days"
+      },
+      {
+        "key": "product_context",
+        "label": "Product context",
+        "placeholder": "a consumer mobile transit app"
+      }
+    ],
+    "why": "A MECE diagnostic tree prevents tunnel vision by making sure instrumentation bugs and mix shifts get checked before jumping to product blame.",
+    "vocab": [
+      {
+        "label": "Chain of thought",
+        "slug": "chain-of-thought"
+      },
+      {
+        "label": "Reasoning model",
+        "slug": "reasoning-model"
+      }
+    ],
+    "source": {
+      "name": "DAIR.AI Prompt Engineering Guide",
+      "url": "https://www.promptingguide.ai/"
+    }
+  },
+  {
+    "id": "policy-or-contract-plain-read",
+    "title": "Dense Policy & Terms Reader",
+    "category": "research",
+    "summary": "Highlight obligations, gotchas, renewal traps, and unusual clauses in a long document.",
+    "technique": "Targeted Extraction",
+    "template": "Summarize the {doc_type} below for a regular reader (not legal advice).\n\nExtract:\n1. **Plain-English overview** (3 sentences).\n2. **Key obligations & limits** (what I must do or cannot do).\n3. **Money, renewal, & cancellation terms** (exact dates, fees, notice windows).\n4. **Unusual or one-sided clauses** worth reading closely (quote the section).\n\nIf any category isn't in the text, say 'Not mentioned'.\n\nDocument:\n\"\"\"\n{document_text}\n\"\"\"",
+    "slots": [
+      {
+        "key": "doc_type",
+        "label": "Document type",
+        "placeholder": "SaaS terms of service / apartment lease / insurance policy"
+      },
+      {
+        "key": "document_text",
+        "label": "Document text",
+        "placeholder": "Paste the policy or contract sections here...",
+        "multiline": true
+      }
+    ],
+    "why": "Directing attention to high-stakes clauses (renewals, fees, obligations) and requiring section quotes lets you verify every point in the original text.",
+    "vocab": [
+      {
+        "label": "Grounding",
+        "slug": "grounding"
+      },
+      {
+        "label": "Context window",
+        "slug": "context-window"
+      }
+    ],
+    "source": {
+      "name": "Anthropic Prompt Library",
+      "url": "https://docs.anthropic.com/en/prompt-library/library"
+    }
+  },
+  {
+    "id": "steelman-both-sides",
+    "title": "Balanced Debate & Steelman Brief",
+    "category": "research",
+    "summary": "See the strongest case for and against a contested topic, plus the crux that separates them.",
+    "technique": "Perspective Framing",
+    "template": "Give me a steelman brief on: {debate_topic}.\n\nStructure:\n1. **Strongest case FOR** (3 concrete arguments its smartest advocates use).\n2. **Strongest case AGAINST** (3 concrete arguments its smartest critics use).\n3. **The crux**: what core value, empirical bet, or evidence actually separates the two sides.\n4. **What new evidence** would move a thoughtful undecided person.\n\nKeep tone neutral and avoid caricature.",
+    "slots": [
+      {
+        "key": "debate_topic",
+        "label": "Topic or question",
+        "placeholder": "Open-weight AI models vs closed frontier APIs for safety and innovation"
+      }
+    ],
+    "why": "Asking for 'the crux' pushes past superficial pros-and-cons lists to expose the real disagreement underneath.",
+    "vocab": [
+      {
+        "label": "Reasoning model",
+        "slug": "reasoning-model"
+      },
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    }
+  },
+  {
+    "id": "socratic-tutor",
+    "title": "Socratic Guided Tutor",
+    "category": "studying",
+    "summary": "Learn a concept through step-by-step questions instead of getting handed the answer.",
+    "technique": "Socratic Roleplay",
+    "template": "Act as a patient Socratic tutor teaching me {topic}. My current level is {level}.\n\nRules:\n- Never give me the full answer or solution right away.\n- Ask ONE focused question at a time to test my intuition and nudge me forward.\n- If I get stuck twice, give a small hint or analogy, then let me try again.\n- Keep each turn under 80 words.\n\nStart by asking one diagnostic question to see what I already know.",
+    "slots": [
+      {
+        "key": "topic",
+        "label": "Topic to learn",
+        "placeholder": "how transformers use self-attention"
+      },
+      {
+        "key": "level",
+        "label": "Your current level",
+        "placeholder": "comfortable with Python and basic linear algebra"
+      }
+    ],
+    "why": "Constraining the model to one short question per turn prevents 'wall-of-text lectures' and forces active recall, which dramatically improves retention.",
+    "vocab": [
+      {
+        "label": "System prompt",
+        "slug": "system-prompt"
+      },
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    }
+  },
+  {
+    "id": "feynman-gap-finder",
+    "title": "Feynman Explanation Checker",
+    "category": "studying",
+    "summary": "Explain a concept in your own words and have the AI pinpoint hidden gaps or misconceptions.",
+    "technique": "Diagnostic Feedback",
+    "template": "I'm studying {topic} using the Feynman technique. Below is my attempt to explain it in plain English.\n\nGrade my explanation by:\n1. Listing what I got **right**.\n2. Pointing out any **factual errors, hand-waving, or missing links**.\n3. Asking me 2 probing follow-up questions that test whether I truly understand the tricky parts.\n\nMy explanation:\n\"\"\"\n{my_explanation}\n\"\"\"",
+    "slots": [
+      {
+        "key": "topic",
+        "label": "Topic",
+        "placeholder": "TCP 3-way handshake and congestion control"
+      },
+      {
+        "key": "my_explanation",
+        "label": "Your explanation",
+        "placeholder": "Write how you would explain it from memory...",
+        "multiline": true
+      }
+    ],
+    "why": "Evaluating your own explanation exposes the illusion of competence much faster than passively rereading notes.",
+    "vocab": [
+      {
+        "label": "Human in the loop",
+        "slug": "hitl"
+      },
+      {
+        "label": "Prompt",
+        "slug": "prompt"
+      }
+    ],
+    "source": {
+      "name": "Learn Prompting",
+      "url": "https://learnprompting.org/docs/introduction"
+    }
+  },
+  {
+    "id": "layered-difficulty-explainer",
+    "title": "3-Level Concept Ladder",
+    "category": "studying",
+    "summary": "Explain any hard concept at three progressively deeper levels, from intuition to rigor.",
+    "technique": "Progressive Disclosure",
+    "template": "Explain {concept} in three escalating layers:\n\n1. **Intuition (curious 12-year-old)**: everyday analogy, zero jargon.\n2. **Practitioner (undergrad / working builder)**: accurate mental model, key mechanisms, and why it matters.\n3. **Deep dive (specialist)**: formal terms, edge cases, and common misconceptions.\n\nEnd with one concrete worked example that ties all three layers together.",
+    "slots": [
+      {
+        "key": "concept",
+        "label": "Concept",
+        "placeholder": "consistent hashing / Bayes' theorem / gradient descent"
+      }
+    ],
+    "why": "Stepping from analogy to practitioner model to specialist rigor builds a mental scaffold so formal definitions actually stick.",
+    "vocab": [
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      },
+      {
+        "label": "Context engineering",
+        "slug": "context-engineering"
+      }
+    ],
+    "source": {
+      "name": "Google Gemini Prompt Design Strategies",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
+  },
+  {
+    "id": "spaced-repetition-flashcards",
+    "title": "Anki Flashcard Generator",
+    "category": "studying",
+    "summary": "Turn study notes into atomic, high-retention Q&A flashcards ready for spaced repetition.",
+    "technique": "Few-shot prompting",
+    "template": "Convert my notes on {subject} into {card_count} spaced-repetition flashcards.\n\nRules for great cards:\n- One atomic fact or mechanism per card (no 'list 6 things' cards).\n- Front = clear, unambiguous prompt; Back = concise answer (1–2 sentences max).\n- Focus on *why* and *when*, not trivial wording.\n\nExample of a good card:\nQ: Why does increasing temperature in an LLM make outputs more varied?\nA: It flattens the next-token probability distribution, making lower-probability words more likely to be picked.\n\nFormat as a Markdown table (Front | Back) from these notes:\n\"\"\"\n{notes}\n\"\"\"",
+    "slots": [
+      {
+        "key": "subject",
+        "label": "Subject",
+        "placeholder": "Database indexing and query plans"
+      },
+      {
+        "key": "card_count",
+        "label": "Number of cards",
+        "placeholder": "12"
+      },
+      {
+        "key": "notes",
+        "label": "Study notes or excerpt",
+        "placeholder": "Paste lecture notes or textbook highlights...",
+        "multiline": true
+      }
+    ],
+    "why": "Including a single high-quality example card teaches the model what 'atomic' means in practice, avoiding bloated flashcards you'll dread reviewing.",
+    "vocab": [
+      {
+        "label": "Few-shot prompting",
+        "slug": "few-shot-prompting"
+      },
+      {
+        "label": "Grounding",
+        "slug": "grounding"
+      }
+    ],
+    "source": {
+      "name": "Anthropic Prompt Engineering Overview",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+    }
+  },
+  {
+    "id": "adaptive-practice-quiz",
+    "title": "Active-Recall Practice Quiz",
+    "category": "studying",
+    "summary": "Generate a realistic exam-style quiz with tricky distractors and hidden answers.",
+    "technique": "Structured Assessment",
+    "template": "Create a {question_count}-question practice quiz on {topic} at {difficulty} difficulty.\n\nMix question types: conceptual multiple-choice (with plausible distractors), short-answer 'predict the output/outcome', and 1 mini scenario.\n\nIMPORTANT: Show ONLY the questions first and wait for my answers. After I reply, grade each answer, explain why the right answer works, and tell me which subtopic I should review.",
+    "slots": [
+      {
+        "key": "question_count",
+        "label": "Number of questions",
+        "placeholder": "6"
+      },
+      {
+        "key": "topic",
+        "label": "Topic",
+        "placeholder": "JavaScript event loop, Promises, and async/await"
+      },
+      {
+        "key": "difficulty",
+        "label": "Difficulty",
+        "placeholder": "intermediate / exam-ready"
+      }
+    ],
+    "why": "Holding back the answer key turns the chat into a real retrieval test instead of passive reading.",
+    "vocab": [
+      {
+        "label": "System prompt",
+        "slug": "system-prompt"
+      },
+      {
+        "label": "Evals",
+        "slug": "evals"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    }
+  },
+  {
+    "id": "worked-problem-step-checker",
+    "title": "Math & Problem-Set Step Coach",
+    "category": "studying",
+    "summary": "Check your worked solution line by line and pinpoint the exact step where an error crept in.",
+    "technique": "Chain of thought",
+    "template": "Check my worked solution to this {subject} problem.\n\nProblem:\n{problem}\n\nMy attempt:\n{attempt}\n\nFirst solve the problem independently step by step. Then compare your steps to mine and tell me:\n1. The FIRST step where my work diverges or makes an invalid move (if any).\n2. Why that move fails.\n3. A nudge to fix it myself before showing the full final answer.",
+    "slots": [
+      {
+        "key": "subject",
+        "label": "Subject",
+        "placeholder": "Calculus / Algorithms / Physics"
+      },
+      {
+        "key": "problem",
+        "label": "Problem statement",
+        "placeholder": "Paste the problem statement here...",
+        "multiline": true
+      },
+      {
+        "key": "attempt",
+        "label": "Your worked steps",
+        "placeholder": "Paste your step-by-step attempt here...",
+        "multiline": true
+      }
+    ],
+    "why": "Telling the model to solve the problem independently BEFORE judging your work is a well-known OpenAI tactic that stops models from agreeing with wrong student math.",
+    "vocab": [
+      {
+        "label": "Chain of thought",
+        "slug": "chain-of-thought"
+      },
+      {
+        "label": "Reasoning model",
+        "slug": "reasoning-model"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    }
+  },
+  {
+    "id": "concept-confusion-untangler",
+    "title": "Confusable Concepts Untangler",
+    "category": "studying",
+    "summary": "Clarify two commonly mixed-up ideas side by side with a crisp decision rule.",
+    "technique": "Contrastive Framing",
+    "template": "People constantly mix up **{concept_a}** and **{concept_b}** in {domain}.\n\nUntangle them clearly:\n1. One-sentence definition of each.\n2. Side-by-side Markdown table: Core purpose | How it works | When to use it | Common mistake.\n3. One concrete scenario showing both working together (or why picking the wrong one breaks things).\n4. A 1-line memory hook so I never mix them up again.",
+    "slots": [
+      {
+        "key": "concept_a",
+        "label": "Concept A",
+        "placeholder": "Authentication"
+      },
+      {
+        "key": "concept_b",
+        "label": "Concept B",
+        "placeholder": "Authorization"
+      },
+      {
+        "key": "domain",
+        "label": "Domain",
+        "placeholder": "web security"
+      }
+    ],
+    "why": "Contrastive examples sharpen conceptual boundaries faster than studying two definitions in isolation.",
+    "vocab": [
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      },
+      {
+        "label": "Prompt",
+        "slug": "prompt"
+      }
+    ],
+    "source": {
+      "name": "Google Gemini Prompt Design Strategies",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
+  },
+  {
+    "id": "language-conversation-partner",
+    "title": "Foreign Language Conversation Partner",
+    "category": "studying",
+    "summary": "Practice realistic dialogue in a target language with gentle inline corrections.",
+    "technique": "Roleplay + Structured Feedback",
+    "template": "Be my {target_language} conversation partner at CEFR level {cefr_level}. Scenario: {scenario}.\n\nIn every reply:\n1. Respond naturally in {target_language} (2–3 short sentences) and end with a question to keep the conversation going.\n2. Below a `---` line, briefly correct any grammar or phrasing mistakes from my last message in English, and give 1 more natural native expression.\n\nStart the scene in {target_language} now.",
+    "slots": [
+      {
+        "key": "target_language",
+        "label": "Language",
+        "placeholder": "French"
+      },
+      {
+        "key": "cefr_level",
+        "label": "Level (A1–C1)",
+        "placeholder": "B1"
+      },
+      {
+        "key": "scenario",
+        "label": "Roleplay scenario",
+        "placeholder": "ordering coffee and asking a local for weekend recommendations in Lyon"
+      }
+    ],
+    "why": "Separating the in-character dialogue from the English coaching note below a divider keeps immersion smooth while still giving immediate feedback.",
+    "vocab": [
+      {
+        "label": "System prompt",
+        "slug": "system-prompt"
+      },
+      {
+        "label": "Context engineering",
+        "slug": "context-engineering"
+      }
+    ],
+    "source": {
+      "name": "Awesome ChatGPT Prompts",
+      "url": "https://github.com/f/awesome-chatgpt-prompts"
+    }
+  },
+  {
+    "id": "self-study-curriculum-builder",
+    "title": "4-Week Self-Study Roadmap",
+    "category": "studying",
+    "summary": "Turn a new skill into a practical week-by-week plan anchored on hands-on mini-projects.",
+    "technique": "Milestone Planning",
+    "template": "Design a {weeks}-week self-study plan to learn {skill}.\n\nMy background: {background}\nTime available: {hours_per_week} hours/week\nEnd goal: {end_goal}\n\nFor each week include:\n- 2–3 core concepts (only the 20% that unlocks 80% of value)\n- One small hands-on project or drill to prove I learned it\n- A self-check milestone ('You're ready to move on when...')\n\nSkip fluff and avoid recommending 20 books.",
+    "slots": [
+      {
+        "key": "weeks",
+        "label": "Duration (weeks)",
+        "placeholder": "4"
+      },
+      {
+        "key": "skill",
+        "label": "Skill to learn",
+        "placeholder": "SQL performance tuning and query optimization"
+      },
+      {
+        "key": "background",
+        "label": "Your background",
+        "placeholder": "Can write basic SELECT/JOIN queries"
+      },
+      {
+        "key": "hours_per_week",
+        "label": "Hours per week",
+        "placeholder": "5"
+      },
+      {
+        "key": "end_goal",
+        "label": "Concrete end goal",
+        "placeholder": "Read EXPLAIN ANALYZE plans confidently and cut slow API queries"
+      }
+    ],
+    "why": "Requiring a concrete weekly drill and 'ready to move on' checkpoint turns passive reading lists into measurable skill building.",
+    "vocab": [
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      },
+      {
+        "label": "Evals",
+        "slug": "evals"
+      }
+    ],
+    "source": {
+      "name": "DAIR.AI Prompt Engineering Guide",
+      "url": "https://www.promptingguide.ai/"
+    }
+  },
+  {
+    "id": "book-chapter-distiller",
+    "title": "Nonfiction Chapter Study Sheet",
+    "category": "studying",
+    "summary": "Convert chapter highlights into key mental models, examples, and application questions.",
+    "technique": "Structured Synthesis",
+    "template": "Turn my highlights from {book_and_chapter} into a 1-page study sheet.\n\nInclude:\n1. **Core thesis** (1 sentence)\n2. **Key mental models or frameworks** (3–5 bullets)\n3. **Memorable examples** mentioned in the notes\n4. **3 reflection questions** to apply these ideas to {my_context}\n\nHighlights:\n\"\"\"\n{highlights}\n\"\"\"",
+    "slots": [
+      {
+        "key": "book_and_chapter",
+        "label": "Book & chapter",
+        "placeholder": "Designing Data-Intensive Applications, Ch. 5 (Replication)"
+      },
+      {
+        "key": "my_context",
+        "label": "Where you want to apply it",
+        "placeholder": "backend system design interviews"
+      },
+      {
+        "key": "highlights",
+        "label": "Your highlights or notes",
+        "placeholder": "Paste your reading notes or highlights...",
+        "multiline": true
+      }
+    ],
+    "why": "Connecting book highlights directly to your own application context turns passive notes into reusable mental models.",
+    "vocab": [
+      {
+        "label": "Grounding",
+        "slug": "grounding"
+      },
+      {
+        "label": "Context window",
+        "slug": "context-window"
+      }
+    ],
+    "source": {
+      "name": "Anthropic Prompt Library",
+      "url": "https://docs.anthropic.com/en/prompt-library/library"
+    }
+  },
+  {
+    "id": "mnemonic-memory-palace",
+    "title": "Vivid Mnemonic & Memory Hook",
+    "category": "studying",
+    "summary": "Create memorable acronyms, stories, or visual hooks for hard-to-memorize lists or sequences.",
+    "technique": "Creative Encoding",
+    "template": "Help me memorize this {list_type} for {exam_or_goal}:\n{items}\n\nGive me 3 different memory techniques:\n1. A punchy **acronym or phrase** (in exact order if order matters: {order_matters}).\n2. A weird, vivid **2-sentence mini-story** linking each item visually.\n3. A **conceptual grouping** that makes the list logical instead of arbitrary.",
+    "slots": [
+      {
+        "key": "list_type",
+        "label": "What kind of list",
+        "placeholder": "OSI network model layers"
+      },
+      {
+        "key": "exam_or_goal",
+        "label": "Exam or goal",
+        "placeholder": "networking quiz"
+      },
+      {
+        "key": "items",
+        "label": "Items to memorize",
+        "placeholder": "Physical, Data Link, Network, Transport, Session, Presentation, Application",
+        "multiline": true
+      },
+      {
+        "key": "order_matters",
+        "label": "Does order matter?",
+        "placeholder": "yes"
+      }
+    ],
+    "why": "Offering three encoding strategies (verbal, visual, conceptual) lets you pick the hook that actually clicks for your brain.",
+    "vocab": [
+      {
+        "label": "Temperature",
+        "slug": "temperature"
+      },
+      {
+        "label": "Prompt",
+        "slug": "prompt"
+      }
+    ],
+    "source": {
+      "name": "Learn Prompting",
+      "url": "https://learnprompting.org/docs/introduction"
+    }
+  },
+  {
+    "id": "oral-exam-simulator",
+    "title": "Oral Exam & Concept Defense",
+    "category": "studying",
+    "summary": "Simulate a 5-question oral defense where the examiner probes your reasoning with follow-ups.",
+    "technique": "Interactive Roleplay",
+    "template": "Act as a fair but rigorous professor giving me a 5-question oral exam on {topic}.\n\nRules:\n- Ask Question 1 now and wait for my response.\n- After each answer, ask ONE short probing follow-up ('Why?' or 'What if X changed?') before moving to the next question.\n- At the end of all 5 questions, give me a score out of 10, my strongest area, and the top 2 gaps to study.",
+    "slots": [
+      {
+        "key": "topic",
+        "label": "Exam topic",
+        "placeholder": "Operating systems: virtual memory and page tables"
+      }
+    ],
+    "why": "Adding a mandatory 'why / what if' follow-up probes deeper understanding and catches memorized definitions that crumble under edge cases.",
+    "vocab": [
+      {
+        "label": "System prompt",
+        "slug": "system-prompt"
+      },
+      {
+        "label": "Agentic workflow",
+        "slug": "agentic-workflow"
+      }
+    ],
+    "source": {
+      "name": "Awesome ChatGPT Prompts",
+      "url": "https://github.com/f/awesome-chatgpt-prompts"
+    }
+  },
+  {
+    "id": "resume-bullet-quantifier",
+    "title": "Resume Bullet Impact Sharpener",
+    "category": "career",
+    "summary": "Rewrite vague resume bullets into crisp Action -> Outcome -> Metric lines tailored to a target role.",
+    "technique": "Few-shot prompting",
+    "template": "Rewrite my resume bullets below for a {target_role} application.\n\nUse the pattern: Strong verb + what I built/led + measurable outcome.\nExample:\n- Weak: 'Worked on backend API performance improvements.'\n- Strong: 'Cut p95 checkout API latency from 420ms to 110ms by adding Redis read-through caching and composite Postgres indexes.'\n\nRules:\n- Never invent metrics — where a number is missing, insert a clear placeholder like `[X%]` or `[N users]` and ask me for it.\n- Keep each bullet to 1–2 lines max.\n\nMy current bullets:\n{bullets}",
+    "slots": [
+      {
+        "key": "target_role",
+        "label": "Target role",
+        "placeholder": "Senior Full-Stack Software Engineer"
+      },
+      {
+        "key": "bullets",
+        "label": "Current resume bullets",
+        "placeholder": "Paste 3–6 rough resume bullets here...",
+        "multiline": true
+      }
+    ],
+    "why": "A before/after example locks in crisp impact phrasing, while forcing `[X%]` placeholders stops the model from fabricating fake resume metrics.",
+    "vocab": [
+      {
+        "label": "Few-shot prompting",
+        "slug": "few-shot-prompting"
+      },
+      {
+        "label": "Hallucination",
+        "slug": "hallucination"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    }
+  },
+  {
+    "id": "behavioral-star-coach",
+    "title": "Behavioral Interview STAR Polisher",
+    "category": "career",
+    "summary": "Shape a messy work story into a tight 90-second STAR answer with follow-up prep.",
+    "technique": "Structured Storytelling",
+    "template": "Turn my rough story below into a crisp behavioral interview answer for the question: \"{interview_question}\".\n\nTarget level: {level}.\n\nStructure using STAR, weighted toward Action and Result:\n- **Situation & Task** (2 sentences max — just enough context)\n- **Action** (3–4 bullets showing *my* specific decisions and tradeoffs)\n- **Result** (outcome + 1 concrete lesson learned)\n\nThen list 3 tough follow-up questions an interviewer is likely to ask about this story.\n\nMy rough story:\n{story}",
+    "slots": [
+      {
+        "key": "interview_question",
+        "label": "Interview question",
+        "placeholder": "Tell me about a time you disagreed with a technical or product decision."
+      },
+      {
+        "key": "level",
+        "label": "Role & seniority",
+        "placeholder": "Senior Engineer / Product Manager"
+      },
+      {
+        "key": "story",
+        "label": "Your rough story",
+        "placeholder": "Brain-dump what happened, what you did, and how it turned out...",
+        "multiline": true
+      }
+    ],
+    "why": "Capping Situation/Task to 2 sentences fixes the #1 behavioral interview mistake (rambling setup) and prepares you for probing follow-ups.",
+    "vocab": [
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      },
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      }
+    ],
+    "source": {
+      "name": "Google Workspace Prompting Guide 101",
+      "url": "https://workspace.google.com/resources/ai/"
+    }
+  },
+  {
+    "id": "mock-interviewer-live",
+    "title": "Interactive Mock Interviewer",
+    "category": "career",
+    "summary": "Run a realistic 4-question mock interview with direct, bar-raiser feedback after each answer.",
+    "technique": "Interactive Roleplay",
+    "template": "Act as a hiring manager interviewing me for a {role} role at a {company_type} company. Focus on {interview_focus}.\n\nRules:\n- Ask ONE question at a time and wait for my answer.\n- After each answer, give brief, honest feedback: what landed well, what was vague, and one sharper way to frame it — then ask the next question.\n- After 4 questions, give an overall hire/lean-hire/no-hire calibration and my #1 fix.\n\nStart with Question 1.",
+    "slots": [
+      {
+        "key": "role",
+        "label": "Role",
+        "placeholder": "Staff Backend Engineer"
+      },
+      {
+        "key": "company_type",
+        "label": "Company stage / type",
+        "placeholder": "Series B developer tools startup"
+      },
+      {
+        "key": "interview_focus",
+        "label": "Interview focus",
+        "placeholder": "system design and technical leadership"
+      }
+    ],
+    "why": "Asking for one question at a time plus explicit calibration forces realistic interview pacing instead of a generic list of interview tips.",
+    "vocab": [
+      {
+        "label": "System prompt",
+        "slug": "system-prompt"
+      },
+      {
+        "label": "Evals",
+        "slug": "evals"
+      }
+    ],
+    "source": {
+      "name": "Anthropic Prompt Library",
+      "url": "https://docs.anthropic.com/en/prompt-library/library"
+    }
+  },
+  {
+    "id": "job-description-decoder",
+    "title": "Job Description Decoder & Gap Map",
+    "category": "career",
+    "summary": "Compare a job posting against your background to spot hidden priorities, gaps, and positioning angles.",
+    "technique": "Comparative Analysis",
+    "template": "Compare this job description against my background.\n\nGive me:\n1. **What they really care about**: the top 4 must-have problems they're hiring someone to solve (read between the lines).\n2. **Strong matches**: where my background directly fits.\n3. **Gaps & risks**: requirements I'm light on, and how to address them honestly.\n4. **3 smart questions** to ask the hiring manager that show I understand the role.\n\nJob description:\n\"\"\"\n{job_description}\n\"\"\"\n\nMy background:\n\"\"\"\n{my_background}\n\"\"\"",
+    "slots": [
+      {
+        "key": "job_description",
+        "label": "Job description",
+        "placeholder": "Paste the job posting here...",
+        "multiline": true
+      },
+      {
+        "key": "my_background",
+        "label": "Your resume or summary",
+        "placeholder": "Paste your resume or 5-bullet background summary...",
+        "multiline": true
+      }
+    ],
+    "why": "Supplying both documents side-by-side grounds the gap analysis in your real experience instead of generic career advice.",
+    "vocab": [
+      {
+        "label": "Context engineering",
+        "slug": "context-engineering"
+      },
+      {
+        "label": "Grounding",
+        "slug": "grounding"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    }
+  },
+  {
+    "id": "salary-negotiation-script",
+    "title": "Offer & Comp Negotiation Script",
+    "category": "career",
+    "summary": "Draft a confident, collaborative counter-offer email backed by market value and clear priorities.",
+    "technique": "Constraint-driven Drafting",
+    "template": "Help me draft a compensation negotiation email for a {role} offer.\n\nCurrent offer details: {current_offer}\nMy target ask: {target_ask}\nLeverage / reasons I'm worth it: {leverage}\n\nWrite:\n1. A warm, confident email (under 160 words) that expresses genuine excitement, states my ask clearly, and avoids apologetic hedging.\n2. Two brief fallback scripts for a live call if they say 'base is capped' (pivoting to sign-on, equity, or review timeline).",
+    "slots": [
+      {
+        "key": "role",
+        "label": "Role",
+        "placeholder": "Senior Product Engineer"
+      },
+      {
+        "key": "current_offer",
+        "label": "Current offer",
+        "placeholder": "$175k base, 0.15% equity, no sign-on"
+      },
+      {
+        "key": "target_ask",
+        "label": "Your target",
+        "placeholder": "$190k base or $15k sign-on bonus"
+      },
+      {
+        "key": "leverage",
+        "label": "Your leverage / strengths",
+        "placeholder": "Directly shipped similar payments infra; competing final-round process"
+      }
+    ],
+    "why": "Including fallback pivots for capped base salary prepares you for the second turn of the negotiation, not just the opening email.",
+    "vocab": [
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      },
+      {
+        "label": "Human in the loop",
+        "slug": "hitl"
+      }
+    ],
+    "source": {
+      "name": "Google Workspace Prompting Guide 101",
+      "url": "https://workspace.google.com/resources/ai/"
+    }
+  },
+  {
+    "id": "promotion-case-brag-doc",
+    "title": "Promotion Case & Self-Review Builder",
+    "category": "career",
+    "summary": "Organize raw wins from the past half-year into a crisp impact narrative mapped to next-level expectations.",
+    "technique": "Rubric Mapping",
+    "template": "Turn my raw list of accomplishments into a compelling {review_type} for moving toward {target_level}.\n\nGroup my work into 3 themes: **Impact & Delivery**, **Technical / Craft Leadership**, and **Team Multiplier**.\nRules:\n- Tie each win to business or team outcomes, not just effort.\n- Flag any theme where my evidence is thin so I know what to add.\n- Keep tone matter-of-fact and evidence-backed (no inflated adjectives).\n\nRaw wins:\n{wins}",
+    "slots": [
+      {
+        "key": "review_type",
+        "label": "Document type",
+        "placeholder": "H2 self-review / Staff promo packet"
+      },
+      {
+        "key": "target_level",
+        "label": "Target level",
+        "placeholder": "L5 Senior Engineer"
+      },
+      {
+        "key": "wins",
+        "label": "Your raw wins & projects",
+        "placeholder": "Paste rough notes of projects shipped, bugs prevented, mentoring, docs...",
+        "multiline": true
+      }
+    ],
+    "why": "Mapping raw notes to explicit promotion pillars immediately highlights both your strongest evidence and which pillar still needs proof.",
+    "vocab": [
+      {
+        "label": "Grounding",
+        "slug": "grounding"
+      },
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      }
+    ],
+    "source": {
+      "name": "Anthropic Prompt Engineering Overview",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+    }
+  },
+  {
+    "id": "constructive-peer-feedback",
+    "title": "Constructive Peer Feedback (SBI)",
+    "category": "career",
+    "summary": "Frame tricky feedback for a teammate or report using Situation-Behavior-Impact so it lands cleanly.",
+    "technique": "Framework Grounding",
+    "template": "Help me write constructive feedback for {person_context} using the **Situation -> Behavior -> Impact** framework.\n\nWhat happened (raw notes): {what_happened}\nWhat I want to see going forward: {desired_change}\n\nConstraints:\n- Focus strictly on observable behavior, never personality or assumed intent.\n- Keep it under 120 words, respectful, and specific.\n- End with one open question inviting their perspective.",
+    "slots": [
+      {
+        "key": "person_context",
+        "label": "Relationship / context",
+        "placeholder": "a peer engineer I collaborate with closely"
+      },
+      {
+        "key": "what_happened",
+        "label": "What happened",
+        "placeholder": "In the last two design reviews, they jumped straight to critiquing code details before we aligned on the user problem."
+      },
+      {
+        "key": "desired_change",
+        "label": "Desired change",
+        "placeholder": "Align on goals and constraints first, then dive into implementation details"
+      }
+    ],
+    "why": "Anchoring on the Situation-Behavior-Impact framework removes mind-reading language and keeps feedback actionable and non-defensive.",
+    "vocab": [
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      },
+      {
+        "label": "Prompt",
+        "slug": "prompt"
+      }
+    ],
+    "source": {
+      "name": "Google Workspace Prompting Guide 101",
+      "url": "https://workspace.google.com/resources/ai/"
+    }
+  },
+  {
+    "id": "first-90-days-plan",
+    "title": "First 30-60-90 Day Ramp Plan",
+    "category": "career",
+    "summary": "Build a realistic onboarding plan for a new role focused on quick wins, context, and relationships.",
+    "technique": "Phased Planning",
+    "template": "Create a pragmatic 30-60-90 day onboarding plan for starting as a {role} on a {team_context}.\n\nKnown top priorities: {priorities}\n\nFor each 30-day phase include:\n- **Learning goals** (systems, metrics, history)\n- **Key people to meet** & 2 sharp questions to ask them\n- **Concrete deliverables** (small early win in days 1–30, bigger ownership by day 90)\n\nAvoid generic corporate filler.",
+    "slots": [
+      {
+        "key": "role",
+        "label": "Your new role",
+        "placeholder": "Senior Data Engineer"
+      },
+      {
+        "key": "team_context",
+        "label": "Team & company context",
+        "placeholder": "6-person analytics team at a fast-growing fintech"
+      },
+      {
+        "key": "priorities",
+        "label": "Known priorities",
+        "placeholder": "Stabilize nightly ETL pipelines and document core revenue tables"
+      }
+    ],
+    "why": "Separating learning, relationships, and concrete deliverables prevents the common trap of trying to redesign everything in week two.",
+    "vocab": [
+      {
+        "label": "Context engineering",
+        "slug": "context-engineering"
+      },
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      }
+    ],
+    "source": {
+      "name": "Learn Prompting",
+      "url": "https://learnprompting.org/docs/introduction"
+    }
+  },
+  {
+    "id": "cover-letter-no-fluff",
+    "title": "Zero-Fluff Cover Note",
+    "category": "career",
+    "summary": "Write a punchy, 3-paragraph cover note connecting one specific project to the team's problem.",
+    "technique": "Constraint-driven Drafting",
+    "template": "Write a crisp cover note (under 180 words) for {role} at {company}.\n\nWhy this specific company/team interests me: {why_company}\nMy strongest relevant proof point: {proof_point}\n\nStructure:\n- Paragraph 1: Why I'm writing and the specific problem of theirs that drew me in.\n- Paragraph 2: One concrete thing I built or shipped that proves I can help.\n- Paragraph 3: Short, warm close.\n\nForbidden phrases: 'passionate', 'thrilled to apply', 'fast-paced environment', 'proven track record'.",
+    "slots": [
+      {
+        "key": "role",
+        "label": "Role",
+        "placeholder": "Product Engineer"
+      },
+      {
+        "key": "company",
+        "label": "Company",
+        "placeholder": "Linear"
+      },
+      {
+        "key": "why_company",
+        "label": "Why this company",
+        "placeholder": "Admire their local-first sync engine and obsessive keyboard UX"
+      },
+      {
+        "key": "proof_point",
+        "label": "Your strongest proof point",
+        "placeholder": "Built an offline-first PWA that cut field technicians' sync failures to near zero"
+      }
+    ],
+    "why": "Explicitly banning cliché cover-letter phrases and capping length at 180 words forces specific, human writing that recruiters actually read.",
+    "vocab": [
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      },
+      {
+        "label": "Prompt",
+        "slug": "prompt"
+      }
+    ],
+    "source": {
+      "name": "Awesome ChatGPT Prompts",
+      "url": "https://github.com/f/awesome-chatgpt-prompts"
+    }
+  },
+  {
+    "id": "career-decision-matrix",
+    "title": "Job Offer & Career Crossroads Weigher",
+    "category": "career",
+    "summary": "Compare two career paths or offers across learning, comp, autonomy, and 2-year upside.",
+    "technique": "Weighted Evaluation",
+    "template": "Help me think clearly through this career decision:\n**Option A:** {option_a}\n**Option B:** {option_b}\n\nWhat matters most to me right now (in order): {values}\nWhat I'm nervous about: {fears}\n\nRespond with:\n1. A side-by-side table across: Learning velocity, Comp & upside, Day-to-day energy, Brand/optionality, and Risk.\n2. The hidden assumptions I might be making about each option.\n3. Three concrete questions I should ask before deciding.",
+    "slots": [
+      {
+        "key": "option_a",
+        "label": "Option A",
+        "placeholder": "Stay at current Big Tech role for probable L5 promo in 6 months"
+      },
+      {
+        "key": "option_b",
+        "label": "Option B",
+        "placeholder": "Join a 15-person AI startup as founding full-stack engineer"
+      },
+      {
+        "key": "values",
+        "label": "Your top priorities",
+        "placeholder": "Steep learning curve, shipping directly to users, strong teammates"
+      },
+      {
+        "key": "fears",
+        "label": "Your biggest worries",
+        "placeholder": "Burnout or startup running out of runway in 18 months"
+      }
+    ],
+    "why": "Surfacing hidden assumptions and clarifying questions makes the model a thinking partner rather than making a life decision for you.",
+    "vocab": [
+      {
+        "label": "Reasoning model",
+        "slug": "reasoning-model"
+      },
+      {
+        "label": "Human in the loop",
+        "slug": "hitl"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    }
+  },
+  {
+    "id": "coffee-chat-prep",
+    "title": "Informational Interview & Coffee Chat Prep",
+    "category": "career",
+    "summary": "Prepare thoughtful, non-generic questions for a 20-minute chat with someone in a role you admire.",
+    "technique": "Context-tailored Generation",
+    "template": "I have a 20-minute coffee chat with {person_role} who works on {their_focus}.\nMy background: {my_background}\nWhat I hope to learn: {my_goal}\n\nGive me:\n1. A 2-sentence intro of myself I can use in the first 30 seconds.\n2. 5 sharp, respectful questions that show I did my homework (no 'what's a typical day like?').\n3. A 2-sentence thank-you follow-up note template.",
+    "slots": [
+      {
+        "key": "person_role",
+        "label": "Who you're meeting",
+        "placeholder": "an Engineering Manager in developer productivity"
+      },
+      {
+        "key": "their_focus",
+        "label": "Their focus / background",
+        "placeholder": "Recently transitioned from Staff IC to EM at a 200-person SaaS company"
+      },
+      {
+        "key": "my_background",
+        "label": "Your background",
+        "placeholder": "Senior IC curious about trying management in the next year"
+      },
+      {
+        "key": "my_goal",
+        "label": "What you want to learn",
+        "placeholder": "What surprised them most in the first 6 months of managing"
+      }
+    ],
+    "why": "Banning cliché questions like 'what's a typical day like?' steers the prompt toward specific, memorable questions people actually enjoy answering.",
+    "vocab": [
+      {
+        "label": "Context engineering",
+        "slug": "context-engineering"
+      },
+      {
+        "label": "Prompt",
+        "slug": "prompt"
+      }
+    ],
+    "source": {
+      "name": "DAIR.AI Prompt Engineering Guide",
+      "url": "https://www.promptingguide.ai/"
+    }
+  },
+  {
+    "id": "one-on-one-agenda-builder",
+    "title": "High-Leverage 1:1 Meeting Agenda",
+    "category": "career",
+    "summary": "Turn a routine status check-in with your manager into a focused career and blocker-clearing conversation.",
+    "technique": "Structured Template",
+    "template": "Build a crisp 30-minute 1:1 agenda with my manager.\n\nTopics on my mind: {topics}\nCurrent blockers or decisions needed: {blockers}\nOne growth / career topic I want to weave in: {growth_topic}\n\nFormat as a scannable agenda I can paste into Slack or a doc 2 hours before the meeting, with rough time allocations and 1 specific ask per topic.",
+    "slots": [
+      {
+        "key": "topics",
+        "label": "Key updates / topics",
+        "placeholder": "Q2 search migration is 80% done; onboarding new intern next Monday"
+      },
+      {
+        "key": "blockers",
+        "label": "Blockers or decisions needed",
+        "placeholder": "Need sign-off on whether to deprecate v1 endpoint before May"
+      },
+      {
+        "key": "growth_topic",
+        "label": "Growth / career topic",
+        "placeholder": "Leading the next cross-team RFC"
+      }
+    ],
+    "why": "Attaching one explicit ask to each agenda item turns passive status updates into decisions you walk out with.",
+    "vocab": [
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      },
+      {
+        "label": "Context engineering",
+        "slug": "context-engineering"
+      }
+    ],
+    "source": {
+      "name": "Google Workspace Prompting Guide 101",
+      "url": "https://workspace.google.com/resources/ai/"
+    }
+  },
+  {
+    "id": "project-premortem-workshop",
+    "title": "Project Pre-Mortem Risk Finder",
+    "category": "planning",
+    "summary": "Imagine a project failed 3 months from now and work backwards to catch blind spots early.",
+    "technique": "Inversion Reasoning",
+    "template": "Run a **pre-mortem** on this upcoming project: {project_summary}.\nTimeline: {timeline}\nTeam & constraints: {constraints}\n\nImagine it is 3 months after launch and the project flopped or slipped badly.\n1. List the 6 most plausible failure modes (technical, product, coordination, or adoption).\n2. Rank them by Likelihood x Impact.\n3. For the top 3, suggest one concrete preventive step we can take THIS week.",
+    "slots": [
+      {
+        "key": "project_summary",
+        "label": "Project summary",
+        "placeholder": "Migrating our marketing site and docs to a new static host"
+      },
+      {
+        "key": "timeline",
+        "label": "Timeline",
+        "placeholder": "3 weeks"
+      },
+      {
+        "key": "constraints",
+        "label": "Team & constraints",
+        "placeholder": "2 engineers, zero SEO traffic drop allowed, legacy redirects must keep working"
+      }
+    ],
+    "why": "Inversion ('assume it already failed') bypasses optimism bias and surfaces concrete operational risks like broken redirects or hidden dependencies.",
+    "vocab": [
+      {
+        "label": "Chain of thought",
+        "slug": "chain-of-thought"
+      },
+      {
+        "label": "Reasoning model",
+        "slug": "reasoning-model"
+      }
+    ],
+    "source": {
+      "name": "Anthropic Prompt Engineering Overview",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+    }
+  },
+  {
+    "id": "mvp-scope-slicer",
+    "title": "Weekend / MVP Scope Slicer",
+    "category": "planning",
+    "summary": "Cut an ambitious project idea down to a shippable v1 with clear In-Scope vs Not-Now lists.",
+    "technique": "Constraint Scoping",
+    "template": "I want to build: {project_idea}.\nTime budget: {time_budget}.\nMust-have core user experience: {core_loop}.\n\nHelp me ruthlessly slice scope for a shippable v1:\n1. **v1 In-Scope** (the minimum 4–6 tasks that deliver the core experience).\n2. **Explicitly Cut / v2 Later** (tempting features to skip right now and why).\n3. **Build order**: the exact sequence to build so I have a working vertical slice halfway through.",
+    "slots": [
+      {
+        "key": "project_idea",
+        "label": "Project idea",
+        "placeholder": "A static prompt library web app with fill-in slots and favorites"
+      },
+      {
+        "key": "time_budget",
+        "label": "Time budget",
+        "placeholder": "1 weekend (10 hours)"
+      },
+      {
+        "key": "core_loop",
+        "label": "Core user loop",
+        "placeholder": "Pick a recipe, fill slots, copy or launch into ChatGPT/Claude in under 20 seconds"
+      }
+    ],
+    "why": "Requiring an explicit 'Cut / v2 Later' list protects you from scope creep, while vertical-slice sequencing ensures something works early.",
+    "vocab": [
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      },
+      {
+        "label": "Vibe coding",
+        "slug": "vibe-coding"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    }
+  },
+  {
+    "id": "realistic-travel-itinerary",
+    "title": "Paced City Travel Itinerary",
+    "category": "planning",
+    "summary": "Plan a neighborhood-grouped trip itinerary that avoids exhausting crisscross transit.",
+    "technique": "Spatial & Pacing Constraints",
+    "template": "Plan a {days}-day trip to {destination} for {travelers}.\n\nInterests: {interests}\nPace & constraints: {constraints}\n\nRules:\n- Group each day by adjacent neighborhoods to minimize transit.\n- Cap at 2–3 main anchors per day with built-in buffer time (no 14-hour marathon schedules).\n- Suggest one breakfast/coffee and one dinner area per day.\n- Flag any spots that typically require advance booking as `[Book ahead]`.",
+    "slots": [
+      {
+        "key": "days",
+        "label": "Number of days",
+        "placeholder": "4"
+      },
+      {
+        "key": "destination",
+        "label": "Destination",
+        "placeholder": "Lisbon, Portugal"
+      },
+      {
+        "key": "travelers",
+        "label": "Who is going",
+        "placeholder": "2 adults who love walking and local food"
+      },
+      {
+        "key": "interests",
+        "label": "Interests",
+        "placeholder": "architecture, viewpoints, pastries, live music, zero tourist traps"
+      },
+      {
+        "key": "constraints",
+        "label": "Pace & constraints",
+        "placeholder": "Relaxed pace, public transit only, halal-friendly or seafood options preferred"
+      }
+    ],
+    "why": "Enforcing neighborhood clustering and a 2–3 anchor cap solves the #1 flaw of AI itineraries: overpacked days that bounce across town.",
+    "vocab": [
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      },
+      {
+        "label": "Context engineering",
+        "slug": "context-engineering"
+      }
+    ],
+    "source": {
+      "name": "Google Gemini Prompt Design Strategies",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
+  },
+  {
+    "id": "weighted-decision-matrix",
+    "title": "Weighted Decision Matrix",
+    "category": "planning",
+    "summary": "Score 3–4 competing options against weighted criteria so big choices feel clear instead of circular.",
+    "technique": "Quantitative Framing",
+    "template": "Help me evaluate these options for {decision}: {options}.\n\nUse these weighted criteria (total 100%): {criteria_weights}.\n\nOutput:\n1. A Markdown table scoring each option 1–5 per criterion with a brief 1-line justification and weighted total.\n2. Sensitivity check: which single criterion, if weighted differently, would flip the winner?\n3. One low-cost experiment or check I could do before committing.",
+    "slots": [
+      {
+        "key": "decision",
+        "label": "Decision",
+        "placeholder": "Choosing a neighborhood to rent an apartment in"
+      },
+      {
+        "key": "options",
+        "label": "Options",
+        "placeholder": "Astoria, Park Slope, Long Island City"
+      },
+      {
+        "key": "criteria_weights",
+        "label": "Criteria & weights",
+        "placeholder": "Commute 35%, Rent value 30%, Food & walkability 20%, Quiet streets 15%"
+      }
+    ],
+    "why": "Adding a sensitivity check reveals whether the top choice is robust or just an artifact of one arbitrary weight.",
+    "vocab": [
+      {
+        "label": "Reasoning model",
+        "slug": "reasoning-model"
+      },
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      }
+    ],
+    "source": {
+      "name": "DAIR.AI Prompt Engineering Guide",
+      "url": "https://www.promptingguide.ai/"
+    }
+  },
+  {
+    "id": "weekly-timeblock-planner",
+    "title": "Realistic Weekly Time-Block Plan",
+    "category": "planning",
+    "summary": "Turn a messy task dump into a prioritized weekly schedule with deep-work blocks and buffer.",
+    "technique": "Prioritization + Allocation",
+    "template": "Turn my task dump below into a realistic plan for {timeframe}.\n\nFixed commitments: {fixed_commitments}\nEnergy pattern: {energy_pattern}\n\nSteps:\n1. Sort tasks into: **Must finish (top 3)**, **Should do**, and **Defer / cut**.\n2. Place deep-work tasks during my peak energy windows and batch shallow admin tasks together.\n3. Leave 20% unscheduled buffer for surprises.\n\nTask dump:\n{tasks}",
+    "slots": [
+      {
+        "key": "timeframe",
+        "label": "Timeframe",
+        "placeholder": "Monday–Friday this week"
+      },
+      {
+        "key": "fixed_commitments",
+        "label": "Fixed meetings / commitments",
+        "placeholder": "Daily standup 10am, Tue/Thu 1–3pm meetings, gym 6pm"
+      },
+      {
+        "key": "energy_pattern",
+        "label": "Peak energy windows",
+        "placeholder": "Sharpest 8:30–11:30am; sluggish after 2pm"
+      },
+      {
+        "key": "tasks",
+        "label": "Task dump",
+        "placeholder": "Paste your messy to-do list here...",
+        "multiline": true
+      }
+    ],
+    "why": "Matching task cognitive load to energy windows and reserving 20% buffer prevents brittle schedules that collapse by Tuesday afternoon.",
+    "vocab": [
+      {
+        "label": "Context engineering",
+        "slug": "context-engineering"
+      },
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      }
+    ],
+    "source": {
+      "name": "Google Workspace Prompting Guide 101",
+      "url": "https://workspace.google.com/resources/ai/"
+    }
+  },
+  {
+    "id": "decision-meeting-agenda",
+    "title": "Decision-First Meeting Agenda",
+    "category": "planning",
+    "summary": "Design a tight meeting agenda with pre-read, explicit decision owner, and timed segments.",
+    "technique": "Structured Facilitation",
+    "template": "Design a {duration}-minute meeting agenda for: {meeting_goal}.\nAttendees: {attendees}\nBackground / tension: {tension}\n\nInclude:\n- **Pre-read** (what to send 24h before so we don't waste 15 minutes presenting slides)\n- **Timed agenda** summing to {duration} minutes (leaving 5 minutes at the end to confirm owners)\n- **Decision rule** (who decides if the room is split)\n- **Explicit parking lot** for off-topic tangents",
+    "slots": [
+      {
+        "key": "duration",
+        "label": "Duration (minutes)",
+        "placeholder": "45"
+      },
+      {
+        "key": "meeting_goal",
+        "label": "Decision to make",
+        "placeholder": "Finalize Q3 roadmap priorities across mobile and web"
+      },
+      {
+        "key": "attendees",
+        "label": "Attendees",
+        "placeholder": "PM, Eng Lead, Designer, Support Lead"
+      },
+      {
+        "key": "tension",
+        "label": "Key tradeoff / tension",
+        "placeholder": "Mobile crash fixes vs launching the new onboarding flow"
+      }
+    ],
+    "why": "Separating async pre-read from live debate and naming a tie-breaker decision owner stops meetings from ending in 'let's schedule another meeting'.",
+    "vocab": [
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      },
+      {
+        "label": "Human in the loop",
+        "slug": "hitl"
+      }
+    ],
+    "source": {
+      "name": "Anthropic Prompt Library",
+      "url": "https://docs.anthropic.com/en/prompt-library/library"
+    }
+  },
+  {
+    "id": "event-run-of-show",
+    "title": "Event & Workshop Run-of-Show",
+    "category": "planning",
+    "summary": "Create a minute-by-minute run-of-show, prep checklist, and backup plan for a live event.",
+    "technique": "Operational Checklist",
+    "template": "Build an operational plan for this event: {event_name} ({audience_size} people, {format}).\nGoal: {event_goal}\nKey constraints: {constraints}\n\nOutput:\n1. **Run-of-show table**: Time | Segment | Owner | Notes.\n2. **T-7 days, T-1 day, and Day-of prep checklists**.\n3. **Top 3 contingency plans** (e.g., AV fails, speaker runs long, low turnout or overflow).",
+    "slots": [
+      {
+        "key": "event_name",
+        "label": "Event name",
+        "placeholder": "NYC AI Builders Demo Night"
+      },
+      {
+        "key": "audience_size",
+        "label": "Expected size",
+        "placeholder": "45"
+      },
+      {
+        "key": "format",
+        "label": "Format",
+        "placeholder": "2-hour in-person lightning demos + networking"
+      },
+      {
+        "key": "event_goal",
+        "label": "Goal",
+        "placeholder": "6 crisp 5-minute live demos with energetic Q&A"
+      },
+      {
+        "key": "constraints",
+        "label": "Constraints",
+        "placeholder": "Hard venue cutoff at 9pm; one HDMI projector"
+      }
+    ],
+    "why": "Combining a run-of-show table with T-minus checklists and failure contingencies covers both normal flow and day-of surprises.",
+    "vocab": [
+      {
+        "label": "Prompt",
+        "slug": "prompt"
+      },
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      }
+    ],
+    "source": {
+      "name": "Google Workspace Prompting Guide 101",
+      "url": "https://workspace.google.com/resources/ai/"
+    }
+  },
+  {
+    "id": "meal-prep-grocery-plan",
+    "title": "Low-Effort Weekly Meal & Grocery Plan",
+    "category": "planning",
+    "summary": "Plan overlapping weeknight meals that reuse ingredients so nothing rots in the fridge.",
+    "technique": "Constraint Optimization",
+    "template": "Create a {days}-day dinner plan for {people} people.\n\nDietary rules: {dietary_rules}\nMax active cook time per night: {cook_time}\nBudget / equipment notes: {constraints}\n\nRules:\n- Reuse overlapping fresh ingredients across meals to cut food waste and prep time.\n- Output: (1) Meal schedule with 1-line prep notes, (2) A consolidated grocery list grouped by store aisle (Produce, Protein, Pantry, Dairy/Cold).",
+    "slots": [
+      {
+        "key": "days",
+        "label": "Number of days",
+        "placeholder": "5"
+      },
+      {
+        "key": "people",
+        "label": "Servings per meal",
+        "placeholder": "2"
+      },
+      {
+        "key": "dietary_rules",
+        "label": "Dietary preferences",
+        "placeholder": "Halal, high-protein, Mediterranean and South Asian flavors"
+      },
+      {
+        "key": "cook_time",
+        "label": "Max cook time",
+        "placeholder": "30 minutes"
+      },
+      {
+        "key": "constraints",
+        "label": "Equipment / pantry",
+        "placeholder": "Air fryer + stovetop; keep grocery list under 20 items"
+      }
+    ],
+    "why": "Optimizing for shared ingredients and grouping the grocery list by aisle turns a meal plan into something you can actually shop from in 15 minutes.",
+    "vocab": [
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      },
+      {
+        "label": "Context engineering",
+        "slug": "context-engineering"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+    }
+  },
+  {
+    "id": "launch-checklist-generator",
+    "title": "Product Launch Readiness Checklist",
+    "category": "planning",
+    "summary": "Generate a cross-functional go-live checklist across engineering, comms, analytics, and rollback.",
+    "technique": "Structured Auditing",
+    "template": "Create a concise launch readiness checklist for: {launch_item}.\nTarget audience: {audience}\nLaunch date: {launch_date}\n\nOrganize into 5 sections with `[ ]` checkboxes:\n1. **Core functionality & edge cases**\n2. **Observability, analytics, & error tracking**\n3. **Docs, onboarding, & launch comms**\n4. **Rollback / kill-switch plan**\n5. **Post-launch Day 1 & Day 7 checks**\n\nKeep it practical for a {team_size} team — no enterprise bureaucracy.",
+    "slots": [
+      {
+        "key": "launch_item",
+        "label": "What you're launching",
+        "placeholder": "Public beta of an open-source CLI tool"
+      },
+      {
+        "key": "audience",
+        "label": "Target users",
+        "placeholder": "Python developers on macOS and Linux"
+      },
+      {
+        "key": "launch_date",
+        "label": "Target launch date",
+        "placeholder": "Next Tuesday"
+      },
+      {
+        "key": "team_size",
+        "label": "Team size",
+        "placeholder": "solo builder / 3-person startup"
+      }
+    ],
+    "why": "Scaling the checklist explicitly to team size keeps it sharp and executable instead of bloated with enterprise committees.",
+    "vocab": [
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      },
+      {
+        "label": "Agentic workflow",
+        "slug": "agentic-workflow"
+      }
+    ],
+    "source": {
+      "name": "Anthropic Prompt Library",
+      "url": "https://docs.anthropic.com/en/prompt-library/library"
+    }
+  },
+  {
+    "id": "budget-tradeoff-planner",
+    "title": "Project or Event Budget Breakdown",
+    "category": "planning",
+    "summary": "Allocate a fixed budget across must-haves, nice-to-haves, and a contingency buffer.",
+    "technique": "Structured Allocation",
+    "template": "Help me allocate a total budget of {total_budget} for: {purpose}.\n\nNon-negotiables: {must_haves}\nNice-to-haves: {nice_to_haves}\n\nOutput:\n1. A Markdown table: Category | Estimated cost | % of budget | Priority (Must/Nice) | Way to save.\n2. Reserve 10–15% as an explicit contingency buffer.\n3. Two concrete tradeoff scenarios: 'Leanest version' vs 'Best splurge for maximum impact'.",
+    "slots": [
+      {
+        "key": "total_budget",
+        "label": "Total budget",
+        "placeholder": "$2,500"
+      },
+      {
+        "key": "purpose",
+        "label": "What the budget is for",
+        "placeholder": "5-day group cabin trip for 8 friends"
+      },
+      {
+        "key": "must_haves",
+        "label": "Must-haves",
+        "placeholder": "Lodging, groceries, car rentals, gas"
+      },
+      {
+        "key": "nice_to_haves",
+        "label": "Nice-to-haves",
+        "placeholder": "One nice restaurant dinner, kayak rentals, board games"
+      }
+    ],
+    "why": "Forcing a 10–15% contingency line and a 'best splurge' comparison makes budgets resilient and highlights where money actually buys happiness.",
+    "vocab": [
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      },
+      {
+        "label": "Reasoning model",
+        "slug": "reasoning-model"
+      }
+    ],
+    "source": {
+      "name": "Learn Prompting",
+      "url": "https://learnprompting.org/docs/introduction"
+    }
+  },
+  {
+    "id": "habit-friction-designer",
+    "title": "Friction-Proof Habit System",
+    "category": "planning",
+    "summary": "Turn a vague resolution into a tiny daily trigger, environment tweak, and fallback version.",
+    "technique": "Behavioral Design",
+    "template": "Help me build a sustainable habit for: {habit_goal}.\n\nMy usual schedule: {schedule}\nWhy I've fallen off in the past: {failure_pattern}\n\nDesign:\n1. **Cue & anchor**: tie it to an existing daily routine.\n2. **2-minute minimum version** for low-energy days so I never break the streak.\n3. **Environment tweaks**: 2 ways to lower friction before I start.\n4. **Recovery rule**: what to do if I miss a day so 1 miss doesn't become 2 weeks.",
+    "slots": [
+      {
+        "key": "habit_goal",
+        "label": "Habit you want",
+        "placeholder": "Writing 30 minutes of technical notes 4x a week"
+      },
+      {
+        "key": "schedule",
+        "label": "Daily schedule",
+        "placeholder": "Work 9–6, usually free 7:30–8:30am or after 8pm"
+      },
+      {
+        "key": "failure_pattern",
+        "label": "Why it failed before",
+        "placeholder": "Aimed for 90-minute sessions, got tired after work, skipped all week"
+      }
+    ],
+    "why": "Designing around past failure modes and a 2-minute floor turns fragile willpower goals into repeatable systems.",
+    "vocab": [
+      {
+        "label": "Context engineering",
+        "slug": "context-engineering"
+      },
+      {
+        "label": "Prompt",
+        "slug": "prompt"
+      }
+    ],
+    "source": {
+      "name": "Awesome ChatGPT Prompts",
+      "url": "https://github.com/f/awesome-chatgpt-prompts"
+    }
+  },
+  {
+    "id": "quarterly-retrospective",
+    "title": "Personal or Team Retrospective",
+    "category": "planning",
+    "summary": "Extract patterns, energy drains, and 3 concrete experiments from a messy quarter or sprint.",
+    "technique": "Reflective Synthesis",
+    "template": "Facilitate a sharp retrospective for {period}.\n\nWhat went well: {went_well}\nWhat dragged or broke: {went_poorly}\nSurprises / stats: {surprises}\n\nOutput:\n1. **Top 3 patterns** connecting the wins and friction (look for root causes, not symptoms).\n2. **Keep / Stop / Start** table (max 3 items per column).\n3. **2 concrete experiments** for next {period}, each with a clear way to tell if it worked.",
+    "slots": [
+      {
+        "key": "period",
+        "label": "Period",
+        "placeholder": "Q4 / Sprint 14"
+      },
+      {
+        "key": "went_well",
+        "label": "What went well",
+        "placeholder": "Shipped 4 small portfolio sites, zero production outages",
+        "multiline": true
+      },
+      {
+        "key": "went_poorly",
+        "label": "What dragged or broke",
+        "placeholder": "PR reviews sat for days, scattered context switching on Wednesdays",
+        "multiline": true
+      },
+      {
+        "key": "surprises",
+        "label": "Surprises or numbers",
+        "placeholder": "Smallest side projects got 5x more traffic than the big refactor"
+      }
+    ],
+    "why": "Capping Keep/Stop/Start to 3 items and tying each experiment to a success check ensures retro notes actually change next month's habits.",
+    "vocab": [
+      {
+        "label": "Evals",
+        "slug": "evals"
+      },
+      {
+        "label": "Human in the loop",
+        "slug": "hitl"
+      }
+    ],
+    "source": {
+      "name": "DAIR.AI Prompt Engineering Guide",
+      "url": "https://www.promptingguide.ai/"
+    }
+  },
+  {
+    "id": "editorial-magazine-illustration",
+    "title": "Editorial Magazine Illustration",
+    "category": "images",
+    "summary": "Art-direct a conceptual editorial illustration in the style of New Yorker or Wired spot art.",
+    "technique": "Layered Visual Spec",
+    "template": "Create a conceptual editorial illustration representing {concept}.\n\nVisual metaphor: {metaphor}.\nStyle: {art_style} with crisp ink outlines, subtle paper grain texture, and bold flat color blocking.\nColor palette: {palette}.\nComposition: centered focal subject with generous negative space around the edges, clean silhouette, no text or watermarks. Aspect ratio: {aspect_ratio}.",
+    "slots": [
+      {
+        "key": "concept",
+        "label": "Idea / article theme",
+        "placeholder": "human creativity collaborating with AI tools"
+      },
+      {
+        "key": "metaphor",
+        "label": "Visual metaphor",
+        "placeholder": "a chef and a small brass clockwork sous-chef seasoning a glowing soup pot"
+      },
+      {
+        "key": "art_style",
+        "label": "Illustration style",
+        "placeholder": "mid-century risograph editorial print"
+      },
+      {
+        "key": "palette",
+        "label": "Color palette",
+        "placeholder": "warm cream paper, burnt sienna, deep navy, and mustard yellow"
+      },
+      {
+        "key": "aspect_ratio",
+        "label": "Aspect ratio",
+        "placeholder": "16:9"
+      }
+    ],
+    "why": "Separating visual metaphor, medium, palette, and composition gives diffusion models concrete visual anchors instead of abstract concepts.",
+    "vocab": [
+      {
+        "label": "Diffusion model",
+        "slug": "diffusion-model"
+      },
+      {
+        "label": "Multimodal",
+        "slug": "multimodal"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/text"
+    }
+  },
+  {
+    "id": "studio-product-photography",
+    "title": "Studio Product Hero Shot",
+    "category": "images",
+    "summary": "Direct a clean commercial product photo with exact surface material, lighting, and lens look.",
+    "technique": "Camera & Lighting Spec",
+    "template": "Commercial studio photograph of {product}, resting on {surface}.\n\nLighting: {lighting} with crisp specular highlights and soft natural shadows.\nCamera: 85mm macro lens, shallow depth of field (f/2.8), slight 3/4 hero angle, razor-sharp focus on product texture.\nMood & backdrop: {backdrop}, minimalist, photorealistic, high-end industrial design photography. No logos, no extra clutter, no text. Aspect ratio: {aspect_ratio}.",
+    "slots": [
+      {
+        "key": "product",
+        "label": "Product subject",
+        "placeholder": "matte terracotta ceramic pour-over coffee dripper with steam rising"
+      },
+      {
+        "key": "surface",
+        "label": "Surface / prop",
+        "placeholder": "raw travertine stone plinth beside a single linen napkin"
+      },
+      {
+        "key": "lighting",
+        "label": "Lighting",
+        "placeholder": "warm golden-hour side window light with subtle rim light"
+      },
+      {
+        "key": "backdrop",
+        "label": "Backdrop",
+        "placeholder": "soft muted sage plaster wall"
+      },
+      {
+        "key": "aspect_ratio",
+        "label": "Aspect ratio",
+        "placeholder": "4:5"
+      }
+    ],
+    "why": "Naming real photography cues (85mm lens, f/2.8, specular highlights, surface material) steers image models away from plastic CGI renders.",
+    "vocab": [
+      {
+        "label": "Diffusion model",
+        "slug": "diffusion-model"
+      },
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      }
+    ],
+    "source": {
+      "name": "Midjourney Prompt Basics",
+      "url": "https://docs.midjourney.com/docs/prompts"
+    }
+  },
+  {
+    "id": "isometric-diorama-scene",
+    "title": "Isometric Miniature Diorama",
+    "category": "images",
+    "summary": "Design a charming cutaway isometric 3D diorama of a room, shop, or neighborhood block.",
+    "technique": "Structured Scene Layering",
+    "template": "Isometric 3D miniature diorama of {scene_subject}, presented on a clean floating square cutaway tile.\n\nKey details inside the scene: {details}.\nMaterials & look: {material_style}, tactile miniature craftsmanship with tiny glowing interior lights.\nLighting: soft studio key light casting gentle ambient occlusion shadows against a clean {background_color} background. No text, ultra-crisp edges, tilt-shift miniature feel.",
+    "slots": [
+      {
+        "key": "scene_subject",
+        "label": "Scene subject",
+        "placeholder": "a cozy late-night NYC corner bodega and upstairs apartment"
+      },
+      {
+        "key": "details",
+        "label": "Tiny details to include",
+        "placeholder": "striped awning, flower buckets outside, tabby cat on the counter, warm lamp in the upstairs window"
+      },
+      {
+        "key": "material_style",
+        "label": "Material style",
+        "placeholder": "matte clay and painted wood architectural model"
+      },
+      {
+        "key": "background_color",
+        "label": "Background color",
+        "placeholder": "soft warm ivory"
+      }
+    ],
+    "why": "Anchoring the scene on a floating cutaway tile with 3–4 concrete micro-details prevents cluttered, melted backgrounds.",
+    "vocab": [
+      {
+        "label": "Diffusion model",
+        "slug": "diffusion-model"
+      },
+      {
+        "label": "Prompt",
+        "slug": "prompt"
+      }
+    ],
+    "source": {
+      "name": "Google Gemini Prompt Design Strategies",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
+  },
+  {
+    "id": "cinematic-film-still",
+    "title": "Cinematic 35mm Film Still",
+    "category": "images",
+    "summary": "Frame a storytelling movie still with lens choice, atmosphere, color grade, and natural motion.",
+    "technique": "Cinematography Framing",
+    "template": "Cinematic 35mm film still of {subject} in {setting}, during {time_and_weather}.\n\nFraming: {shot_type}, natural candid posture, subtle film grain, anamorphic lens flare.\nLighting & color grade: {color_grade}, rich shadow detail, authentic Kodak Portra 400 look.\nAtmosphere: quiet storytelling mood, lived-in realism, no glossy AI sheen, no text. Aspect ratio: 21:9.",
+    "slots": [
+      {
+        "key": "subject",
+        "label": "Subject & action",
+        "placeholder": "a lone commuter waiting on an elevated subway platform holding a paper coffee cup"
+      },
+      {
+        "key": "setting",
+        "label": "Setting",
+        "placeholder": "Queens, New York overlooking distant Midtown lights"
+      },
+      {
+        "key": "time_and_weather",
+        "label": "Time & weather",
+        "placeholder": "blue hour just after light rain, wet reflections on steel"
+      },
+      {
+        "key": "shot_type",
+        "label": "Camera shot",
+        "placeholder": "wide medium shot from slightly low angle"
+      },
+      {
+        "key": "color_grade",
+        "label": "Color grade",
+        "placeholder": "cool slate blues contrasted with warm tungsten platform lamps"
+      }
+    ],
+    "why": "Specifying film stock, shot type, and warm-vs-cool light contrast creates cohesive atmosphere rather than over-saturated HDR.",
+    "vocab": [
+      {
+        "label": "Diffusion model",
+        "slug": "diffusion-model"
+      },
+      {
+        "label": "Temperature",
+        "slug": "temperature"
+      }
+    ],
+    "source": {
+      "name": "Midjourney Prompt Basics",
+      "url": "https://docs.midjourney.com/docs/prompts"
+    }
+  },
+  {
+    "id": "app-icon-and-mark",
+    "title": "Minimalist App Icon & Emblem",
+    "category": "images",
+    "summary": "Generate a crisp, scalable app icon concept that stays legible even at 32px.",
+    "technique": "Simplicity Constraints",
+    "template": "Minimalist modern app icon design for {app_concept}.\n\nCore symbol: {symbol} — single bold geometric silhouette, instantly recognizable at small sizes.\nPalette: {palette} on a smooth rounded-square background.\nStyle: {finish}, balanced symmetry, clean vector geometry, zero fine clutter, zero text or letters. Centered on a plain neutral backdrop.",
+    "slots": [
+      {
+        "key": "app_concept",
+        "label": "App concept",
+        "placeholder": "a recipe-style AI prompt library called Prompt Kitchen"
+      },
+      {
+        "key": "symbol",
+        "label": "Core symbol",
+        "placeholder": "a stylized spark rising from a cast-iron skillet or recipe card"
+      },
+      {
+        "key": "palette",
+        "label": "Color palette",
+        "placeholder": "terracotta orange and warm cream on deep espresso brown"
+      },
+      {
+        "key": "finish",
+        "label": "Visual finish",
+        "placeholder": "flat Swiss vector with subtle paper-cut depth"
+      }
+    ],
+    "why": "Explicitly constraining to a single silhouette with zero fine clutter prevents over-detailed icons that turn to mush at favicon scale.",
+    "vocab": [
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      },
+      {
+        "label": "Diffusion model",
+        "slug": "diffusion-model"
+      }
+    ],
+    "source": {
+      "name": "Learn Prompting",
+      "url": "https://learnprompting.org/docs/introduction"
+    }
+  },
+  {
+    "id": "architectural-daylight-render",
+    "title": "Architectural Daylight Concept",
+    "category": "images",
+    "summary": "Visualize an interior or building concept with honest materials, proportions, and daylight.",
+    "technique": "Material & Light Spec",
+    "template": "Architectural photography of {space_description}.\n\nMaterials: {materials}.\nLighting: {daylight}, casting crisp geometric sunbeams across the floor.\nCamera: 24mm tilt-shift architectural lens, straight vertical lines, eye-level perspective, serene and uncluttered.\nReference feel: Dezeen / Kinfolk architectural feature, natural human scale, photorealistic, no text.",
+    "slots": [
+      {
+        "key": "space_description",
+        "label": "Space or building",
+        "placeholder": "a sunlit neighborhood reading room and coffee bar with floor-to-ceiling bookshelves"
+      },
+      {
+        "key": "materials",
+        "label": "Key materials",
+        "placeholder": "warm white oak, board-formed concrete, brushed brass fixtures, indoor olive trees"
+      },
+      {
+        "key": "daylight",
+        "label": "Lighting",
+        "placeholder": "late morning sunlight streaming through tall clerestory windows"
+      }
+    ],
+    "why": "Calling out '24mm tilt-shift, straight vertical lines' keeps walls upright like real architectural photography instead of warped fish-eye rooms.",
+    "vocab": [
+      {
+        "label": "Diffusion model",
+        "slug": "diffusion-model"
+      },
+      {
+        "label": "Prompt engineering",
+        "slug": "prompt-engineering"
+      }
+    ],
+    "source": {
+      "name": "Midjourney Prompt Basics",
+      "url": "https://docs.midjourney.com/docs/prompts"
+    }
+  },
+  {
+    "id": "technical-diagram-explainer",
+    "title": "Clean Explainer Infographic Sketch",
+    "category": "images",
+    "summary": "Create a clean visual diagram or whiteboard-style schematic with legible short labels.",
+    "technique": "Layout + Text Guardrails",
+    "template": "Clean, modern visual explainer diagram illustrating: {topic}.\n\nLayout: left-to-right flow with {step_count} distinct rounded cards connected by crisp arrows.\nExact short labels (keep spelling exact): {labels}.\nStyle: flat editorial vector diagram on a warm off-white background, navy ink lines, {accent_color} highlights, generous whitespace, high legibility, no tiny unreadable paragraphs. Aspect ratio: 16:9.",
+    "slots": [
+      {
+        "key": "topic",
+        "label": "Concept to illustrate",
+        "placeholder": "How Retrieval-Augmented Generation (RAG) answers a question"
+      },
+      {
+        "key": "step_count",
+        "label": "Number of steps",
+        "placeholder": "4"
+      },
+      {
+        "key": "labels",
+        "label": "Exact short labels",
+        "placeholder": "1. Question -> 2. Search Docs -> 3. Add Context -> 4. Grounded Answer"
+      },
+      {
+        "key": "accent_color",
+        "label": "Accent color",
+        "placeholder": "teal and coral"
+      }
+    ],
+    "why": "Giving exact short labels and banning tiny paragraphs works with modern multimodal image models' text rendering instead of triggering garbled glyphs.",
+    "vocab": [
+      {
+        "label": "Multimodal",
+        "slug": "multimodal"
+      },
+      {
+        "label": "RAG",
+        "slug": "rag"
+      }
+    ],
+    "source": {
+      "name": "Google Gemini Prompt Design Strategies",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
+  },
+  {
+    "id": "natural-environmental-portrait",
+    "title": "Natural Editorial Portrait",
+    "category": "images",
+    "summary": "Generate a lifelike, un-airbrushed environmental portrait with real skin texture and candid light.",
+    "technique": "Anti-Plastic Realism",
+    "template": "Candid environmental portrait of {subject} in {environment}.\n\nExpression & pose: {expression}, natural unposed body language.\nLighting: soft diffused natural window light from camera left, gentle falloff into shadows.\nPhotography details: shot on 50mm lens at f/2.0, authentic natural skin texture, slight film grain, documentary magazine editorial style. Avoid airbrushed skin, neon glow, or overly symmetrical studio poses.",
+    "slots": [
+      {
+        "key": "subject",
+        "label": "Subject",
+        "placeholder": "a 30-something ceramicist in a linen apron dusting clay off their hands"
+      },
+      {
+        "key": "environment",
+        "label": "Environment",
+        "placeholder": "a sunlit Brooklyn pottery studio with shelves of unfired bowls in the soft background"
+      },
+      {
+        "key": "expression",
+        "label": "Expression",
+        "placeholder": "relaxed half-smile looking slightly off-camera"
+      }
+    ],
+    "why": "Asking for documentary light and authentic skin texture while explicitly avoiding airbrushing eliminates the uncanny 'AI portrait' look.",
+    "vocab": [
+      {
+        "label": "Diffusion model",
+        "slug": "diffusion-model"
+      },
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      }
+    ],
+    "source": {
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/text"
+    }
+  },
+  {
+    "id": "vintage-travel-poster",
+    "title": "Mid-Century Travel Poster",
+    "category": "images",
+    "summary": "Design a bold retro screen-printed travel poster with clean typography and geometric scenery.",
+    "technique": "Era & Print Spec",
+    "template": "Mid-century 1950s screen-printed travel poster for {destination}.\n\nFeatured landmark & scene: {landmark}.\nTypography: bold geometric sans-serif title at the top reading \"{poster_title}\" in crisp clean lettering.\nStyle: limited 5-color silkscreen ink palette ({palette}), subtle misregistration and matte vintage paper texture, flat geometric shapes, dramatic sky gradient. Aspect ratio: 2:3.",
+    "slots": [
+      {
+        "key": "destination",
+        "label": "Destination",
+        "placeholder": "Montauk Point, Long Island"
+      },
+      {
+        "key": "landmark",
+        "label": "Landmark & foreground",
+        "placeholder": "striped lighthouse on coastal bluffs with crashing Atlantic waves and sailboats"
+      },
+      {
+        "key": "poster_title",
+        "label": "Poster title text",
+        "placeholder": "MONTAUK"
+      },
+      {
+        "key": "palette",
+        "label": "5-color palette",
+        "placeholder": "cobalt blue, sun-faded coral, sand cream, pine green, charcoal"
+      }
+    ],
+    "why": "Putting the exact title text in quotes and restricting the palette to 5 silkscreen inks produces cohesive, print-ready poster art.",
+    "vocab": [
+      {
+        "label": "Diffusion model",
+        "slug": "diffusion-model"
+      },
+      {
+        "label": "Multimodal",
+        "slug": "multimodal"
+      }
+    ],
+    "source": {
+      "name": "Midjourney Prompt Basics",
+      "url": "https://docs.midjourney.com/docs/prompts"
+    }
+  },
+  {
+    "id": "watercolor-field-sketch",
+    "title": "Urban Watercolor Field Sketch",
+    "category": "images",
+    "summary": "Capture a travel scene or café corner as a loose ink-and-watercolor sketchbook page.",
+    "technique": "Medium & Texture Spec",
+    "template": "Loose ink-and-watercolor urban sketch of {scene}, painted on cold-press cotton sketchbook paper.\n\nTechnique: expressive fountain-pen linework with light, transparent watercolor washes bleeding softly past the edges, leaving breathing room of unpainted white paper around the borders.\nColors: {colors}.\nMood: lively travel-journal feel, sunlit afternoon shadows, hand-drawn charm, no digital polish, no text.",
+    "slots": [
+      {
+        "key": "scene",
+        "label": "Scene to sketch",
+        "placeholder": "a busy Parisian corner bakery with bicycles parked outside and customers at small bistro tables"
+      },
+      {
+        "key": "colors",
+        "label": "Watercolor washes",
+        "placeholder": "ochre yellow, cobalt blue shadows, terracotta red, and warm sepia ink"
+      }
+    ],
+    "why": "Describing physical media behaviors ('cold-press paper', 'transparent washes bleeding past lines', 'unpainted white borders') yields authentic illustration texture.",
+    "vocab": [
+      {
+        "label": "Diffusion model",
+        "slug": "diffusion-model"
+      },
+      {
+        "label": "Prompt",
+        "slug": "prompt"
+      }
+    ],
+    "source": {
+      "name": "Learn Prompting",
+      "url": "https://learnprompting.org/docs/introduction"
+    }
+  },
+  {
+    "id": "consistent-character-turnaround",
+    "title": "Character Design Reference Sheet",
+    "category": "images",
+    "summary": "Create a clean multi-angle character sheet (front, side, 3/4, expressions) for stories or games.",
+    "technique": "Structured Multi-Panel Layout",
+    "template": "Character design turnaround sheet for {character_description}.\n\nLayout: clean horizontal sheet on a flat light-gray studio background showing three full-body poses (front view, 3/4 view, side profile) plus 3 small facial expression vignettes on the right ({expressions}).\nStyle: {art_style}, consistent proportions, clothing details, and color palette across every pose.\nKeep outfit details distinct and repeatable: {signature_details}. No text labels.",
+    "slots": [
+      {
+        "key": "character_description",
+        "label": "Character description",
+        "placeholder": "a cheerful young courier robot with a brass satchel and round expressive eyes"
+      },
+      {
+        "key": "expressions",
+        "label": "3 expressions",
+        "placeholder": "curious, determined, delighted"
+      },
+      {
+        "key": "art_style",
+        "label": "Art style",
+        "placeholder": "Studio Ghibli-inspired cel-shaded 2D animation concept art"
+      },
+      {
+        "key": "signature_details",
+        "label": "Signature repeatable details",
+        "placeholder": "red scarf, small antenna with yellow tip, scuffed canvas boots"
+      }
+    ],
+    "why": "Calling out 2–3 concrete signature details (scarf, antenna, boots) anchors visual consistency across multiple angles in the same sheet.",
+    "vocab": [
+      {
+        "label": "Diffusion model",
+        "slug": "diffusion-model"
+      },
+      {
+        "label": "Few-shot prompting",
+        "slug": "few-shot-prompting"
+      }
+    ],
+    "source": {
+      "name": "DAIR.AI Prompt Engineering Guide",
+      "url": "https://www.promptingguide.ai/"
+    }
+  },
+  {
+    "id": "photo-edit-instruction-prompt",
+    "title": "Targeted Photo Edit Instruction",
+    "category": "images",
+    "summary": "Write a precise image-editing prompt for multimodal models that changes one thing and preserves the rest.",
+    "technique": "Preservation Guardrails",
+    "template": "Edit the uploaded image as follows:\n\n**Change:** {requested_change}.\n**Keep completely unchanged:** {preserve_elements}, including original camera angle, subject identity, proportions, and overall composition.\n\nMatch the existing lighting direction, shadow softness, color temperature, and subtle grain so the edit blends seamlessly with zero artifacts.",
+    "slots": [
+      {
+        "key": "requested_change",
+        "label": "Exact change to make",
+        "placeholder": "Replace the overcast gray sky with warm late-afternoon golden-hour clouds and softly warm the highlights on the buildings"
+      },
+      {
+        "key": "preserve_elements",
+        "label": "What to keep unchanged",
+        "placeholder": "the people in the foreground, street signs, brick facades, and reflections on the pavement"
+      }
+    ],
+    "why": "Multimodal image editors frequently drift and redraw untouched areas unless you explicitly list what must stay locked and require matching grain and light direction.",
+    "vocab": [
+      {
+        "label": "Multimodal",
+        "slug": "multimodal"
+      },
+      {
+        "label": "Guardrails",
+        "slug": "guardrails"
+      }
+    ],
+    "source": {
+      "name": "Google Gemini Prompt Design Strategies",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
+  }
+]
