@@ -395,8 +395,9 @@ backLobbyBtn.addEventListener("click", () => enterScreen("lobby"));
 touchSplitBtn.addEventListener("click", triggerSplit);
 touchEjectBtn.addEventListener("click", triggerEject);
 hud.addEventListener("click", (e) => {
-  const btn = e.target?.closest?.("button");
-  if (btn) btn.blur();
+  if (e.detail > 0 && document.activeElement?.closest?.("#hud button")) {
+    document.activeElement.blur();
+  }
 });
 
 // Pointer & keyboard steering
