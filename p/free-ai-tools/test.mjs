@@ -48,6 +48,16 @@ test('Free forever includes recurring allowances, not one-time credits', () => {
   }
 });
 
+test('No signup includes tools with guest access, not account-only free plans', () => {
+  const matches = new Set(findTools(tools, '', ['noSignup']).map(({ name }) => name));
+  for (const name of ['Microsoft Copilot', 'BandLab SongStarter', 'Perplexity', 'ChatPDF']) {
+    assert.ok(matches.has(name), name);
+  }
+  for (const name of ['Amazon Q Developer', 'Microsoft Designer Image Creator']) {
+    assert.ok(!matches.has(name), name);
+  }
+});
+
 test('search matches names, descriptions, free notes, categories and tags', () => {
   const has = (query, name) => findTools(tools, query, []).some((tool) => tool.name === name);
   assert.ok(has('WHISPER.CPP', 'whisper.cpp'));
