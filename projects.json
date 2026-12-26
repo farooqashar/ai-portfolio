@@ -1620,6 +1620,25 @@
     "notes": "A GitHub Actions job opens every site in this gallery once a day and saves the results to a separate branch, and this static page reads them. A site only counts as down after three failed tries in a row. New projects are monitored automatically, because the list comes from the same file that builds the gallery."
   },
   {
+    "id": "prompt-kitchen",
+    "title": "Prompt Kitchen",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-26T00:55:00.000Z",
+    "summary": "A static prompt library where each prompt is a fill-in recipe across 7 use cases, with one-click copy, ChatGPT and Claude prefill buttons, browser favorites, and a client-side Prompt Fixer checklist.",
+    "builtWith": [
+      "AI-generated",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "url": "/p/prompt-kitchen/",
+    "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/prompt-kitchen",
+    "color": "#C84B24",
+    "glyph": "P",
+    "notes": "Plain HTML, CSS and ES modules with no build step or API calls. Eighty-four curated recipes (12 each across writing, coding, research, studying, career, planning and images) are credited to official prompting guides from OpenAI, Anthropic and Google plus well-known community collections. Each recipe has fill-in slots, live preview, a short 'why it works' note linked to the AI & tech vocabulary page, and direct launch links for ChatGPT and Claude (with copy fallback for Gemini). Favorites stay in localStorage, and the Prompt Fixer checks any pasted prompt for goal, context, format and examples locally in the browser."
+  },
+  {
     "id": "blob-arena",
     "title": "Blob Arena",
     "kind": "Website",
