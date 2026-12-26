@@ -781,8 +781,20 @@ kbd {
   .minimap-wrap {
     display: none;
   }
+  .hud-bottom-left {
+    top: 64px;
+    bottom: auto;
+  }
+  .stat-pill {
+    padding: 6px 10px;
+    gap: 10px;
+  }
+  .touch-btn {
+    width: 52px;
+    height: 52px;
+  }
   .hud-bottom-right {
-    bottom: 24px;
+    bottom: 16px;
     right: 92px;
   }
 }
