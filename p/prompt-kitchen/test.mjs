@@ -170,4 +170,12 @@ test("analyzePrompt checks Goal, Context, Format, and Examples without an AI cal
   );
   assert.equal(strong.score, 4);
   assert.ok(strong.checks.every((c) => c.present));
+
+  const labeledExample = analyzePrompt("Classify these notes.\nExample: Approved");
+  const labeledById = Object.fromEntries(labeledExample.checks.map((c) => [c.id, c.present]));
+  assert.equal(labeledById.examples, true);
+
+  const egExample = analyzePrompt("Keep tone crisp, e.g. short active verbs.");
+  const egById = Object.fromEntries(egExample.checks.map((c) => [c.id, c.present]));
+  assert.equal(egById.examples, true);
 });

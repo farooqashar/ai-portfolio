@@ -161,7 +161,9 @@ const FIXER_RULES = [
     label: "Examples",
     question: "Sample input/output, style reference, or counter-example",
     patterns: [
-      /\b(for example|e\.g\.|such as|like this|sample|example:|examples:|input:|output:|here is an example|in the style of|similar to|good example|bad example|few-shot)\b/i,
+      /\b(for example|such as|like this|sample|here is an example|in the style of|similar to|good example|bad example|few-shot)\b/i,
+      /\b(?:example|examples|input|output):/i,
+      /\be\.g\.(?=\s|$)/i,
       /["“”][^"“”]{12,}["“”]/,
     ],
     presentTip: "Provides an example, style reference, or sample snippet.",
