@@ -532,6 +532,7 @@ function bindEvents() {
   el.emptyResetBtn.addEventListener("click", resetFilters);
 
   el.wbClose.addEventListener("click", closeWorkbench);
+  el.wbSlotForm.addEventListener("submit", (e) => e.preventDefault());
   el.workbench.addEventListener("cancel", (e) => {
     e.preventDefault();
     closeWorkbench();
