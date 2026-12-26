@@ -233,6 +233,12 @@ export class RoomNetwork {
         if (msg.t === "welcome") {
           this._via = "bc";
           settleAsGuest("bc");
+          if (this._bcHeartbeat) clearInterval(this._bcHeartbeat);
+          this._bcHeartbeat = setInterval(() => {
+            if (this.mode === "guest" && this._via === "bc" && this._bc) {
+              this._bc.postMessage({ t: "ping", from: this.localId });
+            }
+          }, 2000);
           this.cb.onWelcome?.(msg);
         } else if (msg.t === "snap" && this._via === "bc") {
           this._remoteHumanCount = msg.humans || 2;
@@ -320,7 +326,7 @@ export class RoomNetwork {
       }
       return;
     }
-    if (!this._guests.has(guestId) && msg.t === "join") {
+    if (!this._guests.has(guestId) && (msg.t === "join" || msg.t === "respawn" || msg.t === "ping")) {
       this._guests.set(guestId, { type: "bc", from: msg.from, lastSeen: Date.now() });
       this._setStatus(this.status);
     } else if (this._guests.has(guestId)) {
