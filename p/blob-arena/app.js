@@ -576,15 +576,22 @@ function frame(now) {
 
 requestAnimationFrame(frame);
 
-// Keep host simulation & snapshots ticking even when the host tab is backgrounded
+// Keep host simulation & snapshots ticking at real-time speed when the host tab is backgrounded
 setInterval(() => {
   if (net.mode !== "host") return;
   const now = performance.now();
-  if (now - lastFrame < 80) return;
-  const dt = Math.min(0.05, (now - lastFrame) / 1000);
+  const elapsedMs = now - lastFrame;
+  if (elapsedMs < 80) return;
   lastFrame = now;
-  const events = engine.step(dt);
+  let remaining = Math.min(0.5, elapsedMs / 1000);
+  const allEvents = [];
+  while (remaining > 0.001) {
+    const stepDt = Math.min(0.05, remaining);
+    remaining -= stepDt;
+    const ev = engine.step(stepDt);
+    if (ev.length) allEvents.push(...ev);
+  }
   lastSnapAt = now;
   net.broadcastSnapshot(engine.serializeSnapshot());
-  net.broadcastEvents(events);
+  if (allEvents.length) net.broadcastEvents(allEvents);
 }, 50);
