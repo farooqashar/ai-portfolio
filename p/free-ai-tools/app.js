@@ -187,5 +187,5 @@ document.addEventListener('keydown', (event) => {
 
 byId('total').textContent = tools.length + ' tools · ' + categories.length + ' categories';
 render();
-const initialTarget = location.hash && byId(location.hash.slice(1));
+const initialTarget = location.hash ? byId(location.hash.slice(1)) : null;
 if (initialTarget?.matches('.category-heading')) initialTarget.scrollIntoView();
