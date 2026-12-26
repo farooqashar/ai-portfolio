@@ -199,7 +199,7 @@
     {
       "id": "linkedin", "category": "social", "name": "LinkedIn", "icon": "💼",
       "description": "My professional profile and work history.",
-      "sourceOfTruth": "LinkedIn", "links": [{ "label": "Ashar Farooq", "url": "https://www.linkedin.com/in/ashar-f-415249131/" }]
+      "sourceOfTruth": "LinkedIn", "links": [{ "label": "Ashar Farooq", "url": "https://www.linkedin.com/in/farooqashar/" }]
     },
     {
       "id": "x", "category": "social", "name": "X", "icon": "💬",
