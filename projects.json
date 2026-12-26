@@ -1638,6 +1638,24 @@
     "notes": "Claude researched the year on the web, checked the headline figures against company reports and surveys where it could, and built the page with hand-drawn SVG charts and no libraries. Every number cites a source, and the data lives in one file."
   },
   {
+    "id": "free-ai-tools",
+    "title": "Free AI Tools Directory",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-26T00:25:00.000Z",
+    "summary": "Find free AI tools for chat, code, images, research and more, with clear notes on usage limits and which ones run on your laptop.",
+    "builtWith": [
+      "Devin",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "url": "/p/free-ai-tools/",
+    "color": "#675023",
+    "glyph": "✦",
+    "notes": "A one-time directory of 150 tools, inspired by FMHY’s dense lists and category navigation. Search and filter the snapshot in your browser; there’s no backend or automated freshness check."
+  },
+  {
     "id": "ai-tech-vocabulary",
     "title": "AI and tech in simple words",
     "kind": "Website",
