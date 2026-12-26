@@ -69,6 +69,14 @@ test('search matches names, descriptions, free notes, categories and tags', () =
   assert.ok(has('open source comfyuI node', 'ComfyUI'));
 });
 
+test('search matches across apostrophes, quotation marks and hyphens', () => {
+  const has = (query, name) => findTools(tools, query, []).some((tool) => tool.name === name);
+  assert.ok(has("Google's assistant", 'Google Gemini'));
+  assert.ok(has('Kokoro open-source', 'Kokoro'));
+  assert.ok(has('“Kokoro” open‑source', 'Kokoro'));
+  assert.deepEqual(findTools(tools, '“—”', []), tools);
+});
+
 test('query and filters narrow results together', () => {
   assert.deepEqual(
     findTools(tools, 'Ollama', ['local', 'openSource', 'starred']).map(({ name }) => name),

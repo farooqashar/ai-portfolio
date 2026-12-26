@@ -11,7 +11,10 @@ export const filters = [
 const labels = new Map(categories.map(({ id, label }) => [id, label]));
 
 function normalize(value) {
-  return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+  return value.toLowerCase().normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .replace(/['‘’ʼ]/gu, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ');
 }
 
 export function findTools(tools, query, enabled) {
