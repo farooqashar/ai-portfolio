@@ -161,8 +161,12 @@ async function launchInProvider(provider, promptText) {
   }
   const target = buildLaunchTarget(provider, text);
   if (!target.prefills) {
-    await copyText(text);
-    showToast(target.reason || "Copied to clipboard.");
+    const ok = await copyText(text);
+    if (ok) {
+      showToast(target.reason || "Copied to clipboard.");
+    } else {
+      showToast("Couldn't copy automatically — copy the prompt manually before pasting.");
+    }
   }
   window.open(target.url, "_blank", "noopener,noreferrer");
 }
@@ -556,8 +560,8 @@ function bindEvents() {
   el.wbShare.addEventListener("click", async () => {
     if (!state.activeRecipe) return;
     const url = `${location.origin}${location.pathname}#${state.activeRecipe.id}`;
-    await copyText(url);
-    showToast("Direct recipe link copied");
+    const ok = await copyText(url);
+    showToast(ok ? "Direct recipe link copied" : "Couldn't copy link automatically — copy it from the address bar.");
   });
 
   el.wbFillSample.addEventListener("click", () => {
@@ -612,8 +616,8 @@ function bindEvents() {
   el.fixerCopy.addEventListener("click", async () => {
     const text = el.fixerInput.value.trim();
     if (!text) return showToast("Paste a prompt first.");
-    await copyText(text);
-    showToast("Prompt copied to clipboard!");
+    const ok = await copyText(text);
+    showToast(ok ? "Prompt copied to clipboard!" : "Couldn't copy automatically — select the prompt text to copy.");
   });
   el.fixerChatgpt.addEventListener("click", () => launchInProvider("chatgpt", el.fixerInput.value));
   el.fixerClaude.addEventListener("click", () => launchInProvider("claude", el.fixerInput.value));
