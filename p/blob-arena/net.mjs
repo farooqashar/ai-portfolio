@@ -70,6 +70,10 @@ export class RoomNetwork {
       clearTimeout(this._connectTimer);
       this._connectTimer = null;
     }
+    if (this._rtcDelayTimer) {
+      clearTimeout(this._rtcDelayTimer);
+      this._rtcDelayTimer = null;
+    }
     if (this._bcHeartbeat) {
       clearInterval(this._bcHeartbeat);
       this._bcHeartbeat = null;
@@ -116,11 +120,15 @@ export class RoomNetwork {
     }
     this.mode = "solo";
     this.roomCode = null;
+    this._via = null;
+    this._hostId = null;
+    this._rejoiningHostId = null;
     this._setStatus("solo");
   }
 
-  hostRoom(code) {
+  hostRoom(code, profile = null) {
     this.close();
+    if (profile) this._lastProfile = profile;
     const norm = normalizeRoomCode(code) || generateRoomCode();
     this.mode = "host";
     this.roomCode = norm;
@@ -236,6 +244,10 @@ export class RoomNetwork {
         clearTimeout(this._connectTimer);
         this._connectTimer = null;
       }
+      if (this._rtcDelayTimer) {
+        clearTimeout(this._rtcDelayTimer);
+        this._rtcDelayTimer = null;
+      }
       this._setStatus("connected", via === "bc" ? "Connected (same browser)" : "Connected to room");
     };
 
@@ -287,20 +299,21 @@ export class RoomNetwork {
       this._bc.postMessage({ t: "join", from: this.localId, name: profile.name, skin: profile.skin });
     }
 
-    // 2. Also attempt PeerJS WebRTC connection to remote host
+    // 2. Also attempt PeerJS WebRTC connection to remote host (briefly delayed so same-browser BroadcastChannel settles first)
     const PeerCtor = typeof window !== "undefined" ? window.Peer : null;
-    if (PeerCtor) {
+    const startRtcJoin = () => {
+      if (!PeerCtor || settled || this.mode !== "guest") return;
       try {
         const peer = new PeerCtor(undefined, { debug: 0 });
         this._peer = peer;
 
         peer.on("open", () => {
           if (this._peer !== peer || settled) return;
-          const conn = peer.connect(targetPeerId, { reliable: false, serialization: "json" });
+          const conn = peer.connect(targetPeerId, { reliable: true, serialization: "json" });
           this._hostConn = conn;
 
           conn.on("open", () => {
-            if (settled) {
+            if (settled || this._hostConn !== conn) {
               conn.close();
               return;
             }
@@ -309,7 +322,7 @@ export class RoomNetwork {
           });
 
           conn.on("data", (msg) => {
-            if (!msg || typeof msg !== "object") return;
+            if (this._hostConn !== conn || !msg || typeof msg !== "object") return;
             if (msg.t === "welcome") {
               settleAsGuest("rtc");
               this.cb.onWelcome?.(msg);
@@ -322,7 +335,7 @@ export class RoomNetwork {
           });
 
           conn.on("close", () => {
-            if (this.mode === "guest" && this._via === "rtc") {
+            if (this._hostConn === conn && this.mode === "guest" && this._via === "rtc") {
               // Host disconnected — promote to host of this room so play continues!
               this.cb.onHostLost?.(norm);
             }
@@ -342,6 +355,13 @@ export class RoomNetwork {
         });
       } catch {
         // Fallback handled by timeout below
+      }
+    };
+    if (PeerCtor) {
+      if (this._bc) {
+        this._rtcDelayTimer = setTimeout(startRtcJoin, 180);
+      } else {
+        startRtcJoin();
       }
     }
 

@@ -681,8 +681,8 @@ export class ArenaEngine {
       }
     }
 
-    // 10. Update player peak mass & best rank
-    const leaderboard = this.getLeaderboard();
+    // 10. Update player peak mass & best rank across all alive players
+    const leaderboard = this.getLeaderboard(Infinity);
     leaderboard.forEach((entry, index) => {
       const p = this.players.get(entry.id);
       if (!p) return;
@@ -923,9 +923,21 @@ export class ClientWorldState {
     this.killFeed = [];
   }
 
+  reset() {
+    this.time = 0;
+    this.players.clear();
+    this.cells.clear();
+    this.foods = [];
+    this.ejects = [];
+    this.viruses = [];
+    this.killFeed = [];
+  }
+
   applySnapshot(snap) {
     if (!snap || !Array.isArray(snap.p)) return;
-    this.time = snap.t || 0;
+    const snapTime = Number.isFinite(snap.t) ? snap.t : 0;
+    if (snapTime < this.time) return;
+    this.time = snapTime;
     this.worldSize = snap.w || WORLD_SIZE;
 
     const nextPlayers = new Map();

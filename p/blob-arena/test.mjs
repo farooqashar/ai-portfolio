@@ -176,6 +176,21 @@ test("snapshots round-trip cleanly into ClientWorldState", () => {
   assert.equal(client.foods.length, 22);
   assert.equal(client.viruses.length, 3);
   assert.ok(client.getLeaderboard().length >= 5);
+
+  // Older snapshots must not rewind state, while reset() clears time for a new room
+  const staleSnap = { ...snap, t: snap.t - 0.02, f: [] };
+  client.applySnapshot(staleSnap);
+  assert.equal(client.foods.length, 22);
+  client.reset();
+  client.applySnapshot(staleSnap);
+  assert.equal(client.foods.length, 0);
+});
+
+test("bestRank tracks players ranked below eighth", () => {
+  const engine = new ArenaEngine({ botCount: 10, foodCount: 0, prismFoodCount: 0, virusCount: 0, random: seededRandom(11) });
+  const tail = engine.addPlayer({ id: "tail", name: "Tail", skin: "cyan", startMass: 10 });
+  engine.step(0.016);
+  assert.ok(tail.stats.bestRank >= 9 && tail.stats.bestRank <= 11);
 });
 
 test("room code and shareable link helpers normalize and round-trip", () => {

@@ -209,9 +209,11 @@ const net = new RoomNetwork({
     }
   },
   onWelcome(msg) {
+    guestWorld.reset();
     localPlayerId = msg.playerId;
     deathShown = false;
     localSpawnAt = performance.now();
+    if (screen === "gameover") enterScreen("playing");
     showToast(`Joined room ${msg.roomCode}!`);
   },
   onSnapshot(snap) {
@@ -252,24 +254,38 @@ const net = new RoomNetwork({
   onPromoteToHost(code) {
     // No active host found for this room code -> become the room host seamlessly!
     const profile = getProfile();
+    clearRemotePlayers();
     localPlayerId = "local";
     engine.respawnPlayer(localPlayerId, profile);
-    net.hostRoom(code);
+    engine.syncBots();
+    net.hostRoom(code, profile);
     updateUrlRoom(code);
     deathShown = false;
     localSpawnAt = performance.now();
+    if (screen !== "lobby") enterScreen("playing");
     showToast(`Opened room ${code} — share the link to invite friends`);
   },
   onHostLost(code) {
     showToast("Host left — you are now hosting this room!");
     const profile = getProfile();
+    clearRemotePlayers();
     localPlayerId = "local";
     engine.respawnPlayer(localPlayerId, profile);
-    net.hostRoom(code);
+    engine.syncBots();
+    net.hostRoom(code, profile);
     deathShown = false;
     localSpawnAt = performance.now();
+    if (screen === "gameover" || screen === "spectating") enterScreen("playing");
   },
 });
+
+function clearRemotePlayers() {
+  for (const [id, p] of Array.from(engine.players.entries())) {
+    if (id !== "local" && !p.isBot) {
+      engine.removePlayer(id);
+    }
+  }
+}
 
 function enterScreen(next) {
   screen = next;
@@ -288,6 +304,8 @@ function startSoloOrInvited() {
   }
   net.close();
   updateUrlRoom(null);
+  clearRemotePlayers();
+  pendingBroadcastEvents = [];
   localPlayerId = "local";
   engine.respawnPlayer(localPlayerId, profile);
   engine.syncBots();
@@ -300,10 +318,12 @@ function startHostRoom(existingCode = null) {
   sound.unlock();
   const profile = getProfile();
   const code = normalizeRoomCode(existingCode) || generateRoomCode();
+  clearRemotePlayers();
+  pendingBroadcastEvents = [];
   localPlayerId = "local";
   engine.respawnPlayer(localPlayerId, profile);
   engine.syncBots();
-  net.hostRoom(code);
+  net.hostRoom(code, profile);
   updateUrlRoom(code);
   deathShown = false;
   localSpawnAt = performance.now();
@@ -319,6 +339,8 @@ function startJoinRoom(code, profile = getProfile()) {
     return;
   }
   updateUrlRoom(norm);
+  guestWorld.reset();
+  localPlayerId = null;
   deathShown = false;
   localSpawnAt = performance.now();
   net.joinRoom(norm, profile);
@@ -518,6 +540,7 @@ function showGameOver(me) {
 
 // Main 60fps loop
 let lastFrame = performance.now();
+let pendingBroadcastEvents = [];
 
 function frame(now) {
   const dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
@@ -542,11 +565,17 @@ function frame(now) {
       }
     }
 
-    // Broadcast snapshots to connected room guests at 20Hz
-    if (net.mode === "host" && now - lastSnapAt >= 50) {
-      lastSnapAt = now;
-      net.broadcastSnapshot(engine.serializeSnapshot());
-      net.broadcastEvents(events);
+    // Broadcast snapshots & accumulated events to connected room guests at 20Hz
+    if (net.mode === "host") {
+      if (events.length) pendingBroadcastEvents.push(...events);
+      if (now - lastSnapAt >= 50) {
+        lastSnapAt = now;
+        net.broadcastSnapshot(engine.serializeSnapshot());
+        if (pendingBroadcastEvents.length) {
+          net.broadcastEvents(pendingBroadcastEvents);
+          pendingBroadcastEvents = [];
+        }
+      }
     }
   } else {
     guestWorld.interpolate(dt);
@@ -589,14 +618,16 @@ setInterval(() => {
   if (elapsedMs < 80) return;
   lastFrame = now;
   let remaining = Math.min(0.5, elapsedMs / 1000);
-  const allEvents = [];
   while (remaining > 0.001) {
     const stepDt = Math.min(0.05, remaining);
     remaining -= stepDt;
     const ev = engine.step(stepDt);
-    if (ev.length) allEvents.push(...ev);
+    if (ev.length) pendingBroadcastEvents.push(...ev);
   }
   lastSnapAt = now;
   net.broadcastSnapshot(engine.serializeSnapshot());
-  if (allEvents.length) net.broadcastEvents(allEvents);
+  if (pendingBroadcastEvents.length) {
+    net.broadcastEvents(pendingBroadcastEvents);
+    pendingBroadcastEvents = [];
+  }
 }, 50);
