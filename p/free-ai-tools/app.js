@@ -133,10 +133,16 @@ for (const { id, label, icon: iconName } of categoryOrder) {
   const link = node('a', 'category-link');
   const count = node('span', 'nav-count');
   link.append(icon(iconName), node('span', '', label), count);
-  link.addEventListener('click', () => {
-    if (!link.hasAttribute('href')) return;
+  link.addEventListener('click', (event) => {
+    if (!link.hasAttribute('href') || event.defaultPrevented ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     categoryToggle.setAttribute('aria-expanded', 'false');
-    byId(id)?.focus({ preventScroll: true });
+    const target = byId(id);
+    target?.focus({ preventScroll: true });
+    if (location.hash === '#' + id) {
+      event.preventDefault();
+      target?.scrollIntoView({ block: 'start' });
+    }
   });
   categoryLinks.set(id, { link, count });
   categoryNav.append(link);

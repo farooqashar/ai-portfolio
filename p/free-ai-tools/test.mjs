@@ -5,45 +5,74 @@ import vm from 'node:vm';
 import { categories, tools } from './data.js';
 import { filters, findTools } from './search.js';
 
-test('directory starts without a hash and only scrolls to a valid category hash', () => {
-  const app = readFileSync(new URL('./app.js', import.meta.url), 'utf8').replace(/^import .*;\n/gm, '');
-  for (const [hash, expected] of [['', []], ['#chat', ['chat']], ['#unknown', []], ['#results', []]]) {
-    const elements = new Map();
-    const scrolled = [];
-    const element = () => ({
-      value: '',
-      dataset: {},
-      classList: { add() {} },
-      set id(id) { this.elementId = id; elements.set(id, this); },
-      setAttribute(name, value) { this[name] = value; },
-      hasAttribute(name) { return Object.hasOwn(this, name); },
-      removeAttribute(name) { delete this[name]; },
+const app = readFileSync(new URL('./app.js', import.meta.url), 'utf8').replace(/^import .*;\n/gm, '');
+
+function loadDirectory(hash) {
+  const elements = new Map();
+  const scrolled = [];
+  const focused = [];
+  const element = () => ({
+    value: '',
+    dataset: {},
+    children: [],
+    classList: { add() {} },
+    set id(id) { this.elementId = id; elements.set(id, this); },
+    setAttribute(name, value) { this[name] = value; },
+    hasAttribute(name) { return Object.hasOwn(this, name); },
+    removeAttribute(name) { delete this[name]; },
+    addEventListener(name, listener) { this[name] = listener; },
+    append(...children) { this.children.push(...children); },
+    prepend(...children) { this.children.unshift(...children); },
+    replaceChildren(...children) { this.children = children; },
+    matches(selector) { return selector === '.' + this.className; },
+    scrollIntoView() { scrolled.push(this.elementId); },
+    focus({ preventScroll }) { focused.push([this.elementId, preventScroll]); },
+  });
+  for (const id of ['query', 'reset', 'results', 'result-count', 'category-links', 'category-toggle', 'theme', 'filters', 'total']) {
+    elements.set(id, element());
+  }
+  vm.runInNewContext(app, {
+    categories, tools, filters, findTools,
+    document: {
+      getElementById: (id) => elements.get(id) ?? null,
+      createElement: element,
+      createElementNS: element,
+      createDocumentFragment: element,
+      documentElement: element(),
       addEventListener() {},
-      append() {},
-      prepend() {},
-      replaceChildren() {},
-      matches(selector) { return selector === '.' + this.className; },
-      scrollIntoView() { scrolled.push(this.elementId); },
-    });
-    for (const id of ['query', 'reset', 'results', 'result-count', 'category-links', 'category-toggle', 'theme', 'filters', 'total']) {
-      elements.set(id, element());
-    }
-    vm.runInNewContext(app, {
-      categories, tools, filters, findTools,
-      document: {
-        getElementById: (id) => elements.get(id) ?? null,
-        createElement: element,
-        createElementNS: element,
-        createDocumentFragment: element,
-        documentElement: element(),
-        addEventListener() {},
-      },
-      window: { addEventListener() {} },
-      location: { hash },
-    });
+    },
+    window: { addEventListener() {} },
+    location: { hash },
+  });
+  return { elements, scrolled, focused };
+}
+
+test('directory starts without a hash and only scrolls to a valid category hash', () => {
+  for (const [hash, expected] of [['', []], ['#chat', ['chat']], ['#unknown', []], ['#results', []]]) {
+    const { elements, scrolled } = loadDirectory(hash);
     assert.equal(elements.get('result-count').textContent, 'Showing all ' + tools.length + ' tools');
     assert.deepEqual(scrolled, expected, hash);
   }
+});
+
+test('clicking the current category explicitly scrolls back to it without changing the hash', () => {
+  const { elements, scrolled, focused } = loadDirectory('#chat');
+  const links = elements.get('category-links').children;
+  const click = (href, modifiers = {}) => {
+    const event = { ...modifiers, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+    links.find((link) => link.href === href).click(event);
+    return event.defaultPrevented;
+  };
+
+  assert.ok(click('#chat'));
+  assert.deepEqual(scrolled, ['chat', 'chat']);
+  assert.deepEqual(focused, [['chat', true]]);
+  assert.equal(elements.get('category-toggle')['aria-expanded'], 'false');
+
+  assert.equal(click('#coding'), false);
+  assert.equal(click('#chat', { ctrlKey: true }), false);
+  assert.deepEqual(scrolled, ['chat', 'chat']);
+  assert.deepEqual(focused, [['chat', true], ['coding', true]]);
 });
 
 test('snapshot has unique tools with usable links and all required data', () => {
