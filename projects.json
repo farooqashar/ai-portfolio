@@ -121,7 +121,7 @@
     "kind": "Tool",
     "year": 2026,
     "addedAt": "2026-10-29T12:27:25.000Z",
-    "summary": "My personal command-line tool: ashar commute for transit directions on my saved route, and ashar trip for instant trip-planning links.",
+    "summary": "My personal command-line tool: ashar commute for transit directions on my saved route, ashar trip for instant trip-planning links, and ashar tui for both in one terminal app.",
     "builtWith": [
       "Python",
       "uv",
@@ -131,7 +131,7 @@
     "color": "#2B2D42",
     "glyph": ">",
     "featured": true,
-    "notes": "Packaged as ashar-cli with the command ashar. Your stations are saved privately in your own config file, never in the package. Tests run in CI, and tagging a release publishes to PyPI through GitHub Actions."
+    "notes": "Packaged as ashar-cli with the command ashar. Your stations are saved privately in your own config file, never in the package. It's on PyPI, so anyone can install it with pipx install \"ashar-cli[tui]\". The terminal app is built with Textual. Tests run in CI and must cover every line, and tagging a release publishes it through GitHub Actions."
   },
   {
     "id": "goto-links",
@@ -1730,6 +1730,45 @@
     "glyph": "2",
     "notes": "I deployed gpt-oss-120b on eight rented MI300 chips in Azure and ran a Claude-written script from my Oracle server: 200 travel agents, 64 at a time, plus a judge. The first run reported 200 of 200 finished, but 109 pitches were blank, so Claude raised the length limit and made the script check the work. The second run got all 200 in 45 seconds. The page replays the real finish times, and its fact checks are covered by tests.",
     "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/agent-army"
+  },
+  {
+    "id": "server-status",
+    "title": "Server Status",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-26T06:10:00.000Z",
+    "summary": "Live health of my two personal servers, on Google Cloud and Akamai: memory, CPU, disk and the last 24 hours, checked every minute.",
+    "builtWith": [
+      "Claude",
+      "Python",
+      "Bash",
+      "Caddy",
+      "Google Cloud",
+      "Akamai"
+    ],
+    "url": "https://servers.asharfarooq.xyz",
+    "color": "#1F7A5C",
+    "glyph": "▤",
+    "featured": true,
+    "notes": "A small Google server checks itself and an Akamai server every minute over SSH, using a key that can only run the health check. It's plain Python and Bash with nothing extra to install. The full view, with waiting updates and services, stays private and opens through an SSH tunnel. The public page is a plain file with only the safe numbers, served by Caddy, so visitors can't reach the private one. It also checks that my site is up, and it can message Discord when something breaks."
+  },
+  {
+    "id": "ashars-agent",
+    "title": "Ashar's Agent",
+    "kind": "Agent",
+    "year": 2026,
+    "addedAt": "2026-12-26T06:09:00.000Z",
+    "summary": "My personal AI agent, always on and running on my own server. I message it in Slack or Discord and it can search the web, run commands and keep notes.",
+    "builtWith": [
+      "OpenClaw",
+      "Claude API",
+      "Slack",
+      "Discord",
+      "Akamai"
+    ],
+    "color": "#7A3E9D",
+    "glyph": "A",
+    "notes": "Built on OpenClaw, an open-source agent, with Claude as the model. It runs as its own user without admin rights on a 2 GB server, opens no ports of its own, and answers only me, even in shared channels. The whole setup is scripted, so I can rebuild it on a new server. It's different from Ashistant, my Discord bot: Ashistant answers fixed slash commands for everyone on my server and needs no machine of its own, while this one holds a conversation, remembers things and can work on a real computer."
   },
   {
     "id": "this-site",
