@@ -131,6 +131,7 @@ export class RoomNetwork {
     if (typeof BroadcastChannel !== "undefined") {
       this._bc = new BroadcastChannel(peerId);
       this._bc.onmessage = (ev) => this._handleHostBroadcast(ev.data);
+      this._bc.postMessage({ t: "host-claim", from: this.localId });
       if (typeof window !== "undefined") {
         this._onBeforeUnload = () => {
           try {
@@ -247,6 +248,7 @@ export class RoomNetwork {
         if (msg.to && msg.to !== this.localId) return;
         if (msg.t === "welcome") {
           this._via = "bc";
+          this._hostId = msg.from || null;
           this._lastHostSnapAt = Date.now();
           settleAsGuest("bc");
           if (this._bcHeartbeat) clearInterval(this._bcHeartbeat);
@@ -260,7 +262,7 @@ export class RoomNetwork {
             }
           }, 1500);
           this.cb.onWelcome?.(msg);
-        } else if (msg.t === "host-leave" && this._via === "bc") {
+        } else if (msg.t === "host-leave" && this._via === "bc" && (!this._hostId || msg.from === this._hostId)) {
           this.cb.onHostLost?.(norm);
         } else if (msg.t === "snap" && this._via === "bc") {
           this._lastHostSnapAt = Date.now();
@@ -341,6 +343,17 @@ export class RoomNetwork {
 
   _handleHostBroadcast(msg) {
     if (!msg || typeof msg !== "object" || !msg.from || msg.from === this.localId) return;
+    if (msg.t === "host-claim") {
+      if (msg.from < this.localId) {
+        const code = this.roomCode;
+        const profile = this._lastProfile || { name: "Player", skin: "cyan" };
+        this.mode = "solo";
+        this.joinRoom(code, profile);
+      } else {
+        this._bc?.postMessage({ t: "host-claim", from: this.localId });
+      }
+      return;
+    }
     const guestId = `bc_${msg.from}`;
     if (msg.t === "leave") {
       if (this._guests.delete(guestId)) {
@@ -356,7 +369,7 @@ export class RoomNetwork {
       this._guests.get(guestId).lastSeen = Date.now();
     }
     this._handleGuestMessage(guestId, msg, (reply) => {
-      this._bc?.postMessage({ ...reply, to: msg.from });
+      this._bc?.postMessage({ ...reply, from: this.localId, to: msg.from });
     });
   }
 
