@@ -38,6 +38,16 @@ test('each category is populated and has one to three top picks', () => {
   }
 });
 
+test('Free forever includes recurring allowances, not one-time credits', () => {
+  const matches = new Set(findTools(tools, '', ['freeForever']).map(({ name }) => name));
+  for (const name of ['Suno', 'ElevenLabs', 'Poe', 'Duck.ai', 'Auphonic', 'Cloudflare Workers AI']) {
+    assert.ok(matches.has(name), name);
+  }
+  for (const name of ['Runway', 'Hailuo AI', 'Gamma']) {
+    assert.ok(!matches.has(name), name);
+  }
+});
+
 test('search matches names, descriptions, free notes, categories and tags', () => {
   const has = (query, name) => findTools(tools, query, []).some((tool) => tool.name === name);
   assert.ok(has('WHISPER.CPP', 'whisper.cpp'));
