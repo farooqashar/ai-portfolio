@@ -178,4 +178,13 @@ test("analyzePrompt checks Goal, Context, Format, and Examples without an AI cal
   const egExample = analyzePrompt("Keep tone crisp, e.g. short active verbs.");
   const egById = Object.fromEntries(egExample.checks.map((c) => [c.id, c.present]));
   assert.equal(egById.examples, true);
+
+  const outputFormatOnly = analyzePrompt("Summarize the report for leadership.\nOutput: JSON");
+  const outputFormatById = Object.fromEntries(outputFormatOnly.checks.map((c) => [c.id, c.present]));
+  assert.equal(outputFormatById.format, true);
+  assert.equal(outputFormatById.examples, false);
+
+  const ioPair = analyzePrompt("Classify sentiment.\nInput: Great product\nOutput: Positive");
+  const ioPairById = Object.fromEntries(ioPair.checks.map((c) => [c.id, c.present]));
+  assert.equal(ioPairById.examples, true);
 });
