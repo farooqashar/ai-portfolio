@@ -1638,6 +1638,24 @@
     "notes": "A one-time directory of 150 tools, inspired by FMHY’s dense lists and category navigation. Search and filter the snapshot in your browser; there’s no backend or automated freshness check."
   },
   {
+    "id": "ai-tech-vocabulary",
+    "title": "AI and tech in simple words",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-25T23:02:48.566Z",
+    "summary": "A plain-English dictionary of AI and tech words, from agentic workflows to platform as a service. Search it or browse by topic.",
+    "builtWith": [
+      "Claude",
+      "HTML",
+      "JavaScript"
+    ],
+    "url": "/p/ai-tech-vocabulary/",
+    "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/ai-tech-vocabulary",
+    "color": "#5B8E7D",
+    "glyph": "Aa",
+    "notes": "I asked AI to research the words people keep hearing and explain each one very simply. Key definitions were checked against sources such as Anthropic's and Google's glossaries and NIST's cloud definitions. The words live in one JSON file, so adding one is a one-line change."
+  },
+  {
     "id": "prompt-kitchen",
     "title": "Prompt Kitchen",
     "kind": "Website",
@@ -1655,6 +1673,25 @@
     "color": "#C84B24",
     "glyph": "P",
     "notes": "Plain HTML, CSS and ES modules with no build step or API calls. Eighty-four curated recipes (12 each across writing, coding, research, studying, career, planning and images) are credited to official prompting guides from OpenAI, Anthropic and Google plus well-known community collections. Each recipe has fill-in slots, live preview, a short 'why it works' note linked to the AI & tech vocabulary page, and direct launch links for ChatGPT and Claude (with copy fallback for Gemini). Favorites stay in localStorage, and the Prompt Fixer checks any pasted prompt for goal, context, format and examples locally in the browser."
+  },
+  {
+    "id": "blob-arena",
+    "title": "Blob Arena",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-25T23:54:00.000Z",
+    "summary": "A multiplayer agar.io-style arena game where you eat glowing pellets and smaller rivals to grow. Play solo against smart bots or invite friends with a shared room link — no accounts required.",
+    "builtWith": [
+      "HTML5 Canvas",
+      "WebRTC",
+      "PeerJS",
+      "Web Audio API"
+    ],
+    "url": "/p/blob-arena/",
+    "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/blob-arena",
+    "color": "#0891B2",
+    "glyph": "◉",
+    "notes": "Built as a static ES-module game with a 60Hz simulation engine, organic squishy-blob rendering, synthesized Web Audio sound effects, and smart bots with distinct playstyles. Friends join straight from a ?room= invite link over WebRTC DataChannels (PeerJS) with BroadcastChannel fallback for same-browser play and automatic host promotion."
   },
   {
     "id": "this-site",

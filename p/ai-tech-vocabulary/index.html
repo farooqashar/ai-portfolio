@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI and tech in simple words</title>
+  <meta name="description" content="A plain-English dictionary of AI and tech words, from agentic workflows to platform as a service.">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light dark; --fog:#E6E9EE; --paper:#fff; --ink:#15192B; --muted:#565D72; --ultra:#3A2FE0; --line:#CDD2DB; }
+    @media (prefers-color-scheme: dark) { :root { --fog:#14172A; --paper:#1E2238; --ink:#EDEFF5; --muted:#A3A9BD; --ultra:#9D96FF; --line:#333954; } }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--fog); color: var(--ink); font: 1.0625rem/1.5 "Bricolage Grotesque", system-ui, sans-serif; }
+    .wrap { width: min(980px, 100% - 32px); margin-inline: auto; padding-bottom: 140px; }
+    a { color: inherit; text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--ultra); outline-offset: 3px; border-radius: 4px; }
+    h1 { margin: clamp(40px, 8vw, 88px) 0 0; font-size: clamp(2.8rem, 9vw, 6rem); line-height: .92; font-weight: 800; letter-spacing: -.02em; font-variation-settings: "opsz" 96, "wdth" 75; text-wrap: balance; }
+    .lede { max-width: 34em; margin: 24px 0 0; font-size: 1.2rem; color: var(--muted); }
+    .tools { position: sticky; top: 0; z-index: 2; background: var(--fog); padding: 20px 0 12px; margin-top: 16px; }
+    input { width: 100%; font: inherit; font-size: 1.15rem; padding: 14px 20px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); }
+    .chips { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; padding: 4px; }
+    .chip { font: inherit; font-size: .92rem; font-weight: 600; white-space: nowrap; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+    .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--fog); }
+    #status { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+    .service { background: var(--paper); border-radius: 18px; padding: 22px 24px; margin-top: 28px; }
+    .service h2 { margin: 0; }
+    .service p { margin: 6px 0 0; color: var(--muted); }
+    .ladder { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .ladder li { border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: .95rem; }
+    .ladder b { display: block; font-size: 1.1rem; }
+    .ladder span { display: block; color: var(--muted); margin-top: 6px; }
+    h2 { margin: 48px 0 0; font-size: 1.6rem; line-height: 1.15; font-weight: 800; }
+    dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; }
+    .term { background: var(--paper); border: 2px solid transparent; border-radius: 18px; padding: 18px 20px; scroll-margin-top: 170px; overflow-wrap: anywhere; }
+    .term:target { border-color: var(--ultra); }
+    dt { font-size: 1.2rem; line-height: 1.25; font-weight: 800; }
+    dt a { text-decoration: none; }
+    dt a:hover { text-decoration: underline; }
+    .short { color: var(--ultra); margin-right: 8px; }
+    .also { display: block; font-size: .9rem; font-weight: 400; color: var(--muted); }
+    dd { margin: 8px 0 0; }
+    dd.example { color: var(--muted); font-size: .95rem; }
+    footer { margin-top: 56px; color: var(--muted); font-size: .95rem; }
+    footer ul { padding-left: 20px; }
+    .home-link { position: fixed; right: 16px; bottom: 16px; z-index: 9999; padding: 8px 14px; border-radius: 999px; background: #15192B; color: #fff; font: 600 14px/1 system-ui, sans-serif; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+    [hidden] { display: none !important; }
+    @media (max-width: 700px) { dl { grid-template-columns: 1fr; } .ladder { grid-template-columns: 1fr; } }
+    @media (max-height: 500px) { .tools { position: static; } .term { scroll-margin-top: 12px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>AI and tech in simple words</h1>
+    <p class="lede">What people actually mean when they say "agentic workflow", "RAG" or "platform as a service". One or two plain sentences each, with an everyday example.</p>
+
+    <div class="tools">
+      <input type="search" id="search" placeholder="Search a word, like PaaS or agent" aria-label="Search words" autocomplete="off">
+      <div class="chips" id="chips" role="group" aria-label="Topics"></div>
+    </div>
+    <p id="status" role="status"></p>
+
+    <section class="service" id="service">
+      <h2>"As a service", explained with pizza</h2>
+      <p>It means renting something instead of owning and running it yourself. Each step to the right, someone else does more of the work.</p>
+      <ol class="ladder">
+        <li><b>Do it all yourself</b>On-premises<span>Make pizza at home: your oven, your ingredients, your cleanup.</span></li>
+        <li><b>IaaS</b>Infrastructure as a service<span>Rent a kitchen. The oven is there; you still make everything.</span></li>
+        <li><b>PaaS</b>Platform as a service<span>A kitchen that is run for you. Bring your recipe and toppings.</span></li>
+        <li><b>SaaS</b>Software as a service<span>Order delivery. You just eat.</span></li>
+      </ol>
+    </section>
+
+    <div id="list"></div>
+    <noscript><p>This page needs JavaScript to show the words.</p></noscript>
+
+    <footer>
+      <p>Definitions are written in everyday language, so they skip some technical detail. Usage of newer words like "agentic" still varies. To read more, or to check the main ideas:</p>
+      <ul>
+        <li><a href="https://platform.claude.com/docs/en/about-claude/glossary">Anthropic: glossary</a></li>
+        <li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic: Building effective agents</a></li>
+        <li><a href="https://developers.google.com/machine-learning/glossary">Google: Machine learning glossary</a></li>
+        <li><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf">NIST: definition of cloud computing, IaaS, PaaS and SaaS</a></li>
+        <li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol: introduction</a></li>
+        <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP: prompt injection</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Glossary">MDN: web glossary</a></li>
+      </ul>
+    </footer>
+  </main>
+  <a class="home-link" href="/">More things I made with AI</a>
+  <script type="module">
+    import { search, slug } from "./search.mjs";
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    let data, topic = "all";
+
+    const card = (t) => `<div class="term" id="${slug(t)}">
+      <dt><a href="#${slug(t)}">${t.short ? `<span class="short">${esc(t.short)}</span>` : ""}${esc(t.term)}</a>${t.also ? `<span class="also">Also: ${esc(t.also.join(", "))}</span>` : ""}</dt>
+      <dd>${esc(t.means)}</dd>
+      <dd class="example">Example: ${esc(t.example)}</dd>
+    </div>`;
+
+    function render() {
+      const query = $("search").value.trim();
+      const found = search(data.terms, query, topic);
+      const scope = topic === "all" ? "" : ` in ${data.topics.find((t) => t.id === topic).name}`;
+      $("service").hidden = query !== "" || !["all", "cloud"].includes(topic);
+      $("status").textContent = found.length
+        ? `${found.length} ${found.length === 1 ? "word" : "words"}${scope}`
+        : `No words match "${query}"${scope}. Try a shorter word${topic === "all" ? "." : " or choose All."}`;
+      // While searching, keep the ranked order in one list instead of splitting by topic
+      $("list").innerHTML = query
+        ? `<dl>${found.map(card).join("")}</dl>`
+        : data.topics.map((g) => {
+            const terms = found.filter((t) => t.topic === g.id);
+            return terms.length ? `<h2>${esc(g.name)}</h2><dl>${terms.map(card).join("")}</dl>` : "";
+          }).join("");
+    }
+
+    function openHash() {
+      const id = location.hash.slice(1);
+      if (!data.terms.some((t) => slug(t) === id)) return;
+      if (!$(id)) {
+        $("search").value = "";
+        setTopic("all");
+        // A card drawn after the address changed isn't :target until the #word is set again
+        location.replace(location.hash);
+      }
+    }
+
+    function setTopic(id) {
+      topic = id;
+      for (const b of $("chips").children) b.setAttribute("aria-pressed", b.dataset.topic === id);
+      render();
+    }
+
+    try {
+      const res = await fetch("terms.json");
+      if (!res.ok) throw new Error(res.status);
+      data = await res.json();
+      $("chips").innerHTML = [{ id: "all", name: "All" }, ...data.topics]
+        .map((t) => `<button type="button" class="chip" data-topic="${t.id}">${esc(t.name)}</button>`).join("");
+      $("chips").addEventListener("click", (e) => { if (e.target.dataset.topic) setTopic(e.target.dataset.topic); });
+      $("search").addEventListener("input", render);
+      setTopic("all");
+      // Cards don't exist when the browser first looks for the #word, and re-setting it applies :target
+      if (location.hash) location.replace(location.hash);
+      addEventListener("hashchange", openHash);
+    } catch {
+      $("status").textContent = "The words didn't load. Refresh the page to try again.";
+    }
+  </script>
+  <!-- Feedback widget (github.com/farooqashar/feedback-relay) -->
+  <script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · AI and tech in simple words" data-bottom="58" defer></script>
+</body>
+</html>
