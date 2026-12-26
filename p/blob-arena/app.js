@@ -423,14 +423,17 @@ canvas.addEventListener("touchmove", (e) => {
 }, { passive: true });
 
 window.addEventListener("keydown", (e) => {
-  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  if (e.target && e.target.closest?.("input, textarea, select")) return;
   if (e.code === "Space") {
+    if (screen !== "playing" || e.target?.closest?.("button, a")) return;
     e.preventDefault();
     triggerSplit();
   } else if (e.key === "w" || e.key === "W") {
+    if (screen !== "playing") return;
     e.preventDefault();
     triggerEject();
   } else if (e.key === "Enter" && screen === "gameover") {
+    if (e.target?.closest?.("button, a")) return;
     e.preventDefault();
     triggerRespawn();
   } else if (e.key === "Escape" && screen === "playing") {
