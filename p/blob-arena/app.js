@@ -394,6 +394,10 @@ spectateBtn.addEventListener("click", () => enterScreen("spectating"));
 backLobbyBtn.addEventListener("click", () => enterScreen("lobby"));
 touchSplitBtn.addEventListener("click", triggerSplit);
 touchEjectBtn.addEventListener("click", triggerEject);
+hud.addEventListener("click", (e) => {
+  const btn = e.target?.closest?.("button");
+  if (btn) btn.blur();
+});
 
 // Pointer & keyboard steering
 function updatePointer(clientX, clientY) {
