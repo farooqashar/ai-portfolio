@@ -249,6 +249,7 @@ export class RoomNetwork {
         if (msg.t === "welcome") {
           this._via = "bc";
           this._hostId = msg.from || null;
+          this._rejoiningHostId = null;
           this._lastHostSnapAt = Date.now();
           settleAsGuest("bc");
           if (this._bcHeartbeat) clearInterval(this._bcHeartbeat);
@@ -262,13 +263,24 @@ export class RoomNetwork {
             }
           }, 1500);
           this.cb.onWelcome?.(msg);
+        } else if (msg.t === "host-claim" && msg.from && msg.from !== this._hostId) {
+          this._rejoiningHostId = msg.from;
+          this._bc?.postMessage({ t: "join", from: this.localId, name: profile.name, skin: profile.skin });
         } else if (msg.t === "host-leave" && this._via === "bc" && (!this._hostId || msg.from === this._hostId)) {
           this.cb.onHostLost?.(norm);
         } else if (msg.t === "snap" && this._via === "bc") {
+          if (msg.from && this._hostId && msg.from !== this._hostId) {
+            if (this._rejoiningHostId !== msg.from) {
+              this._rejoiningHostId = msg.from;
+              this._bc?.postMessage({ t: "join", from: this.localId, name: profile.name, skin: profile.skin });
+            }
+            return;
+          }
           this._lastHostSnapAt = Date.now();
           this._remoteHumanCount = msg.humans || 2;
           this.cb.onSnapshot?.(msg.snap);
         } else if (msg.t === "ev" && this._via === "bc") {
+          if (msg.from && this._hostId && msg.from !== this._hostId) return;
           this.cb.onEvents?.(msg.events || []);
         }
       };
@@ -387,7 +399,7 @@ export class RoomNetwork {
 
   broadcastSnapshot(snap) {
     if (this.mode !== "host") return;
-    const payload = { t: "snap", snap, humans: this.humanCount };
+    const payload = { t: "snap", from: this.localId, snap, humans: this.humanCount };
     let hasBc = false;
     for (const g of this._guests.values()) {
       if (g.type === "rtc" && g.conn?.open) {
@@ -409,7 +421,7 @@ export class RoomNetwork {
     if (this.mode !== "host" || !events.length) return;
     const compact = events.filter((e) => e.type === "kill" || e.type === "virus-burst" || e.type === "eat-cell");
     if (!compact.length) return;
-    const payload = { t: "ev", events: compact };
+    const payload = { t: "ev", from: this.localId, events: compact };
     let hasBc = false;
     for (const g of this._guests.values()) {
       if (g.type === "rtc" && g.conn?.open) {
