@@ -77,6 +77,10 @@ const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
 
 let toastTimer = null;
 function showToast(message) {
+  const host = el.workbench.open ? el.workbench : document.body;
+  if (el.toast.parentElement !== host) {
+    host.appendChild(el.toast);
+  }
   el.toast.textContent = message;
   el.toast.classList.add("show");
   clearTimeout(toastTimer);
@@ -438,6 +442,9 @@ function openRecipe(recipe, { updateHash = true } = {}) {
 }
 
 function closeWorkbench() {
+  if (el.toast.parentElement !== document.body) {
+    document.body.appendChild(el.toast);
+  }
   if (el.workbench.open) el.workbench.close();
   state.activeRecipe = null;
   if (location.hash) {
