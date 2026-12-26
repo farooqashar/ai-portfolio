@@ -83,34 +83,42 @@ function showToast(message) {
   toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2600);
 }
 
-function loadFavorites() {
+function readStoredFavorites() {
   try {
     const raw = localStorage.getItem(FAV_STORAGE_KEY);
     if (!raw) return new Set();
     const parsed = JSON.parse(raw);
     return new Set(Array.isArray(parsed) ? parsed : []);
   } catch {
-    return new Set();
+    return null;
   }
 }
 
-function saveFavorites() {
+function loadFavorites() {
+  return readStoredFavorites() || new Set();
+}
+
+function saveFavorites(ids) {
   try {
-    localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify([...state.favoriteIds]));
+    localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify([...ids]));
   } catch {
     // Ignore storage quota / private-browsing errors
   }
 }
 
 function toggleFavorite(id) {
-  if (state.favoriteIds.has(id)) {
-    state.favoriteIds.delete(id);
+  const latest = readStoredFavorites();
+  const next = latest ? new Set(latest) : new Set(state.favoriteIds);
+  const wasFav = state.favoriteIds.has(id);
+  if (wasFav) {
+    next.delete(id);
     showToast("Removed from favorites");
   } else {
-    state.favoriteIds.add(id);
+    next.add(id);
     showToast("Saved to browser favorites");
   }
-  saveFavorites();
+  state.favoriteIds = next;
+  saveFavorites(next);
   updateFavCount();
   renderGrid();
   if (state.activeRecipe?.id === id) {
@@ -620,6 +628,15 @@ function bindEvents() {
   });
 
   window.addEventListener("hashchange", openFromHash);
+  window.addEventListener("storage", (e) => {
+    if (e.key !== FAV_STORAGE_KEY) return;
+    const latest = readStoredFavorites();
+    if (!latest) return;
+    state.favoriteIds = latest;
+    updateFavCount();
+    renderGrid();
+    syncWorkbenchFavButton();
+  });
 }
 
 function openFromHash() {
