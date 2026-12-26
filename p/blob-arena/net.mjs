@@ -263,16 +263,16 @@ export class RoomNetwork {
             }
           }, 1500);
           this.cb.onWelcome?.(msg);
-        } else if (msg.t === "host-claim" && msg.from && msg.from !== this._hostId) {
+        } else if (msg.t === "host-claim" && msg.from && (!this._hostId || msg.from < this._hostId)) {
           this._rejoiningHostId = msg.from;
-          this._bc?.postMessage({ t: "join", from: this.localId, name: profile.name, skin: profile.skin });
+          this._bc?.postMessage({ t: "join", to: msg.from, from: this.localId, name: profile.name, skin: profile.skin });
         } else if (msg.t === "host-leave" && this._via === "bc" && (!this._hostId || msg.from === this._hostId)) {
           this.cb.onHostLost?.(norm);
         } else if (msg.t === "snap" && this._via === "bc") {
           if (msg.from && this._hostId && msg.from !== this._hostId) {
-            if (this._rejoiningHostId !== msg.from) {
+            if (msg.from < this._hostId && this._rejoiningHostId !== msg.from) {
               this._rejoiningHostId = msg.from;
-              this._bc?.postMessage({ t: "join", from: this.localId, name: profile.name, skin: profile.skin });
+              this._bc?.postMessage({ t: "join", to: msg.from, from: this.localId, name: profile.name, skin: profile.skin });
             }
             return;
           }
@@ -355,6 +355,7 @@ export class RoomNetwork {
 
   _handleHostBroadcast(msg) {
     if (!msg || typeof msg !== "object" || !msg.from || msg.from === this.localId) return;
+    if (msg.to && msg.to !== this.localId) return;
     if (msg.t === "host-claim") {
       if (msg.from < this.localId) {
         const code = this.roomCode;
