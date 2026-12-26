@@ -236,7 +236,12 @@ const net = new RoomNetwork({
   onGuestAction(guestId, msg) {
     if (msg.t === "split") engine.splitPlayer(guestId);
     else if (msg.t === "eject") engine.ejectMass(guestId);
-    else if (msg.t === "respawn") engine.respawnPlayer(guestId, { name: msg.name, skin: msg.skin });
+    else if (msg.t === "respawn") {
+      const existing = engine.players.get(guestId);
+      if (!existing || !existing.alive) {
+        engine.respawnPlayer(guestId, { name: msg.name, skin: msg.skin });
+      }
+    }
   },
   onGuestLeave(guestId) {
     const p = engine.players.get(guestId);
