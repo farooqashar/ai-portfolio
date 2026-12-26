@@ -782,6 +782,7 @@ kbd {
     display: none;
   }
   .hud-bottom-right {
-    bottom: 112px;
+    bottom: 24px;
+    right: 92px;
   }
 }
