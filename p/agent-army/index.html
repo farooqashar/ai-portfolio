@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>200 agents, 109 blank pages</title>
+<meta name="description" content="I sent 200 AI agents to plan trips. All 200 reported done, and 109 had turned in nothing. Replay the run, read every pitch and see how it was fixed.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sign:#ffce00;--ink:#17171a;--soft:#55555c;--red:#c8102e;--blue:#0050b5;--rule:#d9d9dd}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.sign{background:var(--sign)}
+h1{margin:0;font-size:clamp(34px,5.4vw,60px);line-height:1.02;font-weight:900;letter-spacing:-.02em;max-width:17ch;text-wrap:balance}
+h2{margin:0 0 14px;font-size:clamp(27px,3.4vw,40px);line-height:1.08;font-weight:900;letter-spacing:-.015em;max-width:24ch;text-wrap:balance}
+h3{margin:0;font-size:20px;line-height:1.25;font-weight:800}
+p{margin:0 0 14px;max-width:66ch}
+.lead{margin:16px 0 26px;font-size:19px}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:18px}
+.bar button{min-height:44px;padding:6px 18px 3px;border:2px solid var(--ink);background:none;border-radius:4px;font-weight:800;line-height:1.2}
+.bar button[aria-pressed=true],#play{background:var(--ink);color:#fff}
+#tally{flex:1 1 260px;font-weight:800;font-variant-numeric:tabular-nums}
+.work{display:grid;gap:24px;align-items:start}
+.grid{display:grid;gap:3px}
+.grid span{font-size:14px;font-weight:600;line-height:1.1;align-self:center;padding-right:8px}
+.grid .top{writing-mode:vertical-rl;transform:rotate(180deg);justify-self:center;align-self:end;padding:5px 0 0;text-align:left;white-space:nowrap}
+.c{aspect-ratio:1;width:100%;padding:0;border:2px solid var(--ink);border-radius:3px;background:none;position:relative}
+.c.full{background:var(--ink)}
+.c.cut{background:linear-gradient(135deg,var(--ink) 50%,transparent 50.5%)}
+.c.win{background:var(--red);border-color:var(--red)}
+.c.wait{border-color:rgba(23,23,26,.28);background:none}
+.c[aria-pressed=true]{outline:4px solid var(--blue);outline-offset:1px;z-index:1}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:15px;font-weight:600}
+.key i{display:inline-block;width:15px;height:15px;margin-right:7px;vertical-align:-2px;aspect-ratio:auto}
+.card{background:#fff;border-radius:6px;padding:20px 22px 22px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.pick label{font-size:14px;font-weight:600}
+.pick select{display:block;width:100%;height:44px;margin-top:2px;padding:4px 8px 0;border:2px solid var(--ink);border-radius:4px;background:#fff;font-size:16px}
+#when{margin:2px 0 12px;color:var(--soft);font-size:15px}
+#text{white-space:pre-line;margin:0;overflow-wrap:break-word}
+#text.none{font-weight:800;font-size:22px;line-height:1.3}
+.split{display:flex;height:64px;margin:26px 0 10px;border-radius:4px;overflow:hidden;border:2px solid var(--ink)}
+.split div{display:flex;align-items:center;padding:4px 12px 0;font-weight:900;font-size:26px}
+.names{display:flex;flex-wrap:wrap;gap:4px 26px;margin-bottom:26px}
+.names b{font-weight:900}
+.two{display:grid;gap:14px 48px}
+ol,ul{list-style:none;margin:22px 0 0;padding:0}
+#picks li{display:grid;gap:4px 32px;padding:18px 0;border-top:2px solid var(--ink)}
+#picks p{margin:0}
+.bad{color:var(--red);font-weight:600}
+.link{border:0;background:none;padding:0;min-height:32px;font-weight:800;text-align:left;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.odd{display:grid;gap:26px 40px}
+.odd p{margin:6px 0 0}
+.flow{display:grid;gap:0;margin:24px 0 26px}
+.flow li{border-top:2px solid var(--ink);padding:14px 0 18px}
+.flow b{display:block;font-size:34px;line-height:1.1;font-weight:900}
+.small{font-size:15px;color:#3a3a40}
+a{color:inherit}
+@media(min-width:700px){.two{grid-template-columns:1fr 1fr}#picks li{grid-template-columns:240px 1fr 1fr}.odd{grid-template-columns:repeat(3,1fr)}.flow{grid-template-columns:repeat(4,1fr);gap:24px}}
+@media(min-width:1080px){.work{grid-template-columns:minmax(0,1fr) 380px}.card{min-height:430px}}
+</style>
+</head>
+<body>
+<header class="band sign"><div class="in">
+  <h1>200 AI agents said “done.” 109 had turned in nothing.</h1>
+  <p class="lead">I sent ten kinds of traveler to pitch a week in twenty countries, all at once, on a model I rented for the evening. Each square is one agent. Pick one to read what it handed in.</p>
+  <div class="bar">
+    <button id="r1" aria-pressed="true">First run</button>
+    <button id="r2" aria-pressed="false">Second run</button>
+    <button id="play">Replay the second run</button>
+    <div id="tally" role="status"></div>
+  </div>
+  <div class="work">
+    <div>
+      <div class="grid" id="grid"></div>
+      <div class="key"><span><i class="c full"></i>Full pitch</span><span><i class="c cut"></i>Cut off</span><span><i class="c"></i>Blank</span><span><i class="c win"></i>Picked by the judge</span></div>
+    </div>
+    <div class="card">
+      <div class="pick"><label for="who">Traveler<select id="who"></select></label><label for="where">Country<select id="where"></select></label></div>
+      <h3 id="name" tabindex="-1"></h3><p id="when"></p><p id="text"></p>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<section class="band"><div class="in">
+  <h2>The first run looked perfect until someone read it</h2>
+  <p>The script printed “200 of 200 agents finished in 60 seconds.” Then a judge agent read the pile and named five winners, without mentioning that most of the pages were empty.</p>
+  <div class="split" role="img" aria-label="First run: 109 blank, 11 cut off, 80 full pitches"><div style="width:54.5%">109</div><div style="width:5.5%;min-width:32px;background:var(--sign);padding-inline:0;justify-content:center;font-size:19px">11</div><div style="flex:1;background:var(--ink);color:#fff">80</div></div>
+  <div class="names"><span><b>109</b> blank</span><span><b>11</b> cut off or broken</span><span><b>80</b> full pitches</span></div>
+  <div class="two">
+    <div><h3>What went wrong</h3><p>This model thinks before it writes, and the thinking counts toward the same length limit. The limit was 1,500 tokens, so the likely cause is that most agents used it up before writing a word. The script counted any reply as finished, even an empty one.</p></div>
+    <div><h3>What fixed it</h3><p>The limit went up to 6,000 tokens, and the script now checks that each pitch has more than 60 words, with retries for any that don’t. No agent needed a retry. The second run took 45 seconds, and all 200 pitches were real.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:#f1f1f3"><div class="in">
+  <h2>The judge needed checking too</h2>
+  <p>With 200 full pitches to choose from, the judge picked these five. Three of its reasons describe things the pitch never says.</p>
+  <ol id="picks"></ol>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Some full pitches were still wrong</h2>
+  <div class="odd" id="odd"></div>
+</div></section>
+
+<section class="band sign"><div class="in">
+  <h2>How it ran</h2>
+  <ul class="flow">
+    <li><b>1 script</b>on a small cloud server, sending up to 64 requests at a time</li>
+    <li><b>200 agents</b>each with one traveler to be and one country to pitch</li>
+    <li><b>8 chips</b>AMD MI300s on Azure, each running its own copy of <span style="white-space:nowrap">gpt-oss-120b</span></li>
+    <li><b>45 seconds</b>about $0.79 at the listed $63.28 an hour, paid with trial credits</li>
+  </ul>
+  <p>These are simple agents: one prompt each, with no tools or web access. The replay uses the finish time saved for each agent. The first run didn’t save times, so it can’t be replayed.</p>
+  <p class="small">Every trip here was written by AI and none were fact-checked beyond the examples above, so don’t book from them.</p>
+</div></section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const wins={1:[["a foodie","Japan"],["a photographer","Italy"],["a budget traveler","Mexico"],["a historian","Uzbekistan"],["a night owl","Iceland"]],2:[["a foodie","Japan"],["a historian","Italy"],["an architect","Portugal"],["a night owl","Iceland"],["a beach bum","Portugal"]]};
+const picks=[
+ ["“touches every major culinary hotspot (Tokyo, Hakone, Kyoto, Osaka, Kobe)”","All five stops are in the pitch.",0],
+ ["“Covers Rome, Florence, Venice, the Tuscan wine region, Amalfi Coast, and Naples”","The pitch never goes to Amalfi or Naples. It ends in Verona, Lake Garda and Milan.",1],
+ ["Praised for “Lisbon’s azulejos” and “cultural experiences (fado, wine-tasting)”","The pitch mentions neither azulejos nor fado.",1],
+ ["Praised for “aurora chase, midnight-sun hikes”","The pitch has the aurora but no midnight sun. You can’t see both in the same week.",1],
+ ["“a clear surf-and-sun coastal loop”","The surf stops and beach bars are in the pitch.",0]];
+const odd=[["Georgia, but the other one","Two agents pitched the US state. The hiker planned Atlanta and the Appalachian Trail, and the beach bum planned Tybee Island and Savannah. The other eight went to Tbilisi.","a beach bum","Georgia"],
+ ["A railway in Iceland","The train lover ends the week on “the historic Reykjavík-Hella line.” Iceland has no passenger railway.","a train lover","Iceland"],
+ ["Midnight sun and northern lights","Three of the ten Norway trips promise both in one week. One needs endless daylight and the other needs dark skies.","a night owl","Norway"]];
+const cap=s=>s.replace(/^an? /,"").replace(/^./,c=>c.toUpperCase());
+let D,run=1,sel=[2,0],clock=null,t0=0,now=1e9;
+const n=(t,c)=>t*D.countries.length+c;
+const words=s=>s?s.split(/\s+/).length:0;
+const whole=s=>words(s)>=90&&/([.!?”"]|bro)$/.test(s);
+const state=(r,i)=>{const s=r==1?D.first[i]:D.second[i];return !s?"":r==2||whole(s)?"full":"cut"};
+const isWin=(r,t,c)=>wins[r].some(w=>w[0]==D.travelers[t]&&w[1]==D.countries[c]);
+const wide=matchMedia("(min-width:700px)");
+function build(){
+  const T=D.travelers,C=D.countries,g=$("grid"),rows=wide.matches?T:C,cols=wide.matches?C:T;
+  g.replaceChildren();
+  g.style.gridTemplateColumns=`${wide.matches?128:96}px repeat(${cols.length},minmax(0,1fr))`;
+  g.append(document.createElement("span"));
+  cols.forEach(x=>{const s=document.createElement("span");s.className="top";s.textContent=wide.matches?x:cap(x);g.append(s)});
+  rows.forEach((x,r)=>{const s=document.createElement("span");s.textContent=wide.matches?cap(x):x;g.append(s);
+    cols.forEach((_,k)=>{const t=wide.matches?r:k,c=wide.matches?k:r,b=document.createElement("button");
+      b.dataset.t=t;b.dataset.c=c;b.onclick=()=>{sel=[t,c];paint()};g.append(b)})});
+  paint();
+}
+function paint(){
+  let done=0;const playing=clock!==null;
+  for(const b of $("grid").querySelectorAll("button")){
+    const t=+b.dataset.t,c=+b.dataset.c,i=n(t,c),ready=run==1||D.seconds[i]<=now;
+    if(ready)done++;
+    const st=ready?state(run,i):"wait",w=ready&&!playing&&isWin(run,t,c);
+    b.className="c "+st+(w?" win":"");
+    b.setAttribute("aria-pressed",sel[0]==t&&sel[1]==c);
+    b.setAttribute("aria-label",`${cap(D.travelers[t])}, ${D.countries[c]}: ${st=="wait"?"still working":st=="cut"?"cut off":st?"full pitch":"blank"}${w?", picked by the judge":""}`);
+  }
+  $("r1").setAttribute("aria-pressed",run==1);$("r2").setAttribute("aria-pressed",run==2);
+  $("play").textContent=playing?"Skip to the end":"Replay the second run";
+  $("tally").textContent=run==1?"“200 of 200 finished.” Only 80 full pitches.":playing?`${now.toFixed(0)} seconds: ${done} of 200 in`:"200 of 200 full pitches in 45 seconds";
+  const [t,c]=sel,i=n(t,c),s=run==1?D.first[i]:D.second[i],ready=run==1||D.seconds[i]<=now;
+  $("who").value=t;$("where").value=c;
+  $("name").textContent=`${cap(D.travelers[t])} pitches ${D.countries[c]}`;
+  $("when").textContent=run==1?(s?`${words(s)} words`:"0 words"):ready?`${words(s)} words, handed in after ${D.seconds[i]} seconds`:"Still working";
+  $("text").className=ready&&s?"":"none";
+  $("text").textContent=!ready?"Nothing yet.":s||`Blank. The script still printed “done: ${D.travelers[t]} / ${D.countries[c]}.”`;
+}
+function stop(){if(clock!==null)cancelAnimationFrame(clock);clock=null;now=1e9}
+function tick(ts){now=(ts-t0)/1000;if(now>=45){stop();paint();return}
+  const k=D.seconds.filter(x=>x<=now).length+Math.floor(now)*1000;clock=requestAnimationFrame(tick);if(k!==tick.k){tick.k=k;paint()}}
+function open_(who,where){stop();run=2;sel=[D.travelers.indexOf(who),D.countries.indexOf(where)];paint();$("name").focus({preventScroll:true});$("name").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+const link=(txt,w,p)=>{const b=document.createElement("button");b.className="link";b.textContent=txt;b.onclick=()=>open_(w,p);return b};
+const para=(txt,cls)=>{const p=document.createElement("p");p.textContent=txt;if(cls)p.className=cls;return p};
+picks.forEach((p,i)=>{const [w,pl]=wins[2][i],li=document.createElement("li");li.append(link(`${cap(w)}, ${pl}`,w,pl),para(p[0]),para(p[1],p[2]?"bad":""));$("picks").append(li)});
+odd.forEach(o=>{const d=document.createElement("div"),h=document.createElement("h3");h.textContent=o[0];d.append(h,para(o[1]),link("Read the pitch",o[2],o[3]));$("odd").append(d)});
+$("r1").onclick=()=>{stop();run=1;paint()};
+$("r2").onclick=()=>{stop();run=2;paint()};
+$("play").onclick=()=>{if(clock!==null){stop();paint();return}run=2;now=0;t0=performance.now();clock=requestAnimationFrame(tick);paint()};
+$("who").onchange=e=>{sel[0]=+e.target.value;paint()};
+$("where").onchange=e=>{sel[1]=+e.target.value;paint()};
+fetch("runs.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;
+  D.travelers.forEach((x,i)=>$("who").add(new Option(cap(x),i)));D.countries.forEach((x,i)=>$("where").add(new Option(x,i)));
+  build();wide.addEventListener("change",build)}).catch(()=>{$("text").textContent="The pitches didn’t load. Refresh the page to try again."});
+}
+</script>
+
+<a class="home-link" href="/" style="position:fixed;right:16px;bottom:16px;z-index:9999;padding:8px 14px;border-radius:999px;background:#15192B;color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">More things I made with AI</a>
+<!-- Feedback widget (github.com/farooqashar/feedback-relay) -->
+<script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · 200 agents, 109 blank pages" data-bottom="58" defer></script>
+</body>
+</html>
