@@ -152,12 +152,14 @@ toggle($("pew-toggle"), Object.keys(D.PEW).map((y) => [y, y]), (year) => {
 
 /* ---------- column charts ---------- */
 function columns(el, label, points, scale, unit = "") {
-  const W = Math.max(360, points.length * 110), H = 260, slot = W / points.length;
-  const y = scale(Math.min(...points.map((p) => p[1])), Math.max(...points.map((p) => p[1])), H - 30, 30);
-  el.innerHTML = svg(W, H, `${label}: ${points.map(([n, v]) => `${n} ${v}`).join(", ")}`, points.map(([name, v], i) => {
+  const W = Math.max(360, points.length * 110), slot = W / points.length, base = 230;
+  const names = points.map(([n]) => (n.length * 9 > slot ? n.replace(" ", "\n") : n).split("\n"));
+  const H = base + 10 + 20 * Math.max(...names.map((n) => n.length));
+  const y = scale(Math.min(...points.map((p) => p[1])), Math.max(...points.map((p) => p[1])), base, 30);
+  el.innerHTML = svg(W, H, `${label}: ${points.map(([n, v]) => `${n} ${v}`).join(", ")}`, points.map(([, v], i) => {
     const top = y(v), cx = slot * i + slot / 2;
-    return `<rect class="col" x="${cx - slot * 0.3}" y="${top}" width="${slot * 0.6}" height="${H - 30 - top}" rx="6"/>
-      ${text(cx, top - 8, formatNumber(v, Number.isInteger(v) ? 0 : 1) + unit, "middle", "value")}${text(cx, H - 10, name)}`;
+    return `<rect class="col" x="${cx - slot * 0.3}" y="${top}" width="${slot * 0.6}" height="${base - top}" rx="6"/>
+      ${text(cx, top - 8, formatNumber(v, Number.isInteger(v) ? 0 : 1) + unit, "middle", "value")}${names[i].map((line, j) => text(cx, base + 20 * (j + 1), line)).join("")}`;
   }).join(""));
 }
 const fromZero = (_, max, a, b) => linearScale(0, max, a, b);
