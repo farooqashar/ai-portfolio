@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Blob Arena — Multiplayer Browser Game</title>
+  <meta name="description" content="Eat glowing pellets and smaller rivals to grow. Play solo against smart bots or invite friends with a shared room link — no accounts required.">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script
+    src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"
+    integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu"
+    crossorigin="anonymous"
+    defer
+  ></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <canvas id="arena" aria-label="Blob Arena game canvas"></canvas>
+
+  <!-- In-game HUD -->
+  <div id="hud" class="hud" hidden>
+    <div class="hud-top-left">
+      <div class="glass-pill room-pill">
+        <span id="status-dot" class="status-dot"></span>
+        <span id="room-label">Solo · Bots</span>
+        <button id="copy-link-btn" class="pill-action" type="button" hidden>Copy link</button>
+        <button id="create-room-hud-btn" class="pill-action" type="button">Invite friends</button>
+      </div>
+      <ul id="kill-feed" class="kill-feed" aria-live="polite"></ul>
+    </div>
+
+    <div class="hud-top-right">
+      <div class="toolbar">
+        <button id="theme-btn" class="icon-btn" type="button" title="Switch theme" aria-label="Switch theme"></button>
+        <button id="sound-btn" class="icon-btn" type="button" title="Toggle sound" aria-label="Toggle sound"></button>
+        <button id="menu-btn" class="icon-btn" type="button" title="Lobby menu" aria-label="Open lobby">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        </button>
+      </div>
+      <aside class="glass-card leaderboard" aria-label="Leaderboard">
+        <div class="lb-header">
+          <span>LEADERBOARD</span>
+          <span id="player-count" class="lb-count">15</span>
+        </div>
+        <ol id="lb-list" class="lb-list"></ol>
+      </aside>
+    </div>
+
+    <div class="hud-bottom-left">
+      <div class="glass-pill stats-pill">
+        <div class="stat"><span class="stat-label">MASS</span><strong id="stat-mass">24</strong></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><span class="stat-label">RANK</span><strong id="stat-rank">#1</strong></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><span class="stat-label">KILLS</span><strong id="stat-kills">0</strong></div>
+      </div>
+      <div class="controls-hint">
+        <span><kbd>Space</kbd> Split</span>
+        <span><kbd>W</kbd> Eject</span>
+      </div>
+    </div>
+
+    <div class="hud-bottom-right">
+      <div class="touch-actions" id="touch-actions">
+        <button id="touch-eject" class="touch-btn" type="button">W<small>Eject</small></button>
+        <button id="touch-split" class="touch-btn primary" type="button">Space<small>Split</small></button>
+      </div>
+      <div class="glass-card minimap-wrap" aria-label="Arena minimap">
+        <canvas id="minimap" width="136" height="136"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lobby Overlay -->
+  <div id="lobby" class="overlay">
+    <a class="home-link back-chip" href="/">← AI Portfolio</a>
+    <div class="lobby-card glass-card">
+      <div class="lobby-header">
+        <div class="brand-row">
+          <div class="brand-badge" aria-hidden="true">◎</div>
+          <div>
+            <h1>Blob Arena</h1>
+            <p class="subtitle">Eat dots, split to hunt rivals, grow to rule the dish.</p>
+          </div>
+        </div>
+        <button id="lobby-theme-btn" class="icon-btn" type="button" title="Switch theme" aria-label="Switch theme"></button>
+      </div>
+
+      <div id="invite-banner" class="invite-banner" hidden>
+        <span class="pulse-dot"></span>
+        <span>Invited to room <strong id="invite-room-code"></strong> — jump right in!</span>
+      </div>
+
+      <div class="profile-row">
+        <div class="preview-wrap">
+          <canvas id="skin-preview" width="96" height="96" aria-hidden="true"></canvas>
+        </div>
+        <div class="profile-fields">
+          <label class="field-label" for="player-name">Nickname</label>
+          <input id="player-name" class="text-input" type="text" maxlength="16" placeholder="Your name..." autocomplete="off">
+          <div id="skin-picker" class="skin-picker" role="radiogroup" aria-label="Choose blob color"></div>
+        </div>
+      </div>
+
+      <div class="cta-stack">
+        <button id="play-btn" class="btn-primary" type="button">Play Arena</button>
+        <div class="room-controls">
+          <button id="host-room-btn" class="btn-secondary" type="button">Create Room Link</button>
+          <form id="join-form" class="join-form">
+            <input id="room-code-input" class="code-input" type="text" maxlength="12" placeholder="Room code" aria-label="Room code">
+            <button class="btn-ghost" type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="lobby-footer">
+        <span><strong>Move</strong> Mouse / Touch</span>
+        <span><strong>Split</strong> Space</span>
+        <span><strong>Eject</strong> W</span>
+        <span><strong>No accounts</strong> · Instant bots + friends</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Death / Match Summary Overlay -->
+  <div id="gameover" class="overlay" hidden>
+    <div class="summary-card glass-card">
+      <p class="eyebrow">ABSORBED</p>
+      <h2 id="gameover-title">Eaten by Nova</h2>
+      <div class="summary-grid">
+        <div class="summary-stat">
+          <span>Peak Mass</span>
+          <strong id="sum-peak">0</strong>
+        </div>
+        <div class="summary-stat">
+          <span>Best Rank</span>
+          <strong id="sum-rank">#1</strong>
+        </div>
+        <div class="summary-stat">
+          <span>Time Alive</span>
+          <strong id="sum-time">0:00</strong>
+        </div>
+        <div class="summary-stat">
+          <span>Eliminations</span>
+          <strong id="sum-kills">0</strong>
+        </div>
+      </div>
+      <div class="summary-actions">
+        <button id="respawn-btn" class="btn-primary" type="button">Play Again</button>
+        <button id="spectate-btn" class="btn-secondary" type="button">Spectate</button>
+        <button id="back-lobby-btn" class="btn-ghost" type="button">Lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Feedback widget (github.com/farooqashar/feedback-relay) -->
+  <script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · Blob Arena" data-bottom="58" defer></script>
+</body>
+</html>

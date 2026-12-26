@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 AI Usage Overall</title>
+  <link rel="icon" href="/favicon.svg">
+  <meta name="description" content="The whole year in AI on one page: users, tokens, money, chips, power, work and the biggest moments of 2026, with interactive charts and a source for every number.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#numbers">Numbers</a>
+    <a href="#adoption">Adoption</a>
+    <a href="#tokens">Tokens</a>
+    <a href="#money">Money</a>
+    <a href="#work">Work</a>
+    <a href="#power">Power</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#sources">Sources</a>
+  </nav>
+
+  <header class="hero">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <p class="eyebrow">The year in artificial intelligence</p>
+    <h1>2026 <span>AI Usage</span> Overall</h1>
+    <p class="lede">This was the year AI stopped being something people tried and became something that runs all day: 1.2 billion people a week in one app, and agents starting work on their own.</p>
+    <div class="ticker">
+      <p class="ticker-label">Tokens Google's model APIs have processed since you opened this page</p>
+      <p class="ticker-value" id="ticker">0</p>
+      <p class="ticker-note">Estimated from the disclosed rate of nearly 32 billion a minute <span data-cite="alphabetQ3"></span></p>
+    </div>
+  </header>
+
+  <main>
+    <section id="numbers">
+      <h2>The really big numbers</h2>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section id="adoption">
+      <h2>Who is using it</h2>
+      <p class="intro">Roughly one in five working-age people on Earth used generative AI in the second quarter, but the spread is very uneven.</p>
+      <div class="grid">
+        <article class="card wide">
+          <h3>ChatGPT weekly users, millions <span data-cite="devday,tc900,wau"></span></h3>
+          <p class="readout" id="wau-readout" aria-live="polite"></p>
+          <div id="wau"></div>
+        </article>
+        <article class="card">
+          <h3>Out of 100 working-age people <span data-cite="diffusion"></span></h3>
+          <div id="waffle" class="waffle" role="img" aria-label="19 of 100 squares lit"></div>
+          <p class="note" id="waffle-note"></p>
+        </article>
+        <article class="card tall">
+          <h3>Top economies, % using AI <span data-cite="diffusion"></span></h3>
+          <div id="countries" class="bars"></div>
+        </article>
+        <article class="card">
+          <h3>US adults who use ChatGPT <span data-cite="pew"></span></h3>
+          <div class="toggle" id="pew-toggle" role="group" aria-label="Survey year"></div>
+          <div id="pew" class="bars"></div>
+          <p class="note">49% of US adults use some AI chatbot. The 2026 question also mentioned other chatbots, so it is not a clean like-for-like with earlier years.</p>
+        </article>
+        <article class="card wide">
+          <h3>Share of visits to AI assistant websites <span data-cite="similarweb"></span></h3>
+          <div class="legend" id="share-legend"></div>
+          <div id="share"></div>
+          <p class="note" id="share-readout" aria-live="polite"></p>
+          <p class="note">Website visits only; app use is not counted.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tokens">
+      <h2>The token explosion</h2>
+      <p class="intro">Tokens are the chunks of text models read and write. Agents that work for hours burn far more of them than a chat does.</p>
+      <article class="card">
+        <div class="toggle" id="token-toggle" role="group" aria-label="Token series"></div>
+        <h3 id="token-title"></h3>
+        <div id="token-chart"></div>
+        <p class="note" id="token-note"></p>
+      </article>
+    </section>
+
+    <section id="money">
+      <h2>Follow the money</h2>
+      <p class="intro">The buildout is, in Gartner's words, the largest infrastructure project humanity has ever undertaken. <span data-cite="gartner"></span></p>
+      <div class="grid">
+        <article class="card">
+          <h3>2026 capex plans, $ billions <span data-cite="bi,vantage,metaQ3"></span></h3>
+          <div id="capex" class="bars"></div>
+          <p class="note">All capital spending, not only AI. With SpaceX, the five-company total is $803–828B.</p>
+        </article>
+        <article class="card">
+          <h3>NVIDIA revenue per quarter, $ billions <span data-cite="nvidiaQ3,nvidiaQ1"></span></h3>
+          <div id="nvidia"></div>
+          <p class="note">Data center was $107.6B of the latest quarter.</p>
+        </article>
+        <article class="card wide">
+          <h3>Where the $2.67 trillion goes, $ billions <span data-cite="gartner"></span></h3>
+          <p class="key"><i class="k25"></i>2025 <i class="k26"></i>2026 forecast</p>
+          <div id="gartner" class="bars"></div>
+        </article>
+        <article class="card">
+          <h3>Venture funding by quarter <span data-cite="crunchQ1,crunchH1,crunchQ3"></span></h3>
+          <div id="vc" class="bars"></div>
+          <p class="note">Bar length is total funding; the label shows AI's share. Figures are as each report first stated them, except Q2, restated in the Q3 report.</p>
+        </article>
+        <article class="card">
+          <h3>Revenue run rate, $ billions <span data-cite="seriesG,april,cnbcRate,openai122,throughput"></span></h3>
+          <p class="key" id="rate-key"></p>
+          <div id="run-rate"></div>
+          <p class="note">Annualized snapshots, not booked revenue. The two companies count differently, so treat the gap with care: one report put OpenAI near $70B in September when recalculated Anthropic's way.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2>Work and code</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Pull requests started by an agent <span data-cite="octoverse"></span></h3>
+          <div class="versus"><p><b>17%</b>March</p><span aria-hidden="true">→</span><p><b>40%+</b>September</p></div>
+          <p class="note">Developers made 34.3 billion commits and merged 1.3 billion pull requests over 12 months. OpenClaw, an open-source agent, passed 388,000 stars by August. <span data-cite="openclaw"></span></p>
+        </article>
+        <article class="card">
+          <h3>Developers <span data-cite="stackoverflow"></span></h3>
+          <div class="rings" id="dev-rings"></div>
+          <p class="note">Trust is conditional: under 7% trust AI output for important work decisions.</p>
+        </article>
+        <article class="card">
+          <h3>Organizations <span data-cite="mckinsey"></span></h3>
+          <div class="rings" id="org-rings"></div>
+          <p class="note">Large firms scaling agents rose from 27% to 40%; smaller ones stayed at 22%.</p>
+        </article>
+        <article class="card">
+          <h3>Jobs <span data-cite="challenger,cfodive,stanford"></span></h3>
+          <p class="huge">21%</p>
+          <p>of announced US job cuts through November were attributed to AI: 142,393 of 692,510.</p>
+          <p class="note">These are employers' stated reasons, and total cuts were down 41% on 2025. Stanford reports employment for developers aged 22–25 down nearly 20% since 2024.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="power">
+      <h2>Power and science</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Data-centre electricity, TWh a year <span data-cite="iea"></span></h3>
+          <div id="energy"></div>
+          <p class="note">All data centres. Demand grew 17% in 2025, and 50% for AI-focused sites. A simple text query now uses less power than a TV running for the same time; video and agent tasks can use hundreds or thousands of times more.</p>
+        </article>
+        <article class="card">
+          <h3>Science <span data-cite="science,claims,stanford"></span></h3>
+          <p class="huge">Math</p>
+          <p>AI reaching research mathematics is <em>Science</em>'s 2026 Breakthrough of the Year, with claimed solutions to famous open problems.</p>
+          <p class="note">Several headline proofs are still awaiting the Clay Institute's verdict. Elsewhere, household robots succeed at only 12% of real tasks.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <h2>The year, moment by moment</h2>
+      <div class="toggle" id="timeline-toggle" role="group" aria-label="Filter the timeline"></div>
+      <ol class="timeline" id="timeline-list"></ol>
+    </section>
+
+    <section id="sources">
+      <h2>Sources and caveats</h2>
+      <p class="intro">Checked December 25, 2026. User, token and revenue figures are reported by the companies themselves and are not audited. Forecasts and projections are labelled. Definitions differ between sources, so numbers from different rows should not be added together.</p>
+      <ol class="sources" id="source-list"></ol>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">This page needs JavaScript to draw its charts.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+  <a class="home-link" href="/">More things I made with AI</a>
+  <!-- Feedback widget (github.com/farooqashar/feedback-relay) -->
+  <script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · 2026 AI Usage Overall" data-bottom="58" defer></script>
+</body>
+</html>
