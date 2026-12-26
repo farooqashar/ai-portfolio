@@ -1638,6 +1638,25 @@
     "notes": "Claude researched the year on the web, checked the headline figures against company reports and surveys where it could, and built the page with hand-drawn SVG charts and no libraries. Every number cites a source, and the data lives in one file."
   },
   {
+    "id": "prompt-kitchen",
+    "title": "Prompt Kitchen",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-26T00:55:00.000Z",
+    "summary": "A static prompt library where each prompt is a fill-in recipe across 7 use cases, with one-click copy, ChatGPT and Claude prefill buttons, browser favorites, and a client-side Prompt Fixer checklist.",
+    "builtWith": [
+      "AI-generated",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "url": "/p/prompt-kitchen/",
+    "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/prompt-kitchen",
+    "color": "#C84B24",
+    "glyph": "P",
+    "notes": "Plain HTML, CSS and ES modules with no build step or API calls. Eighty-four curated recipes (12 each across writing, coding, research, studying, career, planning and images) are credited to official prompting guides from OpenAI, Anthropic and Google plus well-known community collections. Each recipe has fill-in slots, live preview, a short 'why it works' note linked to the AI & tech vocabulary page, and direct launch links for ChatGPT and Claude (with copy fallback for Gemini). Favorites stay in localStorage, and the Prompt Fixer checks any pasted prompt for goal, context, format and examples locally in the browser."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
