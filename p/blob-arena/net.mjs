@@ -77,11 +77,16 @@ export class RoomNetwork {
     if (this._bc) {
       try {
         if (this.mode === "guest") this._bc.postMessage({ t: "leave", from: this.localId });
+        else if (this.mode === "host") this._bc.postMessage({ t: "host-leave", from: this.localId });
         this._bc.close();
       } catch {
         // ignore
       }
       this._bc = null;
+    }
+    if (this._onBeforeUnload && typeof window !== "undefined") {
+      window.removeEventListener("beforeunload", this._onBeforeUnload);
+      this._onBeforeUnload = null;
     }
     for (const g of this._guests.values()) {
       if (g.conn) {
@@ -126,6 +131,16 @@ export class RoomNetwork {
     if (typeof BroadcastChannel !== "undefined") {
       this._bc = new BroadcastChannel(peerId);
       this._bc.onmessage = (ev) => this._handleHostBroadcast(ev.data);
+      if (typeof window !== "undefined") {
+        this._onBeforeUnload = () => {
+          try {
+            this._bc?.postMessage({ t: "host-leave", from: this.localId });
+          } catch {
+            // ignore
+          }
+        };
+        window.addEventListener("beforeunload", this._onBeforeUnload);
+      }
       this._bcHeartbeat = setInterval(() => {
         const now = Date.now();
         for (const [gid, info] of this._guests.entries()) {
@@ -232,15 +247,23 @@ export class RoomNetwork {
         if (msg.to && msg.to !== this.localId) return;
         if (msg.t === "welcome") {
           this._via = "bc";
+          this._lastHostSnapAt = Date.now();
           settleAsGuest("bc");
           if (this._bcHeartbeat) clearInterval(this._bcHeartbeat);
           this._bcHeartbeat = setInterval(() => {
             if (this.mode === "guest" && this._via === "bc" && this._bc) {
+              if (Date.now() - this._lastHostSnapAt > 3500) {
+                this.cb.onHostLost?.(norm);
+                return;
+              }
               this._bc.postMessage({ t: "ping", from: this.localId });
             }
-          }, 2000);
+          }, 1500);
           this.cb.onWelcome?.(msg);
+        } else if (msg.t === "host-leave" && this._via === "bc") {
+          this.cb.onHostLost?.(norm);
         } else if (msg.t === "snap" && this._via === "bc") {
+          this._lastHostSnapAt = Date.now();
           this._remoteHumanCount = msg.humans || 2;
           this.cb.onSnapshot?.(msg.snap);
         } else if (msg.t === "ev" && this._via === "bc") {
