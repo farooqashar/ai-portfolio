@@ -86,7 +86,7 @@ a{color:inherit}
     </div>
     <div class="card">
       <div class="pick"><label for="who">Traveler<select id="who"></select></label><label for="where">Country<select id="where"></select></label></div>
-      <h3 id="name"></h3><p id="when"></p><p id="text"></p>
+      <h3 id="name" tabindex="-1"></h3><p id="when"></p><p id="text"></p>
     </div>
   </div>
 </div></header>
@@ -95,7 +95,7 @@ a{color:inherit}
 <section class="band"><div class="in">
   <h2>The first run looked perfect until someone read it</h2>
   <p>The script printed “200 of 200 agents finished in 60 seconds.” Then a judge agent read the pile and named five winners, without mentioning that most of the pages were empty.</p>
-  <div class="split" role="img" aria-label="First run: 109 blank, 11 cut off, 80 full pitches"><div style="width:54.5%">109</div><div style="width:5.5%;background:var(--sign);padding-inline:0;justify-content:center;font-size:19px">11</div><div style="width:40%;background:var(--ink);color:#fff">80</div></div>
+  <div class="split" role="img" aria-label="First run: 109 blank, 11 cut off, 80 full pitches"><div style="width:54.5%">109</div><div style="width:5.5%;min-width:32px;background:var(--sign);padding-inline:0;justify-content:center;font-size:19px">11</div><div style="flex:1;background:var(--ink);color:#fff">80</div></div>
   <div class="names"><span><b>109</b> blank</span><span><b>11</b> cut off or broken</span><span><b>80</b> full pitches</span></div>
   <div class="two">
     <div><h3>What went wrong</h3><p>This model thinks before it writes, and the thinking counts toward the same length limit. The limit was 1,500 tokens, so the likely cause is that most agents used it up before writing a word. The script counted any reply as finished, even an empty one.</p></div>
@@ -136,7 +136,7 @@ const picks=[
  ["Praised for “Lisbon’s azulejos” and “cultural experiences (fado, wine-tasting)”","The pitch mentions neither azulejos nor fado.",1],
  ["Praised for “aurora chase, midnight-sun hikes”","The pitch has the aurora but no midnight sun. You can’t see both in the same week.",1],
  ["“a clear surf-and-sun coastal loop”","The surf stops and beach bars are in the pitch.",0]];
-const odd=[["Georgia, but the other one","The hiker and the beach bum were asked to pitch Georgia and planned a week around Atlanta, Savannah and Tybee Island. The other eight went to Tbilisi.","a beach bum","Georgia"],
+const odd=[["Georgia, but the other one","The hiker and the beach bum were asked to pitch Georgia and planned a week in the US state instead, from Savannah to the Appalachian Trail. The other eight went to Tbilisi.","a beach bum","Georgia"],
  ["A railway in Iceland","The train lover ends the week on “the historic Reykjavík-Hella line.” Iceland has no passenger railway.","a train lover","Iceland"],
  ["Midnight sun and northern lights","Three of the ten Norway trips promise both in one week. One needs endless daylight and the other needs dark skies.","a night owl","Norway"]];
 const cap=s=>s.replace(/^an? /,"").replace(/^./,c=>c.toUpperCase());
@@ -181,7 +181,7 @@ function paint(){
 function stop(){if(clock!==null)cancelAnimationFrame(clock);clock=null;now=1e9}
 function tick(ts){now=(ts-t0)/1000;if(now>=45){stop();paint();return}
   const k=D.seconds.filter(x=>x<=now).length+Math.floor(now)*1000;clock=requestAnimationFrame(tick);if(k!==tick.k){tick.k=k;paint()}}
-function open_(who,where){stop();run=2;sel=[D.travelers.indexOf(who),D.countries.indexOf(where)];paint();$("name").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+function open_(who,where){stop();run=2;sel=[D.travelers.indexOf(who),D.countries.indexOf(where)];paint();$("name").focus({preventScroll:true});$("name").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 const link=(txt,w,p)=>{const b=document.createElement("button");b.className="link";b.textContent=txt;b.onclick=()=>open_(w,p);return b};
 const para=(txt,cls)=>{const p=document.createElement("p");p.textContent=txt;if(cls)p.className=cls;return p};
 picks.forEach((p,i)=>{const [w,pl]=wins[2][i],li=document.createElement("li");li.append(link(`${cap(w)}, ${pl}`,w,pl),para(p[0]),para(p[1],p[2]?"bad":""));$("picks").append(li)});

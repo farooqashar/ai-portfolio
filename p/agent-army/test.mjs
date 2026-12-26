@@ -26,5 +26,7 @@ test("the fact checks on the page hold", () => {
   assert.doesNotMatch(pitch("a night owl", "Iceland"), /midnight.sun/i);
   const us = d.travelers.filter((who) => /Atlanta|Savannah/.test(pitch(who, "Georgia")));
   assert.deepEqual(us, ["a hiker", "a beach bum"]);
+  assert.match(pitch("a hiker", "Georgia"), /Appalachian Trail/);
+  assert.match(pitch("a beach bum", "Georgia"), /Savannah/);
   assert.equal(d.travelers.filter((who) => /Tbilisi/.test(pitch(who, "Georgia"))).length, 8);
 });
