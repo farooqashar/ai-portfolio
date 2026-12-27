@@ -134,6 +134,44 @@
     "notes": "Packaged as ashar-cli with the command ashar. Your stations are saved privately in your own config file, never in the package. It's on PyPI, so anyone can install it with pipx install \"ashar-cli[tui]\". The terminal app is built with Textual. Tests run in CI and must cover every line, and tagging a release publishes it through GitHub Actions."
   },
   {
+    "id": "ai-evals",
+    "title": "AI-Evals",
+    "kind": "Tool",
+    "year": 2026,
+    "addedAt": "2026-12-27T03:11:44.000Z",
+    "summary": "An evaluation harness for AI chatbots. It combines deterministic checks with a calibrated Claude judge, then compares runs to catch regressions.",
+    "builtWith": [
+      "Node.js",
+      "Claude API",
+      "GitHub Actions"
+    ],
+    "repo": "https://github.com/farooqashar/AI-Evals",
+    "color": "#2A6F97",
+    "glyph": "E",
+    "featured": true,
+    "notes": "It tests any chatbot that answers JSON over HTTP, and by default it tests my own. Each case has reference facts and must pass simple checks before Claude judges the answer. I also run the judge on fixed, labeled answers to see whether its grading can be trusted. There's nothing to install beyond Node.js, and the offline tests run in GitHub Actions."
+  },
+  {
+    "id": "bifrost-gateway",
+    "title": "LLM Gateway Deployment",
+    "kind": "Tool",
+    "year": 2026,
+    "addedAt": "2026-12-27T03:11:44.000Z",
+    "summary": "A self-hosted Bifrost LLM gateway: one OpenAI-compatible endpoint in front of Anthropic, OpenAI, Gemini and Azure, with failover, budgets and request logs.",
+    "builtWith": [
+      "Claude",
+      "Docker",
+      "Bash",
+      "Python",
+      "Oracle Cloud"
+    ],
+    "repo": "https://github.com/farooqashar/bifrost-gateway",
+    "color": "#3B7A57",
+    "glyph": "⇄",
+    "featured": true,
+    "notes": "I built it to learn how Bifrost compares with LiteLLM. One script sets it up on any small Ubuntu or Debian server, and another backs it up and restores it on a new one. Adding a provider means putting its key in one file and running setup again. By default it only listens on the server itself, so I reach it through an SSH tunnel."
+  },
+  {
     "id": "goto-links",
     "title": "goto links",
     "kind": "Tool",
