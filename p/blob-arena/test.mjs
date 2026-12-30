@@ -15,6 +15,7 @@ import {
   sanitizeName,
 } from "./engine.mjs";
 import {
+  RoomNetwork,
   buildRoomUrl,
   generateRoomCode,
   normalizeRoomCode,
@@ -186,6 +187,27 @@ test("snapshots round-trip cleanly into ClientWorldState", () => {
   assert.equal(client.foods.length, 0);
 });
 
+test("respawn restores a dead player and ignores steering after death", () => {
+  const engine = new ArenaEngine({ botCount: 0, foodCount: 0, prismFoodCount: 0, virusCount: 0, random: seededRandom(12) });
+  const player = engine.addPlayer({ id: "p1", name: "Ashar", skin: "cyan", startMass: 80 });
+  engine.setInput("p1", 1, 0);
+  player.alive = false;
+  player.cells = [];
+  engine.setInput("p1", 0, 1);
+  assert.deepEqual(player.input, { dx: 1, dy: 0 });
+
+  const revived = engine.respawnPlayer("p1", { name: "  Rematch  ", skin: "mint" });
+  assert.equal(revived.alive, true);
+  assert.equal(revived.name, "Rematch");
+  assert.equal(revived.skin, "mint");
+  assert.equal(revived.cells.length, 1);
+  assert.equal(revived.cells[0].mass, START_MASS);
+  assert.deepEqual(revived.input, { dx: 0, dy: 0 });
+  assert.equal(revived.stats.kills, 0);
+  engine.setInput("p1", 0, 1);
+  assert.deepEqual(revived.input, { dx: 0, dy: 1 });
+});
+
 test("bestRank tracks players ranked below eighth", () => {
   const engine = new ArenaEngine({ botCount: 10, foodCount: 0, prismFoodCount: 0, virusCount: 0, random: seededRandom(11) });
   const tail = engine.addPlayer({ id: "tail", name: "Tail", skin: "cyan", startMass: 10 });
@@ -204,4 +226,168 @@ test("room code and shareable link helpers normalize and round-trip", () => {
   assert.equal(url, "https://ai.asharfarooq.xyz/p/blob-arena/?room=K7M9P2");
   assert.equal(parseRoomFromSearch(new URL(url).search), "K7M9P2");
   assert.equal(parseRoomFromSearch(""), null);
+});
+
+async function waitFor(predicate, label, timeoutMs = 800) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    if (predicate()) return;
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  throw new Error(`timed out waiting for ${label}`);
+}
+
+async function withRooms(run) {
+  const rooms = [];
+  const make = (callbacks = {}) => {
+    const net = new RoomNetwork(callbacks);
+    rooms.push(net);
+    return net;
+  };
+  try {
+    await run(make);
+  } finally {
+    for (const net of rooms) net.close();
+  }
+}
+
+function roomCode() {
+  return generateRoomCode();
+}
+
+test("same-browser guests join the host, receive snapshots, and send input", async () => {
+  await withRooms(async (make) => {
+    const joins = [];
+    const inputs = [];
+    const snaps = [];
+    const code = roomCode();
+    const host = make({
+      onGuestJoin: (id, profile) => joins.push({ id, profile }),
+      onGuestInput: (id, dx, dy) => inputs.push({ id, dx, dy }),
+    });
+    host.localId = "p_host01";
+    host.hostRoom(code);
+
+    const guest = make({ onSnapshot: (snap) => snaps.push(snap) });
+    guest.localId = "p_guest01";
+    guest.joinRoom(code, { name: "Guest", skin: "mint" });
+
+    await waitFor(() => guest.status === "connected" && joins.length === 1, "guest welcome");
+    assert.equal(guest.mode, "guest");
+    assert.equal(guest._via, "bc");
+    assert.equal(guest._hostId, "p_host01");
+    assert.deepEqual(joins[0], { id: "bc_p_guest01", profile: { name: "Guest", skin: "mint" } });
+    assert.equal(host.humanCount, 2);
+
+    host.broadcastSnapshot({ t: 4, p: [] });
+    await waitFor(() => snaps.length === 1, "guest snapshot");
+    assert.deepEqual(snaps[0], { t: 4, p: [] });
+
+    guest.sendToHost({ t: "in", dx: 0.25, dy: -0.5 });
+    await waitFor(() => inputs.length === 1, "guest input");
+    assert.deepEqual(inputs[0], { id: "bc_p_guest01", dx: 0.25, dy: -0.5 });
+  });
+});
+
+test("invalid room codes leave the player in solo mode", () => {
+  const net = new RoomNetwork();
+  net.joinRoom("x");
+  assert.equal(net.mode, "solo");
+  assert.equal(net.status, "solo");
+  net.close();
+});
+
+test("same-browser host election keeps the smaller peer id as host", async () => {
+  await withRooms(async (make) => {
+    const code = roomCode();
+    const first = make();
+    const second = make();
+    first.localId = "p_aaaaaa";
+    second.localId = "p_bbbbbb";
+    first.hostRoom(code);
+    second.hostRoom(code);
+
+    await waitFor(() => second.mode === "guest" && second.status === "connected", "losing host demoted");
+    assert.equal(first.mode, "host");
+    assert.equal(second._hostId, "p_aaaaaa");
+    assert.equal(second._via, "bc");
+  });
+});
+
+test("guests rejoin a winning host and ignore snapshots from the previous host", async () => {
+  await withRooms(async (make) => {
+    const snaps = [];
+    const welcomes = [];
+    const code = roomCode();
+    const original = make();
+    original.localId = "p_zzzzzz";
+    original.hostRoom(code);
+
+    const guest = make({
+      onWelcome: (msg) => welcomes.push(msg.from),
+      onSnapshot: (snap) => snaps.push(snap),
+    });
+    guest.localId = "p_guest99";
+    guest.joinRoom(code, { name: "Guest", skin: "cyan" });
+    await waitFor(() => guest._hostId === "p_zzzzzz", "original host welcome");
+
+    const winner = make();
+    winner.localId = "p_aaaaaa";
+    winner.hostRoom(code);
+    await waitFor(() => guest._hostId === "p_aaaaaa" && welcomes.includes("p_aaaaaa"), "guest rejoined winning host");
+    assert.equal(original.mode, "guest");
+    assert.equal(winner.mode, "host");
+
+    winner.broadcastSnapshot({ from: "winner" });
+    original.broadcastSnapshot({ from: "loser" });
+    await waitFor(() => snaps.length === 1, "winning host snapshot");
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    assert.deepEqual(snaps, [{ from: "winner" }]);
+  });
+});
+
+test("directed rejoin messages are ignored by the previous host", async () => {
+  await withRooms(async (make) => {
+    const joins = [];
+    const code = roomCode();
+    const previous = make({ onGuestJoin: (id) => joins.push(["previous", id]) });
+    const winner = make({ onGuestJoin: (id) => joins.push(["winner", id]) });
+    previous.localId = "p_oldold";
+    winner.localId = "p_newnew";
+    previous.hostRoom(code);
+    winner.hostRoom(code);
+    await waitFor(() => previous.mode === "guest" && winner.mode === "host", "election settled");
+    joins.length = 0;
+
+    const channel = new BroadcastChannel(peerIdForRoom(code));
+    try {
+      channel.postMessage({ t: "join", to: "p_newnew", from: "p_guestxx", name: "G", skin: "cyan" });
+      await waitFor(() => joins.length === 1, "directed join delivered");
+      await new Promise((resolve) => setTimeout(resolve, 30));
+      assert.deepEqual(joins, [["winner", "bc_p_guestxx"]]);
+      assert.equal(previous._guests.size, 0);
+      assert.ok(winner._guests.has("bc_p_guestxx"));
+    } finally {
+      channel.close();
+    }
+  });
+});
+
+test("guests are told when the same-browser host leaves", async () => {
+  await withRooms(async (make) => {
+    const lost = [];
+    const code = roomCode();
+    const host = make();
+    host.localId = "p_hostlv";
+    host.hostRoom(code);
+
+    const guest = make({ onHostLost: (room) => lost.push(room) });
+    guest.localId = "p_guestlv";
+    guest.joinRoom(code, { name: "Guest", skin: "cyan" });
+    await waitFor(() => guest.status === "connected", "guest connected");
+
+    host.close();
+    await waitFor(() => lost.length === 1, "host-leave notice");
+    assert.deepEqual(lost, [code]);
+  });
 });
