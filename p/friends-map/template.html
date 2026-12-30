@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where my friends are</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="An anonymous map of the cities my friends call home. Counts only, no names.">
+<style>
+:root { color-scheme: light dark; --bg:#edf1ec; --card:#fbfcfb; --ink:#16211b; --soft:#56665c; --edge:#c9d4c8; --land:#d5dfd4; --line:#edf1ec; --dot:#0e6e5c; --track:#e0e8df; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f1512; --card:#171f1a; --ink:#e9f0ea; --soft:#9db3a4; --edge:#2c3d32; --land:#26332b; --line:#0f1512; --dot:#35b493; --track:#1e2a22; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, sans-serif; }
+main { width: min(1040px, 100% - 32px); margin: 0 auto; padding: 40px 0 96px; }
+h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 12px; }
+h2 { font-size: 21px; margin: 44px 0 12px; }
+p { max-width: 66ch; margin: 0 0 10px; }
+.soft, footer { color: var(--soft); }
+.map { display: block; width: 100%; height: auto; margin-top: 20px; }
+.land { fill: var(--land); }
+.line { fill: none; stroke: var(--line); stroke-width: 1; stroke-linejoin: round; }
+.city { fill: var(--dot); fill-opacity: .72; stroke: var(--bg); stroke-width: 1.2; }
+.state { fill: var(--bg); fill-opacity: .55; stroke: var(--dot); stroke-width: 1.4; stroke-dasharray: 3 2.5; }
+.leader { stroke: var(--ink); stroke-width: 1.2; }
+.state.solid { fill-opacity: 1; }
+svg text { fill: var(--ink); font-size: 14px; font-weight: 600; paint-order: stroke; stroke: var(--land); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+svg tspan { font-weight: 800; }
+svg .count { font-size: 10.5px; text-anchor: middle; stroke: none; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--soft); list-style: none; padding: 0; margin: 10px 0 0; }
+.key svg { width: 16px; height: 16px; vertical-align: -3px; margin-right: 7px; }
+.closeups { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+figure { margin: 0; background: var(--card); border: 1px solid var(--edge); border-radius: 12px; overflow: hidden; }
+figure svg { display: block; width: 100%; height: auto; background: var(--bg); }
+figcaption { padding: 10px 14px; font-weight: 600; display: flex; justify-content: space-between; border-top: 1px solid var(--edge); }
+.bars, .abroad { list-style: none; margin: 0; padding: 0; }
+.bars li { display: grid; grid-template-columns: minmax(130px, 270px) 1fr 40px; gap: 14px; align-items: center; padding: 5px 0; }
+.bars i { height: 12px; border-radius: 3px; background: linear-gradient(var(--dot), var(--dot)) 0 / var(--w) 100% no-repeat var(--track); }
+.bars b, td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.abroad { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.abroad b { font-size: 24px; margin-right: 4px; }
+table { display: block; columns: 300px; column-gap: 40px; font-size: 15px; }
+tbody { display: table; width: 100%; border-collapse: collapse; break-inside: avoid; margin-bottom: 22px; }
+th { text-align: left; padding: 0 0 6px; border-bottom: 2px solid var(--dot); }
+td { padding: 6px 0; border-bottom: 1px solid var(--edge); }
+footer { font-size: 14px; margin-top: 36px; }
+.home-link { position: fixed; right: 16px; bottom: 16px; z-index: 9999; padding: 8px 14px; border-radius: 999px; background: #15192B; color: #fff; font: 600 14px/1 system-ui, sans-serif; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+@media (max-width: 640px) {
+  .map text { font-size: 27px; stroke-width: 6px; }
+  .map .minor, .map .count { display: none; }
+  .bars li { grid-template-columns: 1fr 34%  34px; font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Where my friends are</h1>
+<p>{{LOCATED}} of my Facebook friends list a home city. They named {{CITIES}} different ones, and more than half of these friends live in New England or around New York.</p>
+<p class="soft">Counts only, no names. Any place with fewer than 3 friends is folded into a larger group.</p>
+{{COUNTRY}}
+<ul class="key">
+<li><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="city" cx="8" cy="8" r="7"/></svg>City or metro area, sized by friends</li>
+<li><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="state" cx="8" cy="8" r="7"/></svg>Elsewhere in that state, not an exact spot</li>
+</ul>
+<h2>Up close</h2>
+<div class="closeups">
+{{CLOSEUPS}}
+</div>
+<h2>Outside the US</h2>
+<ul class="abroad">
+{{ABROAD}}
+</ul>
+<h2>By region</h2>
+<ul class="bars">
+{{BARS}}
+</ul>
+<h2>City by city</h2>
+<table>
+{{TABLE}}
+</table>
+<footer>
+<p>Snapshot from {{SNAPSHOT}}. It covers the {{SHARE}} of visible friends who list a city, and some of those will be out of date. “Other places” are in the lists but not on the map. {{UNPLACED}} friends are left out of the map and lists because their location could mean Washington, DC or Washington state. Map outlines: US Census Bureau.</p>
+</footer>
+</main>
+<a class="home-link" href="/">More things I made with AI</a>
+<!-- Feedback widget (github.com/farooqashar/feedback-relay) -->
+<script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · Where my friends are" data-bottom="58" defer></script>
+</body>
+</html>

@@ -121,6 +121,10 @@ GitHub pauses scheduled workflows in a public repo after 60 days without activit
 
 `/p/open-source/` reads `p/open-source/contributions.json`. To add new pull requests, run `node p/open-source/update.mjs`, write the text for any new project it lists, and commit.
 
+## Friends map
+
+`/p/friends-map/` is built from `p/friends-map/data.json` and `template.html` by `p/friends-map/build.mjs`; the steps are at the top of that script. The page is public, so keep every count in `data.json` at 3 or more. The page's test checks this.
+
 ## Control panel
 
 `/p/control-panel/` loads pull requests from GitHub's public search API in the visitor's browser and site checks from the `status-data` branch. Its buttons only change the page. If GitHub doesn't answer, it shows `p/control-panel/snapshot.json`; refresh that with `node p/control-panel/update.mjs`.

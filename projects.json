@@ -1880,6 +1880,23 @@
     "notes": "Each extension is installed separately. In Chrome, download and unzip the extension's Chrome ZIP from GitHub Releases, turn on Developer mode at chrome://extensions, then choose Load unpacked and select the folder containing manifest.json."
   },
   {
+    "id": "friends-map",
+    "title": "Where My Friends Are",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-30T05:00:08.000Z",
+    "summary": "An anonymous map of the cities my friends call home, with close-ups of Boston, New York and the Bay Area.",
+    "builtWith": [
+      "Claude",
+      "D3",
+      "US Census maps"
+    ],
+    "url": "/p/friends-map/",
+    "color": "#0E6E5C",
+    "glyph": "◌",
+    "notes": "It started as a list of the home cities my Facebook friends show, reduced to counts with no names. Claude turned that into the map. Any place with fewer than 3 friends is folded into a larger group before it reaches the page, and a test keeps it that way. The maps are drawn once ahead of time, so the page loads no map library."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
