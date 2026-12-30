@@ -1,7 +1,39 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-30",
   "skipped": 4,
   "projects": [
+    {
+      "repo": "RodillasJavier/Issho",
+      "group": "open-source",
+      "what": "A community site for tracking and reviewing anime, built by Javier Rodillas.",
+      "did": "Added a GitHub link to the site footer, rewrote the README setup steps so the app runs locally, added the MIT license file and closed out a resolved issue in the docs.",
+      "pulls": [
+        {
+          "number": 97,
+          "title": "docs: add the MIT LICENSE file",
+          "state": "merged",
+          "date": "2026-12-29"
+        },
+        {
+          "number": 96,
+          "title": "Docs: Mark franchise component duplication as resolved",
+          "state": "merged",
+          "date": "2026-12-29"
+        },
+        {
+          "number": 95,
+          "title": "Docs: Fix README setup steps",
+          "state": "merged",
+          "date": "2026-12-29"
+        },
+        {
+          "number": 94,
+          "title": "Feat: Add a GitHub link to the site footer",
+          "state": "merged",
+          "date": "2026-12-29"
+        }
+      ]
+    },
     {
       "repo": "santai-inc/santai-cli",
       "group": "open-source",
@@ -143,38 +175,6 @@
           "title": "Added Migration File for Providing Initial PronounSeries and Gender Data",
           "state": "merged",
           "date": "2021-07-01"
-        }
-      ]
-    },
-    {
-      "repo": "RodillasJavier/Issho",
-      "group": "open-source",
-      "what": "A community site for tracking and reviewing anime, built by Javier Rodillas.",
-      "did": "A GitHub link in the site footer, corrected setup steps in the README, a tidy-up of the docs, and the missing license file.",
-      "pulls": [
-        {
-          "number": 97,
-          "title": "docs: add the MIT LICENSE file",
-          "state": "open",
-          "date": "2026-12-25"
-        },
-        {
-          "number": 96,
-          "title": "Docs: Mark franchise component duplication as resolved",
-          "state": "open",
-          "date": "2026-12-25"
-        },
-        {
-          "number": 95,
-          "title": "Docs: Fix README setup steps",
-          "state": "open",
-          "date": "2026-12-25"
-        },
-        {
-          "number": 94,
-          "title": "Feat: Add a GitHub link to the site footer",
-          "state": "open",
-          "date": "2026-12-24"
         }
       ]
     }
