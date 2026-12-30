@@ -1828,6 +1828,58 @@
     "notes": "I asked Devin to explore how the same personal site content could work in very different formats. The lab is one static React app, with a separate link for each design so they can be shared and compared."
   },
   {
+    "id": "ai-wordle",
+    "title": "AI Wordle",
+    "kind": "App",
+    "year": 2026,
+    "addedAt": "2026-12-30T01:32:37.000Z",
+    "summary": "An offline Android word game: guess a five-letter AI or tech term in six tries. Play the daily puzzle to build a streak, or practice without affecting your stats.",
+    "builtWith": [
+      "Kotlin",
+      "Jetpack Compose"
+    ],
+    "url": "https://github.com/farooqashar/ai-wordle-android#install-on-your-android-phone",
+    "repo": "https://github.com/farooqashar/ai-wordle-android",
+    "color": "#2F7D4A",
+    "glyph": "W",
+    "notes": "Each completed round unlocks a plain-English definition in the offline glossary. To install on Android 8 or later, download the APK from the latest GitHub release and open it on your phone. The install guide links to the release and explains how to allow the install if Android prompts you."
+  },
+  {
+    "id": "qibla-direction",
+    "title": "Qibla Direction",
+    "kind": "App",
+    "year": 2026,
+    "addedAt": "2026-12-30T01:32:37.000Z",
+    "summary": "An offline iPhone compass that points toward the Kaaba and gives a haptic tap within 3° of alignment. It also includes prayer times, a city picker, and a Home Screen widget.",
+    "builtWith": [
+      "SwiftUI",
+      "Core Location",
+      "WidgetKit"
+    ],
+    "url": "https://github.com/farooqashar/qibla-ios#install-on-your-iphone-via-xcode-no-app-store-needed",
+    "repo": "https://github.com/farooqashar/qibla-ios",
+    "color": "#20746C",
+    "glyph": "Q",
+    "notes": "The app calculates the bearing and prayer times on-device using your location or a city you pick. To install on an iPhone running iOS 17 or later, open Qibla.xcodeproj on a Mac with Xcode 16 or later, configure signing for the app and widget with your Personal Team, then build and run on your iPhone."
+  },
+  {
+    "id": "browser-extensions",
+    "title": "Browser Extensions",
+    "kind": "Tool",
+    "year": 2026,
+    "addedAt": "2026-12-30T01:32:37.000Z",
+    "summary": "Seven local-only extensions for Chrome and Firefox, including tools to remove link trackers, save tab sessions, and copy text from screenshots. No accounts, servers, or telemetry.",
+    "builtWith": [
+      "WXT",
+      "Manifest V3"
+    ],
+    "url": "https://github.com/farooqashar/browser-extensions#quick-install-chrome--load-unpacked",
+    "repo": "https://github.com/farooqashar/browser-extensions",
+    "color": "#5750AC",
+    "glyph": "E",
+    "notes": "Each extension is installed separately. In Chrome, download and unzip the extension's Chrome ZIP from GitHub Releases, turn on Developer mode at chrome://extensions, then choose Load unpacked and select the folder containing manifest.json."
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
