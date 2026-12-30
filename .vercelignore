@@ -5,6 +5,8 @@ p/README.md
 p/*/test*.mjs
 p/long-island-guesser/build-map.py
 p/nyc-neighborhood-guesser/build-neighborhoods.mjs
+p/friends-map/build.mjs
+p/friends-map/template.html
 p/open-source/update.mjs
 p/control-panel/update.mjs
 p/status/check.mjs

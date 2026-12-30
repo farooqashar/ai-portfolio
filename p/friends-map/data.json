@@ -1,0 +1,66 @@
+{
+  "snapshot": "December 29, 2026",
+  "located": 529,
+  "namedCities": 112,
+  "locatedShare": "59%",
+  "unplaced": 4,
+  "regions": [
+    { "name": "New England", "rows": [
+      { "name": "Cambridge, MA", "n": 116, "at": [-71.1097, 42.3736] },
+      { "name": "Boston, MA", "n": 31, "at": [-71.0589, 42.3401] },
+      { "name": "Elsewhere in Massachusetts", "n": 10, "state": "Massachusetts" },
+      { "name": "Other places", "n": 12 }
+    ] },
+    { "name": "New York metro & Long Island", "rows": [
+      { "name": "New York, NY", "n": 45, "at": [-73.9857, 40.7580] },
+      { "name": "Huntington, NY", "n": 10, "at": [-73.4257, 40.8682] },
+      { "name": "Elsewhere in New Jersey", "n": 10, "state": "New Jersey" },
+      { "name": "Huntington Station, NY", "n": 9, "at": [-73.4115, 40.8534] },
+      { "name": "Elsewhere in New York state", "n": 9, "state": "New York" },
+      { "name": "Brooklyn, NY", "n": 4, "at": [-73.9442, 40.6501] },
+      { "name": "Melville, NY", "n": 4, "at": [-73.4151, 40.7934] },
+      { "name": "Jersey City, NJ", "n": 3, "at": [-74.0776, 40.7282] },
+      { "name": "Other places", "n": 18 }
+    ] },
+    { "name": "West Coast", "rows": [
+      { "name": "Elsewhere in California", "n": 18, "state": "California" },
+      { "name": "San Francisco, CA", "n": 10, "at": [-122.4194, 37.7749] },
+      { "name": "Los Angeles, CA", "n": 7, "at": [-118.2437, 34.0522] },
+      { "name": "Seattle, WA", "n": 7, "at": [-122.3321, 47.6062] },
+      { "name": "Palo Alto, CA", "n": 6, "at": [-122.1430, 37.4419] },
+      { "name": "Mountain View, CA", "n": 5, "at": [-122.0838, 37.3861] },
+      { "name": "San Diego, CA", "n": 5, "at": [-117.1611, 32.7157] },
+      { "name": "San Jose, CA", "n": 5, "at": [-121.8863, 37.3382] },
+      { "name": "Other places", "n": 38 }
+    ] },
+    { "name": "Mid-Atlantic & South", "rows": [
+      { "name": "Elsewhere in Florida", "n": 8, "state": "Florida" },
+      { "name": "Elsewhere in Maryland", "n": 8, "state": "Maryland" },
+      { "name": "Elsewhere in Virginia", "n": 8, "state": "Virginia" },
+      { "name": "Philadelphia, PA", "n": 5, "at": [-75.1652, 39.9526] },
+      { "name": "Miami, FL", "n": 4, "at": [-80.1918, 25.7617] },
+      { "name": "Other places", "n": 17 }
+    ] },
+    { "name": "Midwest", "rows": [
+      { "name": "Chicago, IL", "n": 8, "at": [-87.6298, 41.8781] },
+      { "name": "Elsewhere in Michigan", "n": 8, "state": "Michigan" },
+      { "name": "Other places", "n": 14 }
+    ] },
+    { "name": "Texas & Plains", "rows": [
+      { "name": "Houston, TX", "n": 7, "at": [-95.3698, 29.7604] },
+      { "name": "Austin, TX", "n": 5, "at": [-97.7431, 30.2672] },
+      { "name": "Katy, TX", "n": 4, "at": [-95.8244, 29.7858] },
+      { "name": "Elsewhere in Texas", "n": 3, "state": "Texas" },
+      { "name": "Other places", "n": 11 }
+    ] },
+    { "name": "Mountain West", "rows": [
+      { "name": "Elsewhere in Arizona", "n": 4, "state": "Arizona" },
+      { "name": "Phoenix, AZ", "n": 3, "at": [-112.0740, 33.4484] },
+      { "name": "Other places", "n": 5 }
+    ] },
+    { "name": "Europe", "abroad": true, "rows": [{ "name": "All places", "n": 6 }] },
+    { "name": "Canada, Latin America & Caribbean", "abroad": true, "rows": [{ "name": "All places", "n": 6 }] },
+    { "name": "Asia-Pacific", "abroad": true, "rows": [{ "name": "All places", "n": 5 }] },
+    { "name": "Middle East & South Asia", "abroad": true, "rows": [{ "name": "All places", "n": 4 }] }
+  ]
+}
