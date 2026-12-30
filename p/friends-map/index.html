@@ -21,9 +21,11 @@ p { max-width: 66ch; margin: 0 0 10px; }
 .line { fill: none; stroke: var(--line); stroke-width: 1; stroke-linejoin: round; }
 .city { fill: var(--dot); fill-opacity: .72; stroke: var(--bg); stroke-width: 1.2; }
 .state { fill: var(--bg); fill-opacity: .55; stroke: var(--dot); stroke-width: 1.4; stroke-dasharray: 3 2.5; }
+.leader { stroke: var(--ink); stroke-width: 1.2; }
+.state.solid { fill-opacity: 1; }
 svg text { fill: var(--ink); font-size: 14px; font-weight: 600; paint-order: stroke; stroke: var(--land); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
 svg tspan { font-weight: 800; }
-svg .count { font-size: 11px; text-anchor: middle; stroke: none; }
+svg .count { font-size: 10.5px; text-anchor: middle; stroke: none; }
 .key { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--soft); list-style: none; padding: 0; margin: 10px 0 0; }
 .key svg { width: 16px; height: 16px; vertical-align: -3px; margin-right: 7px; }
 .closeups { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
@@ -69,8 +71,8 @@ footer { font-size: 14px; margin-top: 36px; }
 <circle class="city" cx="845.8" cy="233.4" r="7.6"><title>Philadelphia: 5</title></circle>
 <circle class="city" cx="816.9" cy="540.8" r="6.8"><title>Miami: 4</title></circle>
 <circle class="city" cx="243.6" cy="382.5" r="5.9"><title>Phoenix: 3</title></circle>
-<circle class="state" cx="839.4" cy="176.2" r="10.8"><title>Elsewhere in Massachusetts: 10</title></circle><text class="count" x="839.4" y="180.2">10</text>
-<circle class="state" cx="879.4" cy="247.1" r="10.8"><title>Elsewhere in New Jersey: 10</title></circle><text class="count" x="879.4" y="251.1">10</text>
+<path class="leader" d="M885.4,174.2L953.4,186.2"/><circle class="state solid" cx="953.4" cy="186.2" r="16.0"><title>Elsewhere in Massachusetts: 10</title></circle><text class="count" x="953.4" y="190.2">MA 10</text>
+<path class="leader" d="M852.4,227.1L882.4,253.1"/><circle class="state solid" cx="882.4" cy="253.1" r="16.0"><title>Elsewhere in New Jersey: 10</title></circle><text class="count" x="882.4" y="257.1">NJ 10</text>
 <circle class="state" cx="813.1" cy="167.6" r="10.2"><title>Elsewhere in New York state: 9</title></circle><text class="count" x="813.1" y="171.6">9</text>
 <circle class="state" cx="144.1" cy="302.2" r="14.4"><title>Elsewhere in California: 18</title></circle><text class="count" x="144.1" y="306.2">18</text>
 <circle class="state" cx="772.3" cy="485.1" r="9.6"><title>Elsewhere in Florida: 8</title></circle><text class="count" x="772.3" y="489.1">8</text>
@@ -80,7 +82,7 @@ footer { font-size: 14px; margin-top: 36px; }
 <circle class="state" cx="438.7" cy="432.2" r="9.0"><title>Elsewhere in Texas: 3</title></circle><text class="count" x="438.7" y="436.2">3</text>
 <circle class="state" cx="277.5" cy="342.5" r="9.0"><title>Elsewhere in Arizona: 4</title></circle><text class="count" x="277.5" y="346.5">4</text>
 <text class="major" x="849.0" y="139.3" text-anchor="end">Boston &amp; Cambridge <tspan>147</tspan></text>
-<text class="major" x="1002.6" y="269.8" text-anchor="end">New York area <tspan>75</tspan></text>
+<text class="major" x="1017.6" y="235.8" text-anchor="end">New York area <tspan>75</tspan></text>
 <text class="major" x="119.0" y="251.5" text-anchor="start">Bay Area <tspan>26</tspan></text>
 <text class="major" x="543.7" y="487.6" text-anchor="start">Houston area <tspan>11</tspan></text>
 <text class="major" x="633.8" y="228.3" text-anchor="end">Chicago <tspan>8</tspan></text>

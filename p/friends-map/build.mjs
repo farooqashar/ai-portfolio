@@ -42,7 +42,7 @@ const radius = (n) => 3.4 * Math.sqrt(n);
 
 const metros = [
   { label: "Boston & Cambridge", of: ["Cambridge, MA", "Boston, MA"], side: "end", dx: -46, dy: -30, major: true },
-  { label: "New York area", of: ["New York, NY", "Huntington, NY", "Huntington Station, NY", "Brooklyn, NY", "Melville, NY", "Jersey City, NJ"], side: "end", dx: 140, dy: 58, major: true },
+  { label: "New York area", of: ["New York, NY", "Huntington, NY", "Huntington Station, NY", "Brooklyn, NY", "Melville, NY", "Jersey City, NJ"], side: "end", dx: 155, dy: 24, major: true },
   { label: "Bay Area", of: ["San Francisco, CA", "Palo Alto, CA", "Mountain View, CA", "San Jose, CA"], side: "start", dx: 22, dy: -10, major: true },
   { label: "Houston area", of: ["Houston, TX", "Katy, TX"], side: "start", dx: 16, dy: 5, major: true },
   { label: "Los Angeles", of: ["Los Angeles, CA"], side: "start", dx: 14, dy: 3, major: true },
@@ -61,12 +61,17 @@ const bubble = (x, y, r, title, cls = "city") => `<circle class="${cls}" cx="${f
 const label = (x, y, m, name, n) => `<text class="${m.major ? "major" : "minor"}" x="${f1(x + m.dx)}" y="${f1(y + m.dy)}" text-anchor="${m.side}">${esc(name)} <tspan>${n}</tspan></text>`;
 
 // State-level counts sit near the middle of the state, never on a real place.
-const nudge = { "New York": [-14, -6], Massachusetts: [-46, 2], "New Jersey": [27, 20], Michigan: [16, 34], Florida: [6, -4], California: [6, 22], Maryland: [-2, -4], Texas: [-22, -14], Arizona: [24, -24], Virginia: [6, 4] };
+const nudge = { "New York": [-14, -6], Massachusetts: [68, 12], "New Jersey": [30, 26], Michigan: [16, 34], Florida: [6, -4], California: [6, 22], Maryland: [-2, -4], Texas: [-22, -14], Arizona: [24, -24], Virginia: [6, 4] };
+// These two sit outside their state to stay clear of the big bubbles, so they get a line and a name.
+const leaders = { Massachusetts: "MA", "New Jersey": "NJ" };
 const stateMarks = rows.filter((r) => r.state).map((r) => {
   const [cx, cy] = geo.centroid(states.features.find((s) => s.properties.name === r.state));
   const [dx, dy] = nudge[r.state] ?? [0, 0];
   const x = cx + dx, y = cy + dy;
-  return bubble(x, y, Math.max(radius(r.n), 9), `${r.name}: ${r.n}`, "state") + `<text class="count" x="${f1(x)}" y="${f1(y + 4)}">${r.n}</text>`;
+  const abbr = leaders[r.state];
+  return (abbr ? `<path class="leader" d="M${f1(cx)},${f1(cy)}L${f1(x)},${f1(y)}"/>` : "") +
+    bubble(x, y, abbr ? 16 : Math.max(radius(r.n), 9), `${r.name}: ${r.n}`, abbr ? "state solid" : "state") +
+    `<text class="count" x="${f1(x)}" y="${f1(y + 4)}">${abbr ? abbr + " " : ""}${r.n}</text>`;
 }).join("\n");
 
 const metroMarks = metros.map((m) => {

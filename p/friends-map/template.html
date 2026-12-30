@@ -21,9 +21,11 @@ p { max-width: 66ch; margin: 0 0 10px; }
 .line { fill: none; stroke: var(--line); stroke-width: 1; stroke-linejoin: round; }
 .city { fill: var(--dot); fill-opacity: .72; stroke: var(--bg); stroke-width: 1.2; }
 .state { fill: var(--bg); fill-opacity: .55; stroke: var(--dot); stroke-width: 1.4; stroke-dasharray: 3 2.5; }
+.leader { stroke: var(--ink); stroke-width: 1.2; }
+.state.solid { fill-opacity: 1; }
 svg text { fill: var(--ink); font-size: 14px; font-weight: 600; paint-order: stroke; stroke: var(--land); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
 svg tspan { font-weight: 800; }
-svg .count { font-size: 11px; text-anchor: middle; stroke: none; }
+svg .count { font-size: 10.5px; text-anchor: middle; stroke: none; }
 .key { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--soft); list-style: none; padding: 0; margin: 10px 0 0; }
 .key svg { width: 16px; height: 16px; vertical-align: -3px; margin-right: 7px; }
 .closeups { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
