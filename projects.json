@@ -242,6 +242,26 @@
     "notes": "Claude works on the vault on my Mac using a fixed set of topic folders and a shared tag vocabulary. Moves never overwrite anything, duplicates are only flagged, and every run leaves a dated log in the vault."
   },
   {
+    "id": "agent-reliability",
+    "title": "Agent Reliability",
+    "kind": "Tool",
+    "year": 2026,
+    "addedAt": "2026-12-30T21:41:43.218Z",
+    "summary": "A leaderboard of how often AI coding agents solve the same task every time, not just once. It covers three Claude models, 20 tasks and five tries each.",
+    "builtWith": [
+      "Claude",
+      "Harbor",
+      "Terminal-Bench",
+      "Docker Sandboxes",
+      "GitHub Actions"
+    ],
+    "url": "https://farooqashar.github.io/agent-reliability/",
+    "repo": "https://github.com/farooqashar/agent-reliability",
+    "color": "#B4531A",
+    "glyph": "✓",
+    "notes": "Every attempt starts in a fresh Docker cloud sandbox, and the benchmark's own tests decide whether it passed. Claude wrote the run scripts, the scoring and the page; I set the goal, approved the budget and started the runs. The best model solved 17 of the 20 tasks at least once but only 11 every time, a gap that a single try would hide."
+  },
+  {
     "id": "slack-backup",
     "title": "Slack backup to Drive",
     "kind": "Automation",
