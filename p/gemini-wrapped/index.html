@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Gemini year</title>
+<meta name="description" content="1,073 Gemini prompts from 2026, drawn as one dot each by day and hour.">
+<meta name="claude:search" content="A visual year in review of one person's Gemini chats in 2026. Every prompt is a dot placed by date and hour, with buttons to light up a topic, then charts of topics by month, trips planned, first-time cooking and busiest hours, and a note on how it was made. Bright egg-yolk yellow with blue and tomato. Similar to a Spotify Wrapped or a data story.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--y:#ffd02e;--ink:#1c1503;--mut:#5a4708;--dot:#b5850a;--blue:#1a3bd1;--red:#d92a16;--w:#fffdf6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--y);color:var(--ink);color-scheme:light;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(32px,5vw,68px) max(5vw,16px)}
+section>*,header>*,footer>*{max-width:1180px;margin-inline:auto}
+.w{background:var(--w)}
+h1,h2,h3,.n{font-family:Gabarito,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:800;max-width:1180px}
+h2{font-size:clamp(27px,3.6vw,38px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:12px auto 0}p.l{max-width:1180px}p.l span{display:block;max-width:66ch}
+header{padding-bottom:20px}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+button{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--y)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#sky{position:relative;margin-top:12px}#sky svg{display:block;width:100%}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--w);padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.35;width:max-content;max-width:220px;display:none}
+svg text{font:500 13px Figtree,sans-serif;fill:var(--mut)}
+.k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:0}
+.k .n{font-size:clamp(38px,6vw,68px);font-weight:800;display:block}
+.m{display:grid;grid-template-columns:minmax(118px,1.5fr) repeat(9,minmax(0,1fr));gap:2px 6px;align-items:end;margin-top:26px}
+.m b{font-weight:600;align-self:center}.m small{display:block;color:var(--mut);font-size:14px;font-weight:400}
+.m i{display:block;border-radius:4px 4px 0 0;background:var(--ink);min-height:0}
+.m div{height:92px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;text-align:center;border-bottom:1px solid #d8cfb0}
+.m .h{height:auto;border:0;color:var(--mut)}
+ol.s{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+ol.s li{border-top:6px solid var(--red);padding-top:12px}
+ol.s q{display:block;font:700 20px/1.2 Gabarito,sans-serif;margin:6px 0 8px;quotes:"“" "”"}
+.d{color:var(--mut);font-size:14px}.w .d{color:#6a5c33}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px)}
+.b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-top:14px}
+.b u{grid-column:1/-1;display:block;height:14px;border-radius:0 4px 4px 0;background:var(--ink);text-decoration:none;margin-bottom:4px}
+.b strong{font-weight:700}
+.v{display:flex;align-items:flex-end;gap:2px;height:170px;margin-top:20px;border-bottom:2px solid var(--ink)}
+.v i{flex:1;background:var(--dot);border-radius:4px 4px 0 0}.v i.x{background:var(--red)}
+.ax{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px}.ax.c span{flex:1;text-align:center}
+.q{columns:3 260px;column-gap:32px;margin-top:22px}
+.q p{font:700 21px/1.25 Gabarito,sans-serif;margin:0 0 20px;break-inside:avoid}
+.q span{display:block;font:400 14px/1.4 Figtree,sans-serif;color:#6a5c33;margin-top:3px}
+footer{font-size:15px}footer p{max-width:1180px}footer span{display:block;max-width:78ch}
+ol.h4{grid-template-columns:repeat(4,minmax(0,1fr))}ol.h4 li{border-color:var(--ink)}ol.h4 p{margin-top:8px}footer{padding-bottom:110px}
+@media(max-width:820px){ol.s{grid-template-columns:1fr}.two{grid-template-columns:minmax(0,1fr)}.k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.m{grid-template-columns:repeat(9,minmax(0,1fr));gap:2px 4px}.m b{grid-column:1/-1;margin-top:14px}.m .h.e{display:none}.m div{height:56px}}
+</style><link rel="icon" href="/favicon.svg">
+</head><body>
+<header>
+<h1>Summer went to planning trips. December went to doing things for the first time.</h1>
+<p class="l"><span>Each dot is one prompt I typed or spoke to Gemini in 2026, placed by day and by hour, New York time. Pick a topic to light it up.</span></p>
+<div id="chips"></div>
+<div id="sky"><svg id="s" role="img" aria-label="1,073 prompts by date and hour. Travel prompts cluster in July, and cooking and home prompts cluster in December."></svg><div id="tip"></div></div>
+</header>
+<section class="w"><div class="k">
+<div><span class="n">1,073</span>prompts, in 173 chats</div>
+<div><span class="n">107</span>days with at least one prompt</div>
+<div><span class="n">94</span>prompts with a photo attached, 81 of them in December</div>
+<div><span class="n">326k</span>words written back, from about 39k words sent</div>
+</div></section>
+<section><h2>What it was for, month by month</h2>
+<p class="l"><span>Prompts per topic. July was 161 travel prompts out of 191. In December, food and home made up 168 of 356.</span></p>
+<div class="m" id="m"></div></section>
+<section class="w"><h2>Never cooked in April, inventing lattes by December</h2>
+<ol class="s">
+<li><span class="d">April 22</span><q>Ok but I have never cooked before. What’s like the easiest thing to do</q><span class="d">Gemini gets the brief.</span></li>
+<li><span class="d">December 6</span><q>Okay, I'm trying to use an air fryer for the first time. How does this work?</q><span class="d">First test batch: four mozzarella sticks that turned out not to be mozzarella sticks.</span></li>
+<li><span class="d">December 13</span><q>How do I crack an egg? Do I hit it on the stove or the table?</q><span class="d">20 prompts, start to clean pan, for one fried-egg meal.</span></li>
+<li><span class="d">December 21</span><q>Just make like one simple latte or something.</q><span class="d">Honey, espresso, cold milk, French vanilla.</span></li>
+<li><span class="d">December 29</span><q>Another latte please try new things</q><span class="d">Followed two minutes later by “Too aggressive. Simpler for now”.</span></li>
+</ol></section>
+<section><div class="two">
+<div><h2>Trips it helped plan</h2><p>Prompts spent on each. Western Canada took the most, with 28 in one chat about Banff alone.</p><div class="b" id="tr"></div></div>
+<div><h2>Some chats ran long</h2><p>Half of all chats ended within 4 prompts. These went much further.</p><div class="b" id="lc"></div></div>
+</div></section>
+<section class="w"><div class="two">
+<div><h2>7 PM is question time</h2><p>425 prompts, 40% of the year, came between 7 and 11 PM.</p><div class="v" id="hr"></div><div class="ax"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span></div></div>
+<div><h2>Sunday asks the most</h2><p>220 prompts on Sundays, more than twice the 101 on Tuesdays.</p><div class="v" id="dw"></div><div class="ax c" id="dx"></div></div>
+</div></section>
+<section><div class="two">
+<div><h2>Short questions, plain words</h2><p>The typical prompt was 13 words. 415 of them were 10 words or fewer, and the most common first word was “what”.</p></div>
+<div><div class="b" id="wd" style="margin-top:0"></div></div>
+</div></section>
+<section class="w"><h2>A few prompts worth keeping</h2><div class="q" id="q"></div></section>
+<section><h2>How I made this</h2><ol class="s h4">
+<li><h3>Export</h3><p>I asked Google Takeout for my Gemini Apps activity as JSON. It holds each prompt, its time and the reply.</p></li>
+<li><h3>Read and sort</h3><p>Claude read the prompts and gave each chat a topic. Chats that covered several things were split by hand-picked ranges, not keywords.</p></li>
+<li><h3>Decide what stays private</h3><p>Personal subjects, names and account details came out before anything was drawn. The page's data is only a day, an hour and a topic code per prompt.</p></li>
+<li><h3>Draw</h3><p>Claude wrote the page as one HTML file with plain SVG and no chart library. I reviewed it and chose what to publish.</p></li></ol></section>
+<footer class="w"><h3>How this was counted</h3>
+<p><span>Source: a Google Takeout export of Gemini Apps activity, made December 30, 2026. The first 2026 entry in it is April 12, and there are only 7 prompts between August 2 and November 18, so this shows what the export holds and may not be everything I asked.</span></p>
+<p><span>Topics were assigned by reading the chats, so they are a judgement call. The totals also include 369 prompts on other, personal subjects that are not described here. Eleven runs of scheduled Gemini tasks are not counted as prompts. Hours are New York time even for days spent travelling. Words sent include pasted text. Quotes are exact, some shortened.</span></p></footer>
+<script>{
+const D={"dots":[[101,19,3],[101,19,3],[101,19,3],[101,19,3],[102,22,5],[102,22,5],[102,22,5],[102,23,5],[103,6,5],[103,16,5],[103,16,5],[104,13,5],[104,13,5],[104,16,4],[104,16,4],[105,7,5],[105,8,5],[105,8,5],[105,8,5],[105,8,5],[105,8,5],[105,8,2],[105,8,2],[105,8,2],[105,8,5],[110,18,3],[110,18,3],[110,18,3],[110,18,3],[110,18,3],[110,18,3],[110,18,3],[110,18,3],[111,21,4],[111,21,0],[111,22,0],[111,22,1],[111,22,1],[111,22,1],[111,22,0],[111,22,0],[111,22,4],[111,22,4],[111,22,4],[111,22,4],[111,22,4],[111,22,4],[111,22,4],[111,22,4],[111,22,4],[111,22,4],[111,22,4],[111,22,4],[111,22,4],[111,22,4],[111,23,4],[111,23,4],[111,23,4],[111,23,4],[111,23,4],[111,23,4],[111,23,5],[111,23,5],[111,23,4],[111,23,4],[111,23,4],[111,23,4],[111,23,4],[112,0,4],[112,0,4],[112,0,4],[113,21,2],[113,21,2],[113,21,2],[113,21,2],[113,21,2],[113,22,0],[113,22,0],[113,22,0],[113,22,0],[113,23,0],[114,13,2],[114,13,2],[114,13,2],[114,13,2],[114,13,2],[114,14,4],[114,14,0],[114,14,0],[114,14,4],[114,14,4],[114,15,4],[114,15,4],[114,15,4],[114,15,4],[114,15,4],[114,15,4],[114,15,4],[114,15,4],[115,13,5],[115,13,5],[115,17,4],[115,17,4],[115,17,4],[115,17,4],[115,17,4],[115,22,5],[115,22,5],[115,22,5],[115,22,5],[115,22,5],[115,22,5],[115,22,5],[116,20,1],[122,14,5],[122,14,5],[122,14,5],[122,16,0],[122,17,5],[122,17,5],[122,18,5],[122,19,5],[123,18,5],[123,19,5],[123,19,5],[123,19,5],[123,19,5],[123,20,5],[123,20,5],[124,18,3],[124,19,3],[124,19,3],[125,6,5],[125,6,5],[125,6,5],[125,6,5],[125,6,5],[125,6,5],[125,6,5],[125,7,5],[125,7,5],[125,8,5],[125,8,5],[125,23,2],[125,23,2],[125,23,2],[126,8,5],[126,8,5],[126,8,5],[128,15,3],[128,15,3],[128,15,3],[128,16,3],[128,16,3],[128,16,3],[128,16,3],[128,16,3],[128,22,5],[128,22,5],[128,22,5],[129,0,5],[129,0,5],[129,0,5],[129,19,3],[129,19,3],[129,19,3],[131,7,0],[131,7,0],[131,7,0],[131,7,0],[131,7,0],[131,16,3],[131,16,3],[131,16,3],[132,20,5],[133,11,3],[134,19,5],[134,19,5],[134,19,5],[134,19,5],[134,20,5],[134,20,5],[134,20,5],[134,20,5],[134,20,5],[134,20,5],[134,20,5],[134,20,5],[134,20,5],[134,20,5],[134,22,0],[134,22,0],[134,22,0],[134,22,0],[135,10,3],[135,15,1],[135,15,1],[135,15,1],[135,16,3],[135,16,3],[135,16,3],[135,16,3],[135,16,3],[137,5,5],[142,19,5],[142,19,5],[142,19,5],[142,19,5],[142,19,5],[142,21,5],[142,21,5],[142,21,5],[142,21,5],[142,21,5],[143,14,5],[143,14,5],[143,14,5],[143,14,5],[143,14,5],[143,18,5],[143,21,5],[143,21,5],[143,21,5],[143,21,5],[144,18,5],[144,18,5],[144,18,5],[144,18,5],[144,18,5],[144,19,5],[144,19,5],[144,19,5],[144,20,5],[145,6,5],[146,18,4],[146,19,4],[146,19,4],[146,21,5],[146,21,5],[149,7,2],[149,7,2],[149,8,2],[150,14,2],[151,7,3],[151,7,3],[151,7,3],[151,7,3],[151,7,3],[151,7,3],[151,7,3],[151,7,3],[151,7,3],[151,7,3],[151,7,3],[151,7,3],[151,7,3],[151,7,3],[151,7,3],[151,7,3],[151,7,3],[151,7,3],[151,8,3],[151,8,3],[151,8,3],[151,8,3],[151,8,3],[151,17,3],[151,20,3],[151,20,3],[151,20,3],[151,20,3],[151,22,3],[153,13,3],[153,21,2],[153,21,2],[153,21,2],[154,8,3],[154,8,3],[154,8,3],[154,8,3],[154,8,3],[154,8,3],[157,19,2],[158,19,2],[158,19,2],[160,11,3],[160,11,3],[160,11,3],[160,11,3],[160,13,3],[160,19,3],[160,19,3],[160,19,3],[160,23,2],[160,23,2],[161,6,5],[161,6,5],[161,7,5],[161,7,5],[161,7,5],[161,7,5],[161,7,5],[161,22,5],[161,22,5],[161,22,5],[161,22,5],[161,22,5],[161,22,5],[161,22,5],[161,22,5],[161,22,5],[162,12,5],[162,17,5],[162,17,5],[162,17,5],[162,17,5],[162,17,5],[164,14,5],[164,18,5],[164,18,5],[164,18,5],[164,18,5],[164,18,5],[164,18,2],[164,18,2],[164,21,2],[164,21,2],[165,6,5],[165,6,5],[165,6,5],[165,6,2],[165,6,2],[165,6,2],[165,20,2],[165,20,2],[165,20,2],[165,20,2],[169,18,5],[169,18,5],[170,18,2],[170,19,2],[170,19,2],[170,19,2],[170,19,2],[170,19,2],[170,19,2],[170,19,2],[170,19,2],[170,19,2],[170,19,2],[170,20,2],[170,20,2],[170,20,2],[170,20,2],[170,20,2],[170,20,2],[170,20,2],[170,23,0],[170,23,0],[170,23,0],[170,23,0],[170,23,0],[170,23,0],[172,6,5],[172,7,5],[172,7,5],[172,7,5],[172,7,5],[172,7,5],[172,17,5],[172,17,5],[172,17,5],[172,19,5],[172,19,5],[172,19,5],[172,19,3],[172,19,3],[172,19,3],[172,19,3],[172,19,3],[172,19,3],[172,19,3],[172,19,3],[172,20,5],[172,20,5],[172,20,5],[172,20,5],[172,20,5],[172,20,5],[172,20,5],[172,20,5],[172,20,5],[172,20,5],[172,20,5],[172,20,5],[172,20,5],[172,20,5],[172,20,5],[172,21,1],[174,19,0],[174,19,0],[174,19,0],[174,19,0],[174,19,0],[174,19,0],[174,19,0],[174,19,0],[174,19,0],[174,19,5],[174,19,5],[174,19,5],[174,21,5],[174,21,5],[175,18,5],[175,18,5],[175,18,1],[177,14,5],[177,14,5],[177,14,5],[177,14,5],[177,14,5],[178,19,5],[178,19,5],[178,19,5],[178,19,5],[178,19,5],[179,10,2],[180,6,0],[180,6,0],[180,6,0],[180,6,0],[180,6,0],[180,6,0],[180,6,0],[180,6,0],[180,6,0],[180,6,0],[180,20,0],[180,20,0],[180,20,0],[180,20,0],[180,20,0],[180,20,0],[180,20,0],[180,21,0],[180,21,0],[183,15,0],[183,15,0],[183,15,0],[183,16,0],[183,16,0],[183,16,0],[183,16,0],[185,12,5],[185,12,5],[186,6,0],[186,6,0],[186,19,0],[186,19,0],[186,19,0],[186,19,0],[186,19,0],[186,19,0],[186,20,0],[186,20,0],[186,20,0],[186,20,0],[186,20,0],[186,20,0],[186,21,0],[186,21,0],[186,21,0],[186,21,0],[186,21,0],[187,5,5],[187,5,5],[187,8,0],[189,11,0],[189,12,0],[189,12,0],[190,16,5],[190,16,5],[191,20,0],[191,20,0],[191,20,0],[192,3,0],[192,3,0],[192,3,0],[192,3,0],[192,3,0],[192,3,0],[192,3,0],[192,3,0],[192,4,0],[192,4,0],[192,4,0],[192,9,0],[192,9,0],[192,9,0],[192,10,0],[192,16,0],[192,16,0],[192,16,0],[195,17,2],[195,17,2],[195,17,2],[196,6,5],[196,6,5],[196,6,5],[196,6,5],[196,6,5],[196,6,5],[196,6,0],[196,6,0],[196,6,0],[196,6,0],[196,6,0],[196,6,0],[196,6,0],[196,6,0],[196,6,0],[196,13,5],[196,13,5],[196,13,5],[196,13,5],[196,13,5],[196,13,5],[196,13,5],[196,14,5],[196,22,0],[196,22,0],[196,22,0],[196,22,0],[196,23,0],[196,23,0],[197,7,3],[198,11,5],[198,11,5],[198,11,0],[198,11,0],[198,11,0],[198,12,0],[198,12,0],[198,12,0],[198,12,0],[198,12,0],[198,12,0],[198,12,0],[198,12,0],[198,12,0],[198,12,0],[198,12,0],[198,12,0],[198,12,0],[198,12,0],[198,12,0],[198,16,0],[200,6,0],[200,6,0],[200,6,0],[200,6,0],[200,20,0],[200,20,0],[200,20,0],[200,21,0],[200,21,0],[200,21,0],[200,21,0],[201,6,0],[201,6,0],[201,6,0],[201,6,0],[201,6,0],[201,6,0],[202,13,5],[202,13,5],[202,13,5],[202,17,0],[202,18,0],[202,18,0],[202,18,0],[203,13,0],[203,13,0],[203,13,0],[203,13,0],[203,13,0],[203,13,0],[203,13,0],[203,14,0],[203,14,0],[203,14,0],[203,20,0],[203,20,0],[203,20,4],[204,21,0],[204,21,0],[204,21,0],[204,21,0],[204,21,0],[204,21,0],[204,21,0],[204,21,0],[204,21,0],[204,21,0],[204,21,0],[206,21,0],[206,22,0],[207,12,0],[207,14,0],[208,3,0],[208,3,0],[208,6,0],[208,6,0],[208,7,0],[208,7,0],[208,7,0],[208,8,0],[208,8,0],[208,8,0],[208,8,0],[208,23,0],[209,0,0],[209,11,0],[209,11,0],[209,14,0],[209,14,0],[209,14,0],[209,14,0],[209,21,0],[210,1,0],[210,1,0],[210,1,0],[210,16,0],[210,16,0],[210,16,0],[210,16,0],[210,16,0],[212,1,5],[212,1,5],[212,1,5],[212,11,5],[220,19,5],[220,19,5],[220,19,5],[220,19,5],[239,20,1],[241,12,1],[261,18,0],[322,12,3],[322,12,4],[322,13,4],[326,11,3],[326,11,3],[326,11,3],[326,11,3],[326,11,3],[326,11,3],[326,11,3],[326,11,3],[326,11,3],[326,11,3],[326,11,3],[326,11,3],[326,11,3],[326,11,3],[326,11,3],[326,18,1],[326,18,1],[330,17,2],[330,17,2],[330,17,2],[330,17,4],[330,17,4],[330,17,4],[330,17,4],[330,17,4],[330,17,4],[330,17,4],[330,17,4],[330,17,4],[330,17,4],[330,17,4],[330,17,4],[330,17,4],[330,17,3],[330,17,3],[330,17,3],[330,18,3],[330,18,3],[330,18,3],[330,18,3],[330,18,3],[330,22,4],[330,22,4],[330,22,4],[331,14,4],[331,14,4],[331,14,4],[331,14,4],[331,14,4],[331,16,0],[331,16,0],[332,0,5],[332,0,5],[332,0,5],[332,1,5],[332,1,4],[332,1,4],[332,19,4],[333,22,2],[333,22,2],[333,22,2],[333,22,2],[333,22,2],[333,22,2],[333,22,2],[333,22,2],[334,22,4],[334,22,4],[334,22,4],[334,22,4],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,19,5],[335,20,2],[335,20,2],[335,20,2],[335,20,5],[335,20,5],[336,17,1],[336,19,1],[336,19,1],[337,8,1],[337,9,1],[337,9,1],[337,18,5],[337,18,5],[337,18,5],[337,18,5],[337,18,5],[337,18,5],[337,18,5],[337,18,1],[337,18,1],[337,19,1],[337,19,1],[339,1,5],[339,13,2],[339,13,2],[339,13,2],[339,13,2],[339,13,2],[339,13,2],[339,13,2],[339,13,2],[339,13,2],[339,13,2],[339,13,2],[339,13,2],[339,13,2],[339,13,2],[339,13,2],[339,13,2],[339,19,2],[339,19,2],[339,19,2],[339,19,2],[339,19,2],[339,20,1],[339,20,1],[339,20,1],[339,20,1],[339,20,1],[339,20,1],[339,20,1],[339,20,1],[339,20,1],[339,20,1],[339,20,1],[339,20,1],[339,20,1],[339,20,1],[339,20,1],[339,20,1],[339,21,4],[341,20,4],[341,22,1],[342,9,1],[342,9,1],[342,9,1],[342,9,1],[342,9,1],[345,11,2],[345,12,2],[345,12,2],[345,12,2],[345,12,2],[345,12,2],[345,12,2],[345,14,2],[345,14,2],[345,14,2],[345,14,1],[345,14,1],[345,14,1],[345,14,1],[345,14,1],[345,14,1],[345,15,1],[345,15,1],[345,15,1],[346,1,4],[346,12,1],[346,12,1],[346,12,1],[346,12,1],[346,12,1],[346,12,1],[346,12,1],[346,12,1],[346,12,1],[346,12,1],[346,12,1],[346,12,1],[346,12,1],[346,12,1],[346,12,1],[346,12,1],[346,12,1],[346,12,1],[346,12,1],[346,12,1],[346,15,0],[346,15,0],[346,18,4],[348,8,1],[348,8,1],[348,8,1],[350,5,5],[350,5,5],[350,5,5],[350,21,4],[350,21,0],[351,22,4],[352,13,4],[352,13,4],[352,13,4],[352,13,4],[352,13,4],[352,13,4],[352,13,4],[352,16,2],[352,16,2],[352,16,2],[352,16,2],[352,16,2],[352,16,2],[352,16,2],[352,16,2],[352,16,2],[352,17,5],[352,17,4],[352,18,4],[352,20,2],[352,20,2],[352,20,2],[352,20,2],[353,0,5],[353,0,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,1,5],[353,11,5],[353,11,5],[353,12,5],[353,12,5],[353,19,4],[353,19,4],[353,20,5],[353,20,5],[353,21,5],[353,21,5],[353,21,5],[353,21,5],[353,21,5],[353,21,5],[353,21,5],[353,21,5],[353,21,5],[353,21,5],[353,21,5],[353,21,5],[353,21,5],[353,21,5],[353,21,5],[353,21,5],[353,22,5],[353,22,5],[353,22,5],[353,22,5],[354,6,5],[354,8,1],[354,8,1],[354,8,1],[354,14,1],[354,14,1],[354,14,1],[354,14,1],[354,14,1],[354,14,1],[354,14,1],[354,14,1],[354,14,1],[354,14,1],[354,14,1],[354,15,1],[354,22,5],[354,22,5],[354,22,5],[354,22,5],[354,22,5],[355,8,1],[355,8,1],[355,8,1],[355,8,1],[355,21,5],[355,21,5],[355,21,5],[355,21,5],[355,21,5],[355,21,5],[355,21,5],[355,21,5],[355,21,5],[355,23,5],[355,23,5],[355,23,5],[356,21,1],[357,0,5],[357,0,5],[357,0,5],[357,19,5],[357,19,5],[357,20,5],[357,20,2],[357,21,2],[357,22,5],[357,22,5],[357,23,4],[357,23,5],[357,23,5],[357,23,5],[357,23,5],[357,23,5],[357,23,5],[358,13,5],[358,13,5],[358,20,5],[358,20,5],[358,20,5],[358,20,5],[358,20,5],[358,21,5],[358,21,5],[358,21,5],[358,21,5],[358,21,5],[358,21,5],[358,21,5],[358,21,5],[358,21,5],[358,21,0],[358,21,0],[358,21,0],[358,21,0],[358,21,5],[358,21,5],[358,21,5],[358,21,5],[358,21,5],[358,21,5],[358,21,5],[358,21,5],[358,21,5],[358,22,5],[358,22,5],[358,22,5],[358,23,4],[358,23,4],[360,19,2],[360,19,2],[360,19,2],[360,19,2],[360,19,2],[360,19,2],[360,20,2],[360,20,2],[360,20,2],[360,20,2],[360,20,2],[360,20,2],[360,21,4],[361,7,2],[361,7,2],[361,7,2],[361,7,2],[361,7,2],[361,7,2],[361,7,2],[361,8,2],[361,8,2],[361,8,2],[361,8,2],[361,8,2],[361,12,1],[361,12,1],[361,12,1],[361,12,1],[361,12,1],[361,17,4],[361,17,4],[362,8,1],[362,8,1],[362,8,1],[362,8,1],[362,8,1],[362,8,1],[362,16,4],[362,16,4],[362,16,4],[362,17,4],[362,17,4],[362,20,4],[362,20,4],[363,14,5],[363,15,4]],"mon":{"T":[11,10,34,161,0,1,0,2,7],"H":[13,7,38,3,0,0,0,11,73],"D":[12,24,52,1,0,0,0,24,0],"O":[47,3,0,1,0,0,0,26,35],"F":[4,3,2,0,2,0,0,2,95]},"hr":[15,32,0,10,3,6,58,49,53,10,3,32,57,54,55,24,47,46,53,124,111,103,87,41],"dow":[197,101,140,123,134,158,220]};
+// Topic codes in D.dots. 5 is everything not described on the page (see the footnote).
+const N=['Travel','Food and drink','Home and gadgets','Code and APIs','Accounts and online life'];
+const $=i=>document.getElementById(i),MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const day0=new Date(2026,0,1),dt=n=>new Date(2026,0,1+n),A=90,Z=364;
+const V=[['Trips and first times',null]].concat([0,1,2,3,4].map(i=>[N[i],i]));let pick=0;
+const col=k=>{const p=V[pick][1];return p===null?(k===0?'var(--blue)':[1,2].includes(k)?'var(--red)':'var(--dot)'):k===p?(k===0?'var(--blue)':'var(--red)'):'var(--dot)'};
+$('chips').innerHTML=V.map((v,i)=>`<button id="c${i}" aria-pressed="${!i}">${v[0]}</button>`).join('');
+let geo;
+const draw=()=>{const W=$('s').clientWidth,tall=W<620,H=tall?760:480,L=tall?44:52,T=tall?26:10,B=tall?6:26,R=6;
+ const hp=h=>(h+20)%24,lenD=(tall?H-T-B:W-L-R),lenH=(tall?W-L-R:H-T-B),pd=lenD/(Z-A+1),ph=lenH/24,r=tall?2.2:Math.max(2.4,Math.min(3.9,pd*.9));
+ geo={tall,L,T,pd,W,H};const seen={};let o='';
+ for(const [h,t] of [[4,'4 AM'],[8,'8 AM'],[12,'Noon'],[16,'4 PM'],[20,'8 PM'],[0,'Midnight']]){const p=hp(h)*ph;o+=tall?`<line x1="${L+p}" x2="${L+p}" y1="${T}" y2="${H-B}" stroke="#e6b51a"/><text x="${L+p}" y="14" text-anchor="${h==4?'start':'middle'}">${h==0?'12':t.replace(' AM','a').replace(' PM','p')}</text>`:`<line x1="${L}" x2="${W}" y1="${T+p}" y2="${T+p}" stroke="#e6b51a"/><text x="0" y="${T+p+13}">${t}</text>`}
+ for(let m=3;m<12;m++){const p=(Math.round((new Date(2026,m,1)-day0)/864e5)-A)*pd;o+=tall?`<text x="0" y="${T+p+12}">${MN[m]}</text>`:`<text x="${L+p}" y="${H-6}">${MN[m]}</text>`}
+ const dots=D.dots.map(([d,h,k])=>{const key=d+'-'+h,n=seen[key]=(seen[key]??-1)+1;
+  const a=((n*.38)%1)*ph*.86+hp(h)*ph+ph*.07,b=(d-A)*pd+pd/2+((n%5)-2)*(n?r*.55:0);return [k,tall?L+a:L+b,tall?T+b:T+a]});
+ const lit=k=>col(k)!=='var(--dot)';dots.sort((a,b)=>lit(a[0])-lit(b[0]));
+ o+=dots.map(([k,x,y])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${lit(k)?r:r*.85}" fill="${col(k)}"/>`).join('');
+ const q=(d)=>(d-A)*pd,g1=q(213),g2=q(321);
+ o+=tall?`<text x="${L+lenH/2}" y="${T+(g1+g2)/2}" text-anchor="middle">7 prompts in this stretch</text>`:`<text x="${L+(g1+g2)/2}" y="${H*.3}" text-anchor="middle">7 prompts in this stretch</text>`;
+ $('s').setAttribute('height',H);$('s').innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe($('sky'));
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick=+b.id.slice(1);[...$('chips').children].forEach((c,i)=>c.setAttribute('aria-pressed',i===pick));draw()};
+const by={};D.dots.forEach(([d,,k])=>{(by[d]??=Array(6).fill(0))[k]++});
+$('s').onpointermove=e=>{const b=$('s').getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let d=Math.floor(((geo.tall?y-geo.T:x-geo.L))/geo.pd)+A,n=null;
+ for(const o of [0,1,-1,2,-2])if(by[d+o]){n=d+o;break}
+ if(n===null){$('tip').style.display='none';return}
+ const c=by[n],tot=c.reduce((a,b)=>a+b),top=c.slice(0,5).map((v,i)=>[v,N[i]]).filter(v=>v[0]).sort((a,b)=>b[0]-a[0]).slice(0,3);
+ $('tip').innerHTML=`<b>${MN[dt(n).getMonth()]} ${dt(n).getDate()}: ${tot} prompt${tot>1?'s':''}</b>`+top.map(v=>`<br>${v[1]} ${v[0]}`).join('');
+ $('tip').style.display='block';$('tip').style.left=Math.max(0,Math.min(geo.W-220,x+14))+'px';$('tip').style.top=Math.min(geo.H-100,y+14)+'px'};
+$('s').onpointerleave=()=>$('tip').style.display='none';
+const mo=MN.slice(3),mx=161,c2={T:'var(--blue)',F:'var(--red)',H:'var(--red)'};
+$('m').innerHTML='<div class="h e"></div>'+mo.map(m=>`<div class="h">${m}</div>`).join('')+[['T',0],['H',2],['D',3],['O',4],['F',1]].map(([k,i])=>`<b>${N[i]}<small>${D.mon[k].reduce((a,b)=>a+b)} prompts</small></b>`+D.mon[k].map(v=>`<div>${v||''}<i style="height:${v/mx*72}%;background:${c2[k]||'var(--ink)'}"></i></div>`).join('')).join('');
+const bars=(id,a,c)=>{const M=Math.max(...a.map(x=>x[1]));$(id).innerHTML=a.map(([t,v])=>`<span>${t}</span><strong>${v}</strong><u style="width:${v/M*100}%;background:${c}"></u>`).join('')};
+bars('tr',[['Western Canada: Vancouver, Calgary, Banff',78],['Phoenix to Las Vegas by road',44],['A day in Cleveland',23],['San Francisco and the Caltrain towns',21],['Houston',6],['Orlando',3]],'var(--blue)');
+bars('lc',[['Pigeons, laundry and the first air fryer',38],['Accounts, backups and a to-do list, one April night',38],['Fitting Banff into a weekend',28],['Cleveland, and the delayed flight there',25],['Vancouver and Calgary',25]],'var(--ink)');
+$('hr').innerHTML=D.hr.map((v,i)=>`<i title="${i%12||12} ${i<12?'AM':'PM'}: ${v}" class="${i>18&&i<23?'x':''}" style="height:${v/1.24}%"></i>`).join('');
+$('dw').innerHTML=D.dow.map((v,i)=>`<i title="${v} prompts" class="${i==6?'x':''}" style="height:${v/2.2}%"></i>`).join('');
+$('dx').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>`<span>${d}<br>${D.dow[i]}</span>`).join('');
+bars('wd',[['Say “ok” or “okay”',75],['Ask for the “best”',46],['Ask for something “free”',42],['Ask for “easy” or “simple”',41],['Mention a “must”, as in must do or must see',28],['Say “please”',19]],'var(--ink)');
+$('q').innerHTML=[['What do they do all day?','About 16 pigeons, December 6'],['Alert me two miles prior to exit 131.','September 19, the only prompt that month'],['What am I making, by the way?','Midway through a drink, December 22'],['What does steep mean?','First cup of tea, December 15'],['How bad would it be to just sleep in the car overnight?','Phoenix planning, June 30'],['Do these pigeons take cold water, or what do I do?','Still the pigeons, December 6'],['I think I messed up really badly, but what does this mean?','Learning to sew, December 19'],['Does any airlines have any rules on how many layers of clothing','Travelling with one backpack, July 28']].map(a=>`<p>“${a[0]}”<span>${a[1]}</span></p>`).join('');
+}</script>
+<a class="home-link" href="/" style="position:fixed;right:16px;bottom:16px;z-index:9999;padding:8px 14px;border-radius:999px;background:#15192B;color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">More things I made with AI</a>
+<!-- Feedback widget (github.com/farooqashar/feedback-relay) -->
+<script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · My Gemini Year" data-bottom="58" defer></script>
+</body></html>

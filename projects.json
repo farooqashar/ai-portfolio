@@ -1917,6 +1917,24 @@
     "notes": "It started as a list of the home cities my Facebook friends show, reduced to counts with no names. Claude turned that into the map. Any place with fewer than 3 friends is folded into a larger group before it reaches the page, and a test keeps it that way. The maps are drawn once ahead of time, so the page loads no map library."
   },
   {
+    "id": "gemini-wrapped",
+    "title": "My Gemini Year",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2026-12-31T01:20:21.651Z",
+    "summary": "A year of my Gemini chats as 1,073 dots, one per prompt. Light up a topic to watch summer trip planning give way to a December of first fried eggs and lattes.",
+    "builtWith": [
+      "Claude",
+      "Google Takeout",
+      "SVG"
+    ],
+    "url": "/p/gemini-wrapped/",
+    "color": "#FFD02E",
+    "glyph": "G",
+    "notes": "I exported my Gemini activity from Google Takeout and had Claude read the prompts, sort the chats by topic and draw the year. Personal subjects are counted in the totals but not described, and the page's data holds only a day, an hour and a topic code for each prompt. It is a single HTML file with hand-drawn SVG and no chart library.",
+    "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/gemini-wrapped"
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
