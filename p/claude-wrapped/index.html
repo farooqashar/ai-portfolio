@@ -19,6 +19,7 @@ button i{width:14px;height:14px;border-radius:50%;border:1px solid var(--ink)}bu
 :focus-visible{outline:3px solid var(--T);outline-offset:2px}
 #g{max-width:none;margin:0 calc(-1*max(5vw,16px));position:relative;background:linear-gradient(var(--sky) 0 var(--h,60%),var(--soil) var(--h,60%))}
 #g svg{display:block;width:100%}svg text{font:500 14px Outfit,sans-serif}
+#s{touch-action:pan-y pinch-zoom}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--w);border:1px solid var(--root);padding:8px 12px;border-radius:10px;font-size:14px;line-height:1.4;width:max-content;max-width:230px;display:none}
 .s{background:var(--soil);color:var(--w)}.s .d{color:#e9bfa4}.l{background:var(--w)}
 .k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.k .n{display:block;font-size:clamp(38px,5.6vw,66px);color:var(--root)}
@@ -100,7 +101,8 @@ const show=(t,x,y)=>{const dt=day(t[0]);cur=t[0];
  T.style.display='block';T.style.left=Math.max(4,Math.min(G.W-236,x+14))+'px';T.style.top=Math.min(G.H-130,y+12)+'px';
  $('s').setAttribute('aria-valuenow',cur);$('s').setAttribute('aria-valuetext',T.innerText.replace(/\n/g,', '))};
 // Blooms lean out of their own column, so a shape's own date wins over the pointer's position
-$('s').onpointermove=$('s').onpointerdown=e=>{const b=$('s').getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,hit=e.target.closest('[data-d]'),d=Math.floor((x-G.L)/G.pw/G.step)*G.step;
+// A touch stays tied to the shape it began on, so look up what is under the finger instead of e.target
+$('s').onpointermove=$('s').onpointerdown=e=>{const b=$('s').getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('#s [data-d]'),d=Math.floor((x-G.L)/G.pw/G.step)*G.step;
  const t=hit?at(+hit.dataset.d):[0,1,-1,2].map(q=>at(d+q*G.step)).find(Boolean);t?show(t,x,y):hide()};
 // A finger lifting also counts as leaving, so only a mouse closes the counts that way
 $('s').onpointerleave=e=>{if(e.pointerType=='mouse')hide()};
