@@ -981,7 +981,7 @@ function computed(fn) {
 
 const [price, setPrice] = createSignal(20);
 const [qty, setQty] = createSignal(3);
-const total = computed(() => price() * qty);
+const total = computed(() => price() * qty());
 
 effect(() => console.log('total:', total()));
 setPrice(25);
@@ -2211,8 +2211,7 @@ function renderChrome(route) {
   $('#reset-all').addEventListener('click', () => {
     const before = JSON.parse(JSON.stringify(state.progress));
     state.progress = {}; LS.set('praxis.progress', {}); renderChrome(route);
-    if (route.name !== 'chapter') render();
-    else mountChapter(route);
+    render();
     const t = toast('All progress cleared. <button class="link-btn" type="button">Undo</button>', 6000);
     $('button', t).addEventListener('click', () => { state.progress = before; LS.set('praxis.progress', state.progress); renderChrome(route); render(); t.remove(); });
   });
@@ -2232,12 +2231,12 @@ function parseHash() {
 }
 function render() {
   runCleanups();
+  window.scrollTo({ top: 0, behavior: 'instant' });
   const route = parseHash();
   renderChrome(route);
   if (route.name === 'home') { document.title = 'Praxis — Tutorial series you can run'; renderHome(route); }
   else if (route.name === 'series') { document.title = `${route.s.title} — Praxis`; renderSeriesPage(route); }
   else { document.title = `${route.c.title} — ${route.s.title} — Praxis`; mountChapter(route); }
-  window.scrollTo(0, 0);
   if (route.name === 'home' && route.hash.includes('library')) requestAnimationFrame(() => $('#library')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 }
 window.addEventListener('hashchange', render);
@@ -2639,13 +2638,14 @@ function renderComments(s, c, sort = 'top', replyTo = null) {
       <div class="body">${fmtComment(x.text)}</div>
       <div class="actions"><button class="vote ${state.votes[x.id] ? 'voted' : ''}" data-vote="${x.id}" aria-pressed="${!!state.votes[x.id]}">${icon('up')} <span class="num">${score(x)}</span></button><button class="reply" data-reply="${x.id}">${icon('reply')} Reply</button>${x.you ? `<button class="del" data-del="${x.id}">${icon('trash')} Delete</button>` : ''}</div>
       ${replyTo === x.id ? replyBox(x.id) : ''}</div></div>`;
-  const thread = (x) => item(x) + all.filter((r) => r.parentId === x.id).map((r) => `<div class="replies">${item(r, true)}${replyTo === r.id ? `<div class="reply-box-wrap">${replyBox(r.id)}</div>` : ''}</div>`).join('');
+  const thread = (x) => item(x) + all.filter((r) => r.parentId === x.id).map((r) => `<div class="replies">${item(r, true)}</div>`).join('');
   root.innerHTML = `<div class="comments-head"><h2>Discussion <span class="muted" style="font-family:var(--sans);font-size:14px;font-weight:500">· ${all.length} ${all.length === 1 ? 'comment' : 'comments'}</span></h2><div class="sort" role="group" aria-label="Sort comments"><button data-sort="top" class="${sort === 'top' ? 'active' : ''}">Top</button><button data-sort="new" class="${sort === 'new' ? 'active' : ''}">Newest</button></div></div>
     <div class="composer"><span class="avatar" style="--ac:var(--accent)">You</span><div><textarea id="c-text" placeholder="Ask a question, share what you built, or point out a typo…" aria-label="Write a comment"></textarea><div class="row"><span>Comments are stored in this browser only.</span><button class="btn sm" id="c-post" disabled>Post comment</button></div></div></div>
     ${top.length ? top.map(thread).join('') : `<div class="empty-comments"><b>No comments yet</b>Be the first to ask a question or share your result.</div>`}`;
   const ta = $('#c-text', root), post = $('#c-post', root);
   ta.addEventListener('input', () => { post.disabled = !ta.value.trim(); ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; });
   const submit = (parentId, text) => {
+    parentId = byId[parentId]?.parentId || parentId; // threads are one level deep
     (state.comments[key] ||= []).push({ id: 'u' + Date.now().toString(36), author: 'You', initials: 'You', you: true, text: text.trim(), ts: Date.now(), likes: 0, parentId });
     LS.set('praxis.comments', state.comments);
     renderComments(s, c, sort, null);
@@ -2687,7 +2687,7 @@ window.addEventListener('error',function(e){post('error',[{t:'p',s:e.message+(e.
 window.addEventListener('unhandledrejection',function(e){post('error',[{t:'p',s:'Unhandled rejection: '+(e.reason&&e.reason.message||e.reason)}])});})();`;
 const STAGE_CSS = `html,body{margin:0;height:100%;}body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#1c1b18;background:#f6f3ee;display:grid;place-items:center;padding:14px;box-sizing:border-box}canvas{max-width:100%;height:auto;display:block;border-radius:6px}#app{width:100%;max-width:400px;max-height:100%;overflow:hidden}.card{background:#fff;border:1px solid #ddd6c8;border-radius:14px;padding:18px 20px;box-shadow:0 10px 24px -16px rgba(0,0,0,.3)}.card h2{margin:0 0 6px;font-size:20px}.card p{margin:0 0 14px;color:#555}.card b{color:#1a6b52}.btn{background:#1a6b52;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}.btn:hover{background:#145843}.btn+.btn{margin-left:8px}.box{height:3px;background:#c9c2b3;margin:2px 0}`;
 const activeRuns = {};
-window.addEventListener('message', (e) => { const d = e.data; if (d && d.__pg && activeRuns[d.__pg]) activeRuns[d.__pg](d); });
+window.addEventListener('message', (e) => { const d = e.data, r = d && activeRuns[d.__pg]; if (r && r.frame && e.source === r.frame.contentWindow) r.onMsg(d); });
 
 let lastP = 0;
 let pgCounter = 0;
@@ -2719,7 +2719,7 @@ function mountPlayground(root, o) {
     $('.empty', out)?.remove();
     const div = document.createElement('div');
     div.className = 'cl ' + type;
-    div.innerHTML = `<span class="m"></span><span class="val">${parts.map((p) => `<span class="${p.t}">${esc(p.s)}</span>`).join(' ')}</span>`;
+    div.innerHTML = `<span class="m"></span><span class="val">${parts.map((p) => `<span class="${esc(p.t)}">${esc(p.s)}</span>`).join(' ')}</span>`;
     const stick = out.scrollTop + out.clientHeight >= out.scrollHeight - 8;
     out.appendChild(div);
     if (stick) out.scrollTop = out.scrollHeight;
@@ -2737,7 +2737,7 @@ function mountPlayground(root, o) {
       if (d.type === 'error') setStatus('error', 'error — see console');
       line(d.type === 'debug' ? 'log' : d.type, d.parts);
     };
-    activeRuns[my] = onMsg;
+    activeRuns[my] = { frame, onMsg };
     if (killTimer) clearTimeout(killTimer);
     const code = ta.value;
     if (o.kind === 'preview') {

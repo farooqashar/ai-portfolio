@@ -1855,14 +1855,14 @@
     "addedAt": "2026-12-31T01:21:48.272Z",
     "summary": "Four hands-on web development series, from building a reactive UI framework to generative canvas art. Edit the code on the page and it runs as you type.",
     "builtWith": [
-      "AI-generated",
+      "Z.ai",
       "HTML",
       "JavaScript"
     ],
     "url": "/p/praxis/",
     "color": "#1A6B52",
     "glyph": "¶",
-    "notes": "A front-end-only design for a tutorial site: 20 chapters in four series, a prerequisite map for each one, progress tracking and light and dim themes. Playground code runs in a sandbox in your browser, and progress and comments are saved only there. The authors and starter comments are made up. It is a single HTML file with its fonts built in, and there is no account or server.",
+    "notes": "Made with Z.ai as a front-end-only design for a tutorial site: 20 chapters in four series, a prerequisite map for each one, progress tracking and light and dim themes. Playground code runs in a sandbox in your browser, and progress and comments are saved only there. The authors and starter comments are made up. It is a single HTML file with its fonts built in, and there is no account or server.",
     "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/praxis"
   },
   {
