@@ -41,7 +41,7 @@ footer{font-size:15px}footer p>span{max-width:80ch}
 <header><h1>I sent Claude 3,021 messages in 2026. It also ran 929 jobs on its own schedule.</h1>
 <p><span>Each flower is a day I chatted with Claude: taller means more messages, and the color is that day's main topic. The roots are scheduled jobs that ran on their own.</span></p>
 <div id="ch"></div>
-<div id="g"><svg id="s" role="img" aria-label="A garden of 117 days of chats. Sparse from January to April, dense from late September to December, with roots of scheduled jobs below October to December."></svg><div id="tip"></div></div></header>
+<div id="g"><svg id="s" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="364" aria-valuenow="0" aria-valuetext="Use the arrow keys to read the counts" aria-label="A garden of 117 days of chats. Sparse from January to April, dense from late September to December, with roots of scheduled jobs below October to December."></svg><div id="tip"></div></div></header>
 <section class="s" id="k0"><div class="k">
 <div><span class="n">238</span>chats I started, on 117 different days</div>
 <div><span class="n">85%</span>of my messages came after October 1</div>
@@ -80,12 +80,12 @@ const draw=()=>{const W=$('s').clientWidth,nar=W<760,step=nar?7:1,L=nar?8:Math.m
  let o='',f='',r='';const X=d=>L+(d+step/2)*pw,top=nar?500:236,rt=nar?80:14;
  for(let d=0;d<365;d+=step){let v=Array(7).fill(0),j=0;for(let e=d;e<d+step;e++){(ch[e]||[]).forEach((n,i)=>v[i]+=n);j+=run[e]||0}
   const x=X(d),sum=v.reduce((a,b)=>a+b),n=pick<0?sum:v[pick],lean=((d*37)%9-4)*(nar?.6:.9);
-  if(sum){const h=Math.sqrt(sum/top)*(Y-54),y=Y-h,on=n>0,c=pick<0?v.indexOf(Math.max(...v)):pick,R=Math.max(nar?3.4:2.6,Math.sqrt(n)*(nar?.5:.62)),op=on?1:.16;
+  if(sum){f+=`<g data-d="${d}">`;const h=Math.sqrt(sum/top)*(Y-54),y=Y-h,on=n>0,c=pick<0?v.indexOf(Math.max(...v)):pick,R=Math.max(nar?3.4:2.6,Math.sqrt(n)*(nar?.5:.62)),op=on?1:.16;
    f+=`<path d="M${x} ${Y}Q${x} ${Y-h*.5} ${x+lean} ${y}" fill="none" stroke="#5b2438" stroke-width="${nar?1.6:1.3}" opacity="${op}"/>`;
    if(h>70)f+=`<path d="M${x} ${Y-h*.42}q${lean>0?-9:9} -3 ${lean>0?-12:12} -13q${lean>0?10:-10} 1 ${lean>0?12:-12} 13" fill="#5b2438" opacity="${op}"/>`;
    if(on){const cx=x+lean,p=n>40?7:n>12?5:0;if(p)for(let i=0;i<p;i++){const a=i/p*6.283+d;f+=`<circle cx="${(cx+Math.cos(a)*R*.85).toFixed(1)}" cy="${(y+Math.sin(a)*R*.85).toFixed(1)}" r="${(R*.62).toFixed(1)}" fill="var(--${K[c][0]})"/>`}
-    f+=`<circle cx="${cx}" cy="${y}" r="${(p?R*.5:R).toFixed(1)}" fill="${p?(K[c][0]=='F'?'#d42a12':'#ffd23f'):`var(--${K[c][0]})`}"/>`}}
-  if(j){const h=Math.min(1.25,j/rt)*(H-Y-78),a=((d*53)%11-5)*(nar?.7:.8);r+=`<path d="M${x} ${Y}Q${x-a} ${Y+h*.5} ${x+a} ${Y+h}M${x-a*.4} ${Y+h*.45}q${a} ${h*.1} ${a*2.2} ${h*.3}" fill="none" stroke="var(--root)" stroke-width="${nar?1.7:1.2}" stroke-linecap="round" opacity=".85"/>`}}
+    f+=`<circle cx="${cx}" cy="${y}" r="${(p?R*.5:R).toFixed(1)}" fill="${p?(K[c][0]=='F'?'#d42a12':'#ffd23f'):`var(--${K[c][0]})`}"/>`}f+='</g>'}
+  if(j){const h=Math.min(1.25,j/rt)*(H-Y-78),a=((d*53)%11-5)*(nar?.7:.8);r+=`<path data-d="${d}" d="M${x} ${Y}Q${x-a} ${Y+h*.5} ${x+a} ${Y+h}M${x-a*.4} ${Y+h*.45}q${a} ${h*.1} ${a*2.2} ${h*.3}" fill="none" stroke="var(--root)" stroke-width="${nar?1.7:1.2}" stroke-linecap="round" opacity=".85"/>`}}
  for(let m=0;m<12;m+=1){if(nar&&m%2)continue;o+=`<text x="${L+ms(m)*pw}" y="${Y+20}" fill="var(--root)" ${m>8?'style="paint-order:stroke;stroke:var(--soil);stroke-width:5px"':''}>${MN[m]}</text>`}
  const g=L+pw*166;o+=`<text x="${g}" y="${Y-30}" text-anchor="middle" fill="var(--mut)">${nar?'No chats':'No chats in the export, April 21 to August 9'}</text>`;
  const e=L+pw*268;o+=`<text x="${e}" y="${H-60}" text-anchor="end" fill="var(--root)">Scheduled jobs,</text><text x="${e}" y="${H-42}" text-anchor="end" fill="var(--root)">on record from October 1</text>`;
@@ -93,11 +93,23 @@ const draw=()=>{const W=$('s').clientWidth,nar=W<760,step=nar?7:1,L=nar?8:Math.m
  $('s').setAttribute('height',H);$('s').innerHTML=r+f+o;$('g').style.setProperty('--h',Y/H*100+'%')};
 const ro=new ResizeObserver(draw);ro.observe($('g'));
 $('ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick=+b.id.slice(1)-1;[...$('ch').children].forEach(c=>c.setAttribute('aria-pressed',c===b));draw()};
-$('s').onpointermove=e=>{const b=$('s').getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let d=Math.floor((x-G.L)/G.pw/G.step)*G.step,t=null;
- for(const q of [0,1,-1,2]){const s=d+q*G.step;let v=Array(7).fill(0),j=0;for(let i=s;i<s+G.step;i++){(ch[i]||[]).forEach((n,k)=>v[k]+=n);j+=run[i]||0}const n=v.reduce((a,b)=>a+b);if(n||j){t=[s,v,n,j];break}}
- const T=$('tip');if(!t){T.style.display='none';return}const dt=day(t[0]);
- T.innerHTML=`<b>${G.step>1?'Week of ':''}${MN[dt.getMonth()]} ${dt.getDate()}</b><br>${t[2]} message${t[2]==1?'':'s'}`+t[1].map((v,i)=>[v,K[i][1]]).filter(v=>v[0]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(v=>`<br>${v[1]}: ${v[0]}`).join('')+(t[3]?`<br>${t[3]} scheduled jobs`:'');
- T.style.display='block';T.style.left=Math.max(4,Math.min(G.W-236,x+14))+'px';T.style.top=Math.min(G.H-130,y+12)+'px'};$('s').onpointerleave=()=>$('tip').style.display='none';
+const at=s=>{const v=Array(7).fill(0);let j=0;for(let i=s;i<s+G.step;i++){(ch[i]||[]).forEach((n,k)=>v[k]+=n);j+=run[i]||0}const n=v.reduce((a,b)=>a+b);return n||j?[s,v,n,j]:null};
+const T=$('tip'),hide=()=>T.style.display='none';let cur=-1;
+const show=(t,x,y)=>{const dt=day(t[0]);cur=t[0];
+ T.innerHTML=`<b>${G.step>1?'Week of ':''}${MN[dt.getMonth()]} ${dt.getDate()}</b><br>${t[2]} message${t[2]==1?'':'s'}`+t[1].map((v,i)=>[v,K[i][1]]).filter(v=>v[0]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(v=>`<br>${v[1]}: ${v[0]}`).join('')+(t[3]?`<br>${t[3]} scheduled job${t[3]==1?'':'s'}`:'');
+ T.style.display='block';T.style.left=Math.max(4,Math.min(G.W-236,x+14))+'px';T.style.top=Math.min(G.H-130,y+12)+'px';
+ $('s').setAttribute('aria-valuenow',cur);$('s').setAttribute('aria-valuetext',T.innerText.replace(/\n/g,', '))};
+// Blooms lean out of their own column, so a shape's own date wins over the pointer's position
+$('s').onpointermove=$('s').onpointerdown=e=>{const b=$('s').getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,hit=e.target.closest('[data-d]'),d=Math.floor((x-G.L)/G.pw/G.step)*G.step;
+ const t=hit?at(+hit.dataset.d):[0,1,-1,2].map(q=>at(d+q*G.step)).find(Boolean);t?show(t,x,y):hide()};
+// A finger lifting also counts as leaving, so only a mouse closes the counts that way
+$('s').onpointerleave=e=>{if(e.pointerType=='mouse')hide()};
+document.addEventListener('pointerdown',e=>{if(!$('s').contains(e.target))hide()});
+$('s').onblur=hide;
+$('s').onkeydown=e=>{if(e.key=='Escape')return hide();const q={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,Home:1,End:-1}[e.key];if(!q)return;e.preventDefault();
+ const last=Math.floor(364/G.step)*G.step;let d=e.key=='Home'||(cur<0&&q>0)?0:e.key=='End'||cur<0?last:Math.floor(cur/G.step)*G.step+q*G.step;
+ while(d>=0&&d<=last&&!at(d))d+=q*G.step;if(d<0||d>last)return;
+ const o=$('s').querySelector(`[data-d="${d}"]`),g=$('s').querySelector(`g[data-d="${d}"]`)||o,b=g.getBBox();show(at(d),G.L+(d+G.step/2)*G.pw,b.y)}
 $('key').innerHTML=K.map(k=>`<span><i style="background:var(--${k[0]});${k[0]=='F'?'border:1px solid var(--mut)':''}"></i>${k[1]}</span>`).join('');
 $('mo').innerHTML=MN.map((m,i)=>{const t=K.reduce((a,k)=>a+D.mon[k[0]][i],0);return t?`<div class="r"><b>${m}</b><div class="st">${K.map(k=>{const v=D.mon[k[0]][i];return v?`<i title="${k[1]}: ${v}" style="width:${v/960*100}%;background:var(--${k[0]});${k[0]=='F'?'box-shadow:inset 0 0 0 1px var(--mut)':''}"></i>`:''}).join('')}</div><span>${t}</span></div>`:''}).join('');
 $('ol').innerHTML=[['March 24','Runs a model on a laptop','First terminal errors, first local model.'],['March 26','Asks “what is an SSH tunnel?”','A fair question. The answer comes in handy later.'],['September 24','Makes a French flashcard app','“Keep it really simple.” It was.'],['October 26','Starts a personal MCP server','So that any AI app can look up my trips and notes.'],['November 11','Builds a Discord bot','Summaries, birthdays, a quote book and a roast command.'],['November 14','Sets up a personal cloud server','Mostly to find out what one does.'],['December 20','Automates a GitHub profile','The numbers on it now update themselves weekly.'],['December 25','Reviews servers on several clouds','And uses spare credits to make short videos of a commuting pigeon.']].map(a=>`<li><span class="d">${a[0]}</span><b>${a[1]}</b>${a[2]}</li>`).join('');
