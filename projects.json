@@ -1971,6 +1971,43 @@
     "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/claude-wrapped"
   },
   {
+    "id": "chatgpt-habits",
+    "title": "ChatGPT's Writing Habits",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2027-01-01T21:58:39.259Z",
+    "summary": "4,082 ChatGPT replies as one square each. Pick a habit, like em dashes or closing offers, and watch it switch on and off as the models change.",
+    "builtWith": [
+      "Claude",
+      "ChatGPT data export",
+      "Canvas"
+    ],
+    "url": "/p/chatgpt-habits/",
+    "color": "#FF6B3D",
+    "glyph": "—",
+    "notes": "I exported my ChatGPT data and had Claude count five writing habits in every reply, by month and by model. It describes my own chats, so it isn't a benchmark: I asked each model different things. The page's data holds only a month, a model and five yes or no answers per reply, with no chat text. It is a single HTML file with a canvas grid and no chart library.",
+    "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/chatgpt-habits"
+  },
+  {
+    "id": "chatgpt-prompts",
+    "title": "How I Talk to ChatGPT",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2027-01-01T21:58:39.309Z",
+    "summary": "3,950 of my ChatGPT prompts as a word tree. Almost half start with the same 16 words; pick one to see where it goes next.",
+    "builtWith": [
+      "Claude",
+      "ChatGPT data export",
+      "HTML",
+      "CSS"
+    ],
+    "url": "/p/chatgpt-prompts/",
+    "color": "#1F3DFF",
+    "glyph": "I",
+    "notes": "I exported my ChatGPT data and had Claude count how my prompts open, how long they are and how often I say please. The page's data holds only common opening words and totals, and my prompts aren't in it. It is a single HTML file with plain HTML blocks and no chart library.",
+    "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/chatgpt-prompts"
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
