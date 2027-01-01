@@ -48,7 +48,7 @@ ul{margin:18px 0 0;padding:0;list-style:none;font-size:19px}li{padding:7px 0;bor
 <header><h1>I crossed off 2,519 <span style="white-space:nowrap">to-dos</span> in 2026</h1><p>I keep a running list with an entry for every day. This is all of 2026, one pen stroke per to-do. Pick a category to go over it in red.</p></header>
 <div class="chips" id="chips" role="group" aria-label="Category"></div>
 <p id="say" aria-live="polite"></p>
-<div class="paper"><canvas id="cv" role="img" aria-label="One pen stroke per to-do, stacked by month. The red count under each month is for the chosen category."></canvas><div class="mo" id="mo"></div></div>
+<div class="paper"><canvas id="cv" role="img" aria-label="One pen stroke per to-do, stacked by month."></canvas><div class="mo" id="mo"></div></div>
 <div class="key"><span><i style="background:#d12a20"></i>chosen category</span><span><i style="background:#7f8bb8"></i>everything else</span><span><i style="background:#d9c98a"></i>kept private</span></div>
 </div></div>
 
@@ -89,9 +89,10 @@ const draw=()=>{
     g.beginPath();g.moveTo(x+1+n*2,y+(n-.5)*1.6);g.quadraticCurveTo(x+sw/2,y+(e-.5)*2.4,x+sw-2-e*2.5,y-(e-.3)*1.8);g.stroke();
   }});
 };
-const pick=i=>{on=i;const r=D.m[i],t=sum(r),p=r.indexOf(Math.max(...r));
+const pick=i=>{on=i;const r=D.m[i],t=sum(r),hi=Math.max(...r),top=F.filter((_,k)=>r[k]===hi);
   [...$('chips').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
-  $('say').textContent=`${D.c[i]}: ${t} to-dos, with the most in ${F[p]} (${r[p]}).`;
+  $('say').textContent=`${D.c[i]}: ${t} to-dos, with the most in ${new Intl.ListFormat('en').format(top)} (${hi}${top.length>1?' each':''}).`;
+  cv.setAttribute('aria-label','One pen stroke per to-do, stacked by month. '+F.map((m,k)=>`${m}: ${sum(D.m.map(x=>x[k]))+D.p[k]} to-dos, ${r[k]} ${D.c[i]}, ${D.p[k]} kept private`).join('. ')+'.');
   $('mo').innerHTML=M.map((m,k)=>`<div><b>${r[k]}</b>${m}</div>`).join('');draw()};
 D.c.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>pick(i);$('chips').append(b)});
 const bars=(id,a)=>{const x=Math.max(...a.map(r=>r[1]));$(id).innerHTML=a.map(r=>`<div class="r"><span>${r[0]}</span><i style="width:${100*r[1]/x}%"></i><b>${r[1]}</b></div>`).join('')};
