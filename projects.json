@@ -2008,6 +2008,24 @@
     "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/chatgpt-prompts"
   },
   {
+    "id": "todos-2026",
+    "title": "My 2026 To-Dos",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2027-01-01T23:55:26.296Z",
+    "summary": "2,519 crossed-off to-dos from 2026, one pen stroke each on a yellow legal pad. Pick a category, like Food or Tech & AI, and see which months it filled.",
+    "builtWith": [
+      "Claude",
+      "Google Docs",
+      "Canvas"
+    ],
+    "url": "/p/todos-2026/",
+    "color": "#FFE25A",
+    "glyph": "✓",
+    "notes": "I keep a running to-do list in Google Docs with an entry for every day. I had Claude read all of 2026 and sort each to-do into a category with keyword rules and hand corrections. To-dos about work, money, health and faith are drawn only as “kept private” strokes, and every other chart leaves them out. The page's data holds totals and eight short quotes, not the lists themselves. It is a single HTML file with a canvas and no chart library.",
+    "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/todos-2026"
+  },
+  {
     "id": "this-site",
     "title": "This portfolio",
     "kind": "Website",
