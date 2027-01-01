@@ -91,7 +91,7 @@ const draw=()=>{
 };
 const pick=i=>{on=i;const r=D.m[i],t=sum(r),hi=Math.max(...r),top=F.filter((_,k)=>r[k]===hi);
   [...$('chips').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
-  $('say').textContent=`${D.c[i]}: ${t} to-dos, with the most in ${new Intl.ListFormat('en').format(top)} (${hi}${top.length>1?' each':''}).`;
+  $('say').textContent=`${D.c[i]}: ${t} to-dos, with the most in ${top.join(', ').replace(/, (\w+)$/,' and $1')} (${hi}${top.length>1?' each':''}).`;
   cv.setAttribute('aria-label','One pen stroke per to-do, stacked by month. '+F.map((m,k)=>`${m}: ${sum(D.m.map(x=>x[k]))+D.p[k]} to-dos, ${r[k]} ${D.c[i]}, ${D.p[k]} kept private`).join('. ')+'.');
   $('mo').innerHTML=M.map((m,k)=>`<div><b>${r[k]}</b>${m}</div>`).join('');draw()};
 D.c.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>pick(i);$('chips').append(b)});
