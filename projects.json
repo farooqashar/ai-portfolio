@@ -1971,6 +1971,24 @@
     "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/claude-wrapped"
   },
   {
+    "id": "food-2026",
+    "title": "My 2026 in Food",
+    "kind": "Website",
+    "year": 2026,
+    "addedAt": "2027-01-01T23:56:47.989Z",
+    "summary": "2,097 food diary entries from 2026, one dot each. Pick a food to light it up, guess which one I logged more, and see why biryani is weekend food.",
+    "builtWith": [
+      "Claude",
+      "MyFitnessPal",
+      "Canvas"
+    ],
+    "url": "/p/food-2026/",
+    "color": "#7D160B",
+    "glyph": "●",
+    "notes": "I printed a year of my MyFitnessPal diary to PDF. Claude turned the pages into data, checked every day against the app's own totals, sorted the entries into groups by name and built the page. Calories, nutrients, dates and places are left out, and the page's data holds only totals, never a day's entries. It is a single HTML file with canvas dots, plain HTML bars and no chart library.",
+    "repo": "https://github.com/farooqashar/ai-portfolio/tree/main/p/food-2026"
+  },
+  {
     "id": "chatgpt-habits",
     "title": "ChatGPT's Writing Habits",
     "kind": "Website",
