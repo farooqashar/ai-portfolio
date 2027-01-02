@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My 2026 to-dos</title>
+<meta name="claude:search" content="A year of one person's to-do lists drawn as pen strokes on a yellow legal pad, one stroke per crossed-off to-do, stacked by month. Pick a category to see it in red. Below are the softening words used most, favorite names, weekdays, habits and reasons things did not happen. Also called a to-do list year in review or wrapped.">
+<meta name="description" content="2,519 crossed-off to-dos from 2026, one pen stroke each, by month and category.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ffe25a;color:#16235a;font:500 17px/1.5 "Shantell Sans","Comic Sans MS",system-ui,sans-serif;color-scheme:light;overflow-x:clip}
+.w{max-width:1200px;margin:auto;padding-inline:max(4vw,16px)}
+h1,h2,h3,p{margin:0}p{max-width:64ch}
+h1{font-size:clamp(36px,6vw,72px);line-height:1;letter-spacing:-.03em;font-weight:800;max-width:17ch}
+h2{font-size:clamp(27px,3.6vw,42px);line-height:1.08;letter-spacing:-.02em;font-weight:800;max-width:24ch}
+h3{font-size:20px;font-weight:700}
+.pad{background:repeating-linear-gradient(#0000 0 33px,#8fb6c9 33px 34px);border-left:0;position:relative;padding-block:clamp(28px,5vw,60px) 44px}
+.pad::before{content:"";position:absolute;inset-block:0;left:max(2vw,7px);border-left:2px solid #e2483d;opacity:.7}
+.pad header p{margin-top:16px;font-size:18px;background:#ffe25a;box-shadow:0 0 0 5px #ffe25a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 16px}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid #16235a;border-radius:22px;background:#ffe25a;color:#16235a;cursor:pointer}
+button[aria-pressed=true]{background:#d12a20;border-color:#d12a20;color:#fff}
+:focus-visible{outline:3px solid #16235a;outline-offset:3px}
+#say{font-size:clamp(20px,2.4vw,27px);line-height:1.25;font-weight:700;min-height:2.5em;max-width:48ch;background:#ffe25a}
+.paper{background:#fff7c9;border:2px solid #16235a;border-radius:6px;padding:16px clamp(8px,1.6vw,20px) 10px;margin-top:10px}
+canvas{display:block;width:100%}
+.mo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));text-align:center;font-size:15px;line-height:1.25;margin-top:8px}
+.mo b{display:block;color:#b81f16;font-size:18px}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;margin-top:14px}.key span{background:#ffe25a}
+.key i{display:inline-block;width:26px;height:4px;border-radius:2px;margin-right:8px;vertical-align:4px}
+.ink{background:#16235a;color:#fff;padding-block:clamp(36px,5vw,64px)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 60px}
+.r{display:grid;grid-template-columns:7em minmax(0,1fr) 2.6em;gap:12px;align-items:center;padding:4px 0}
+.r i{display:block;height:14px;border-radius:7px;background:#ffe25a}.r b{text-align:right}
+.bars{margin-top:18px}
+.cut{padding-block:clamp(36px,5vw,64px)}
+.wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,12px);height:220px;margin-top:18px}
+.wd div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-weight:700}
+.wd i{display:block;background:#16235a;border-radius:5px 5px 0 0;margin:3px 0}.wd .top i{background:#d12a20}
+.hab{display:grid;gap:14px;margin-top:18px}.hab div{border-bottom:2px solid #16235a;padding-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.hab b{font-size:40px;line-height:1}
+.red{background:#d12a20;color:#fff;padding-block:clamp(36px,5vw,64px)}.red .r i{background:#fff}.red .r{grid-template-columns:10.5em minmax(0,1fr) 2em}
+ul{margin:18px 0 0;padding:0;list-style:none;font-size:19px}li{padding:7px 0;border-bottom:1px solid #ffffff66}
+.end{padding-block:40px 60px}.end p{margin-top:12px}
+@media(max-width:600px){.mo{font-size:12px}.mo b{font-size:14px}.red .r{grid-template-columns:8.5em minmax(0,1fr) 2em}button{padding:0 13px}}
+</style></head><body>
+<main>
+<div class="pad"><div class="w">
+<header><h1>I crossed off 2,519 <span style="white-space:nowrap">to-dos</span> in 2026</h1><p>I keep a running list with an entry for every day. This is all of 2026, one pen stroke per to-do. Pick a category to go over it in red.</p></header>
+<div class="chips" id="chips" role="group" aria-label="Category"></div>
+<p id="say" aria-live="polite"></p>
+<div class="paper"><canvas id="cv" role="img" aria-label="One pen stroke per to-do, stacked by month."></canvas><div class="mo" id="mo"></div></div>
+<div class="key"><span><i style="background:#d12a20"></i>chosen category</span><span><i style="background:#7f8bb8"></i>everything else</span><span><i style="background:#d9c98a"></i>kept private</span></div>
+</div></div>
+
+<section class="ink"><div class="w two">
+<div><h2>I rarely commit to a whole task</h2><p style="margin-top:12px">“Some”, “initial” and “try” are how I get myself to start. To-dos containing each softener:</p><div class="bars" id="soft"></div></div>
+<div><h2>Dunkin and Beli tied for first</h2><p style="margin-top:12px">Beli is where I log restaurants, so they are probably related. To-dos that mention each name:</p><div class="bars" id="names"></div></div>
+</div></section>
+
+<section class="cut"><div class="w two">
+<div><h2>Wednesdays are full, Fridays are quiet</h2><p style="margin-top:12px">Average to-dos per day of the week, leaving out the private ones.</p><div class="wd" id="wd"></div></div>
+<div><h2>Three habits that never slipped</h2><p style="margin-top:12px">Days each one was crossed off. Microlearning joined the list on January 7.</p><div class="hab" id="hab"></div></div>
+</div></section>
+
+<section class="red"><div class="w two">
+<div><h2>Crossed off is not the same as done</h2><p style="margin-top:12px"><span id="wn"></span> of these to-dos carry a note admitting it didn’t happen.</p><div class="bars" id="why"></div></div>
+<div><h3>A few, as I wrote them</h3><ul id="q"></ul></div>
+</div></section>
+
+<section class="w end"><h2>How I counted</h2>
+<p>Claude read my daily lists and sorted each to-do into one category with keyword rules and hand corrections. Headings aren’t counted, and a to-do repeated on several days counts each time. My daily habits are counted separately from the 2,519.</p>
+<p>To-dos about work, money, health and faith, <span id="pn"></span> in all, are drawn only as “kept private” strokes. Every other chart leaves them out. This page’s data holds totals and the eight short quotes above, with no daily entries.</p></section>
+</main>
+<script>{
+const D={"c":["Food & freebies","Tech & AI","Errands & shopping","Travel","Logging & memories","Home & digital tidying","Fun & outings","Planning","Social & content"],"m":[[36,21,46,22,24,14,20,65,62,30,48,62],[10,3,5,46,30,10,2,17,19,28,71,68],[24,20,14,15,22,21,19,24,24,11,16,24],[33,40,6,8,9,11,35,8,46,15,16,0],[13,8,0,10,16,13,7,14,32,16,28,29],[12,6,2,17,12,7,9,14,25,17,24,31],[19,3,7,9,14,7,6,10,13,5,7,7],[5,2,2,4,7,8,3,12,11,10,14,8],[1,0,1,1,3,1,1,1,2,8,22,23]],"p":[48,37,52,42,86,43,50,63,66,54,58,81],"wd":[5.7,4.6,6.0,5.3,2.9,5.8,5.0],"soft":[["some",134],["initial",85],["try",78],["more",63],["general",58],["stuff",55],["quick",39],["bit",32],["again",20],["basic",18]],"names":[["Dunkin",55],["Beli",55],["Google Maps",40],["Grubhub",34],["7-Eleven",33],["Claude",29],["Panera",27],["TikTok",20],["DoorDash",17],["Discord",15],["AMC",15],["Regal",14]],"why":[["Tried, but it did not work",34],["Not needed after all",22],["Not worth it",20],["Just \"nope\"",17],["Out of time or expired",11],["Saved for later",8]],"q":["Live stream pigeons (tried; need more followers)","Dairy Queen cone day (too busy)","Chic fil a biscuit (only at breakfast)","AI Studio playground (nah)","Kung Fu Tea [nope]","Ice Cream Day deal (no time left)","7-11 [expired unfortunately]","Grab a suitcase (not right now)"],"hab":[["Duolingo",365],["1 Second Everyday",365],["Microlearning",359]]};
+const $=i=>document.getElementById(i),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],F=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const sum=a=>a.reduce((x,y)=>x+y,0),cv=$('cv');let on=0;
+const noise=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
+const draw=()=>{
+  const W=cv.clientWidth,dpr=window.devicePixelRatio||1,col=W/12,per=col>70?5:col>40?4:3,gap=5.2;
+  const tot=M.map((_,k)=>sum(D.m.map(r=>r[k]))+D.p[k]),rows=Math.ceil(Math.max(...tot)/per),H=rows*gap+8;
+  cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr;
+  const g=cv.getContext('2d');g.scale(dpr,dpr);g.lineCap='round';
+  const pad=col*.09,sw=(col-pad*2)/per;
+  M.forEach((_,k)=>{for(let j=0;j<tot[k];j++){
+    const s=j<D.m[on][k]?0:j<tot[k]-D.p[k]?1:2,n=noise(k*1000+j),e=noise(k*977+j*3+5);
+    const x=k*col+pad+(j%per)*sw,y=H-6-Math.floor(j/per)*gap;
+    g.strokeStyle=['#d12a20','#7f8bb8','#d9c98a'][s];g.lineWidth=s?1.9:2.7;
+    g.beginPath();g.moveTo(x+1+n*2,y+(n-.5)*1.6);g.quadraticCurveTo(x+sw/2,y+(e-.5)*2.4,x+sw-2-e*2.5,y-(e-.3)*1.8);g.stroke();
+  }});
+};
+const pick=i=>{on=i;const r=D.m[i],t=sum(r),hi=Math.max(...r),top=F.filter((_,k)=>r[k]===hi);
+  [...$('chips').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  $('say').textContent=`${D.c[i]}: ${t} to-dos, with the most in ${top.join(', ').replace(/, (\w+)$/,' and $1')} (${hi}${top.length>1?' each':''}).`;
+  cv.setAttribute('aria-label','One pen stroke per to-do, stacked by month. '+F.map((m,k)=>`${m}: ${sum(D.m.map(x=>x[k]))+D.p[k]} to-dos, ${r[k]} ${D.c[i]}, ${D.p[k]} kept private`).join('. ')+'.');
+  $('mo').innerHTML=M.map((m,k)=>`<div><b>${r[k]}</b>${m}</div>`).join('');draw()};
+D.c.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>pick(i);$('chips').append(b)});
+const bars=(id,a)=>{const x=Math.max(...a.map(r=>r[1]));$(id).innerHTML=a.map(r=>`<div class="r"><span>${r[0]}</span><i style="width:${100*r[1]/x}%"></i><b>${r[1]}</b></div>`).join('')};
+bars('soft',D.soft);bars('names',D.names);bars('why',D.why);
+{const x=Math.max(...D.wd);$('wd').innerHTML=D.wd.map((v,i)=>`<div class="${v===x?'top':''}">${v.toFixed(1)}<i style="height:${72*v/x}%"></i>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]}</div>`).join('')}
+$('hab').innerHTML=D.hab.map(h=>`<div><span>${h[0]}</span><b>${h[1]}</b></div>`).join('');
+$('q').innerHTML=D.q.map(t=>`<li>${t}</li>`).join('');$('wn').textContent=sum(D.why.map(r=>r[1]));$('pn').textContent=sum(D.p);
+pick(1);new ResizeObserver(draw).observe(cv.parentNode);
+}</script>
+
+<a class="home-link" href="/" style="position:fixed;right:16px;bottom:16px;z-index:9999;padding:8px 14px;border-radius:999px;background:#15192B;color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)">More things I made with AI</a>
+<!-- Feedback widget (github.com/farooqashar/feedback-relay) -->
+<script src="https://feedback-relay.asharfarooq.workers.dev/widget.js" data-project="AI Portfolio · My 2026 To-Dos" data-bottom="58" defer></script>
+</body></html>
